@@ -6,6 +6,7 @@ import { Image, Picture } from "astro:assets";
 import i18next, { t, changeLanguage } from "i18next";
 // const lang = Astro.currentLocale;
 import { Trans } from "astro-i18next/components";
+// @ts-expect-error astro-i18next's package exports prevent TypeScript from resolving its bundled declarations.
 import { localizeUrl } from "astro-i18next";
 import mapa from "../assets/mapa-vuelos.webp";
 import Ofertas from "../components/Ofertas.astro";
@@ -38,8 +39,7 @@ const hoteles = await Astro.glob("./hoteles/*.mdx");
 
           <p>
             <Trans i18nKey="home.subtitulo">
-              <b>Reserva hoteles</b> accesibles, comodos y bien ubicados <b
-                >directamente y sin intermediarios.</b>
+              <b>Reserva tu hotel</b> accesible, comodo y bien ubicado directamente con los hoteles y sin intermediarios .
             </Trans>
           </p>
           <a href="#hoteles" class="btn">{t("home.liga")}</a>

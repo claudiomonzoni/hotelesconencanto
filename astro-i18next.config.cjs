@@ -1,5 +1,5 @@
 /** @type {import('astro-i18next').AstroI18nextConfig} */
-export default {
+module.exports = {
     defaultLocale: "es",
     locales: ["es", "en", "fr"],
     routes:{
