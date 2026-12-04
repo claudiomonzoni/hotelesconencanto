@@ -1,0 +1,95 @@
+---
+/**
+ * Lista de lugares
+ * -----------------------------------------------------------------------------
+ * Detalle del capítulo 03: tarjetas con icono, nombre, descripción y, al pie,
+ * dónde está o cuánto se tarda en llegar. Editable en Keystatic
+ * (singleton `guia` › Lugares).
+ */
+import Icono from "../ui/Icono.astro";
+import type { IconoGuia } from "../../datos/catalogos";
+
+interface Props {
+  lugares: { icono: IconoGuia; nombre: string; descripcion: string; ubicacion: string }[];
+}
+
+const { lugares } = Astro.props;
+---
+
+<ul class="lugares">
+  {
+    lugares.map((lugar) => (
+      <li class="lugar">
+        <span class="lugar__icono">
+          <Icono nombre={lugar.icono} tamano={22} />
+        </span>
+        <h3 class="lugar__nombre">{lugar.nombre}</h3>
+        <p class="lugar__descripcion">{lugar.descripcion}</p>
+        <span class="lugar__ubicacion">
+          <Icono nombre="ubicacion" tamano={16} />
+          {lugar.ubicacion}
+        </span>
+      </li>
+    ))
+  }
+</ul>
+
+<style lang="scss">
+  .lugares {
+    display: grid;
+    gap: espacio(4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include desde("tableta") {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include desde("escritorio") {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .lugar {
+    display: flex;
+    flex-direction: column;
+    gap: espacio(2);
+    padding: espacio(5);
+    border-radius: radio("grande");
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(8px);
+  }
+
+  .lugar__icono {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: radio("pequeno");
+    background: color("menta-suave");
+    color: color("marino");
+  }
+
+  .lugar__nombre {
+    color: color("marino");
+    font-size: 19px;
+  }
+
+  .lugar__descripcion {
+    color: color("texto-secundario");
+    font-size: 15px;
+  }
+
+  .lugar__ubicacion {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: auto;
+    padding-top: espacio(2);
+    color: color("primario");
+    font-size: texto("pequeno");
+    font-weight: 600;
+  }
+</style>

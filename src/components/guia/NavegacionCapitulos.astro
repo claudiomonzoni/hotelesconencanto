@@ -1,0 +1,148 @@
+---
+/**
+ * Navegación de capítulos
+ * -----------------------------------------------------------------------------
+ * Riel fijo a la derecha (solo en pantallas panorámicas, desde 1360 px) con
+ * el número de cada capítulo. Al pasar el puntero o enfocar se despliegan los
+ * nombres; el capítulo visible se marca con aria-current="step".
+ *
+ * El marcado usa IntersectionObserver sobre las secciones con
+ * [data-capitulo-guia]. Sin JavaScript los enlaces siguen funcionando.
+ */
+interface Props {
+  /** Nombre accesible de la navegación. */
+  etiqueta: string;
+  /** Enlaces: ancla (sin "#"), nombre y marca corta (número o símbolo). */
+  capitulos: { ancla: string; nombre: string; marca: string }[];
+}
+
+const { etiqueta, capitulos } = Astro.props;
+---
+
+<nav class="navegacion-capitulos" aria-label={etiqueta} data-navegacion-capitulos>
+  <ol class="navegacion-capitulos__lista">
+    {
+      capitulos.map((capitulo) => (
+        <li>
+          <a class="navegacion-capitulos__enlace" href={`#${capitulo.ancla}`} data-ancla={capitulo.ancla}>
+            <span class="navegacion-capitulos__nombre">{capitulo.nombre}</span>
+            <span class="navegacion-capitulos__marca" aria-hidden="true">
+              {capitulo.marca}
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+
+<script>
+  // Marca en la navegación el capítulo que ocupa el centro de la pantalla.
+  const navegacion = document.querySelector<HTMLElement>("[data-navegacion-capitulos]");
+  const enlaces = [...(navegacion?.querySelectorAll<HTMLAnchorElement>("[data-ancla]") ?? [])];
+
+  function marcarCapitulo(ancla: string) {
+    enlaces.forEach((enlace) => {
+      if (enlace.dataset.ancla === ancla) enlace.setAttribute("aria-current", "step");
+      else enlace.removeAttribute("aria-current");
+    });
+  }
+
+  if (navegacion && "IntersectionObserver" in window) {
+    const observador = new IntersectionObserver(
+      (entradas) => {
+        entradas.forEach((entrada) => {
+          if (entrada.isIntersecting) marcarCapitulo(entrada.target.id);
+        });
+      },
+      // Franja estrecha a media altura de la pantalla.
+      { rootMargin: "-45% 0px -50% 0px" },
+    );
+    document.querySelectorAll("[data-capitulo-guia]").forEach((seccion) => observador.observe(seccion));
+    if (enlaces[0]?.dataset.ancla) marcarCapitulo(enlaces[0].dataset.ancla);
+  }
+</script>
+
+<style lang="scss">
+  .navegacion-capitulos {
+    display: none;
+
+    @include desde("panoramico") {
+      display: block;
+      position: fixed;
+      top: 50%;
+      right: 28px;
+      z-index: 15;
+      transform: translateY(-50%);
+    }
+  }
+
+  .navegacion-capitulos__lista {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+    padding: espacio(2);
+    border-radius: radio("mediano");
+    background: rgba(246, 242, 234, 0.72);
+    backdrop-filter: blur(8px);
+    list-style: none;
+  }
+
+  .navegacion-capitulos__enlace {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 0 espacio(1);
+    border-radius: radio("pequeno");
+    color: color("texto-secundario");
+    font-size: texto("diminuto");
+    font-weight: 600;
+    text-decoration: none;
+    @include foco-visible;
+
+    &[aria-current] {
+      color: color("primario");
+    }
+  }
+
+  // Los nombres flotan a la izquierda del riel (no le suman ancho, así no
+  // tapan el contenido) y aparecen al pasar el puntero o al enfocar.
+  .navegacion-capitulos__nombre {
+    position: absolute;
+    top: 50%;
+    right: calc(100% + #{espacio(2)});
+    padding: espacio(1) espacio(3);
+    border-radius: radio("pastilla");
+    background: rgba(246, 242, 234, 0.94);
+    box-shadow: $sombra-tarjeta;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(6px, -50%);
+    @include transicion(opacity, transform);
+  }
+
+  .navegacion-capitulos:hover .navegacion-capitulos__nombre,
+  .navegacion-capitulos:focus-within .navegacion-capitulos__nombre {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+
+  .navegacion-capitulos__marca {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 28px;
+    font-family: var(--fuente-titulos);
+    font-weight: 700;
+  }
+
+  [aria-current] .navegacion-capitulos__marca {
+    border-radius: radio("pastilla");
+    background: color("primario");
+    color: color("superficie");
+  }
+</style>

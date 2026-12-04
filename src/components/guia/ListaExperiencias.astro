@@ -1,0 +1,105 @@
+---
+/**
+ * Lista de experiencias
+ * -----------------------------------------------------------------------------
+ * Detalle del capítulo 04: filas con icono, nombre, descripción y una pastilla
+ * con la temporada ("Dic–Mar", "Todo el año"). Editable en Keystatic
+ * (singleton `guia` › Experiencias).
+ */
+import Icono from "../ui/Icono.astro";
+import type { IconoGuia } from "../../datos/catalogos";
+
+interface Props {
+  experiencias: { icono: IconoGuia; nombre: string; descripcion: string; cuando: string }[];
+}
+
+const { experiencias } = Astro.props;
+---
+
+<ul class="experiencias">
+  {
+    experiencias.map((experiencia) => (
+      <li class="experiencia">
+        <span class="experiencia__icono">
+          <Icono nombre={experiencia.icono} tamano={22} />
+        </span>
+        <div>
+          <h3 class="experiencia__nombre">{experiencia.nombre}</h3>
+          <p class="experiencia__descripcion">{experiencia.descripcion}</p>
+        </div>
+        <span class="experiencia__cuando">
+          <Icono nombre="calendario" tamano={16} />
+          {experiencia.cuando}
+        </span>
+      </li>
+    ))
+  }
+</ul>
+
+<style lang="scss">
+  .experiencias {
+    display: grid;
+    gap: espacio(3) espacio(6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include desde("tableta") {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .experiencia {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: espacio(3) espacio(4);
+    padding-block: espacio(4);
+    box-shadow: inset 0 1px 0 rgba(10, 30, 70, 0.1);
+
+    @include desde("escritorio") {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+    }
+  }
+
+  .experiencia__icono {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: radio("pequeno");
+    background: color("menta-suave");
+    color: color("marino");
+  }
+
+  .experiencia__nombre {
+    color: color("marino");
+    font-size: 19px;
+  }
+
+  .experiencia__descripcion {
+    margin-top: espacio(1);
+    color: color("texto-secundario");
+    font-size: 15px;
+  }
+
+  .experiencia__cuando {
+    display: inline-flex;
+    grid-column: 2;
+    justify-self: start;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: radio("pastilla");
+    background: rgba(255, 255, 255, 0.75);
+    color: color("primario");
+    font-size: texto("diminuto");
+    font-weight: 700;
+    white-space: nowrap;
+
+    @include desde("escritorio") {
+      grid-column: auto;
+    }
+  }
+</style>

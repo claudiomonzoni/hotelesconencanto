@@ -1,0 +1,118 @@
+---
+/**
+ * Hero de la portada
+ * -----------------------------------------------------------------------------
+ * Titular con la palabra destacada en naranja, texto de entrada, foto de la
+ * bahía con el buscador flotando sobre su borde inferior y la franja de
+ * confianza (garantías y aliados).
+ *
+ * La foto usa dirección de arte: vertical en celular y panorámica en tableta
+ * y escritorio (ver ImagenAdaptable).
+ */
+import BuscadorHoteles from "../hoteles/BuscadorHoteles.astro";
+import Contenedor from "../ui/Contenedor.astro";
+import ImagenAdaptable from "../ui/ImagenAdaptable.astro";
+import FranjaConfianza from "./FranjaConfianza.astro";
+import portadaEscritorio from "../../assets/home/cover-hoteles-con-encanto-home.webp";
+import portadaCelular from "../../assets/home/cover-hoteles-con-encanto-home-cel.webp";
+import { idiomaDePagina } from "../../i18n/idiomas";
+import { traductor } from "../../i18n/traducir";
+
+const t = traductor(idiomaDePagina(Astro.currentLocale));
+---
+
+<section class="hero" aria-labelledby="hero-titulo">
+  <Contenedor>
+    <div class="hero__encabezado">
+      <h1 id="hero-titulo" class="hero__titulo">
+        <span class="hero__titulo-destacado">{t("inicio.tituloDestacado")}</span>{" "}
+        {t("inicio.tituloResto")}
+      </h1>
+      <p class="hero__entrada">{t("inicio.entrada")}</p>
+    </div>
+
+    <figure class="hero__foto">
+      <ImagenAdaptable
+        imagen={portadaEscritorio}
+        imagenCelular={portadaCelular}
+        alt={t("inicio.altPortada")}
+        tamanos="(min-width: 1248px) 1200px, calc(100vw - 48px)"
+        prioridad
+        class="hero__imagen"
+      />
+    </figure>
+
+    <BuscadorHoteles variante="flotante" class="hero__buscador" />
+
+    <FranjaConfianza />
+  </Contenedor>
+</section>
+
+<style lang="scss">
+  .hero {
+    padding-block: espacio(6) espacio(7);
+
+    @include desde("escritorio") {
+      padding-block: espacio(7);
+    }
+  }
+
+  .hero__encabezado {
+    display: grid;
+    gap: espacio(3);
+    margin-bottom: espacio(5);
+
+    @include desde("escritorio") {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      align-items: end;
+      gap: espacio(6);
+      margin-bottom: espacio(6);
+    }
+  }
+
+  .hero__titulo-destacado {
+    color: color("acento");
+  }
+
+  .hero__entrada {
+    max-width: 42ch;
+    color: color("texto-secundario");
+    font-size: texto("grande");
+  }
+
+  .hero__foto {
+    margin: 0;
+    overflow: hidden;
+    border-radius: radio("grande");
+    background: color("arena");
+  }
+
+  // La foto llena su marco y se recorta: vertical en celular, panorámica después.
+  .hero__foto :global(.hero__imagen) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+
+    @include desde("tableta") {
+      aspect-ratio: auto;
+      height: clamp(260px, 38vw, 460px);
+    }
+  }
+
+  // El buscador sube y se monta sobre el borde inferior de la foto.
+  .hero :global(.hero__buscador) {
+    position: relative;
+    z-index: 2;
+    margin: -32px espacio(3) 0;
+
+    @include desde("tableta") {
+      margin-inline: espacio(5);
+    }
+
+    @include desde("escritorio") {
+      margin: calc(-1 * clamp(40px, 5vw, 64px)) clamp(24px, 6.5%, 72px) 0;
+    }
+  }
+</style>

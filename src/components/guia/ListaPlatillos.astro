@@ -1,0 +1,84 @@
+---
+/**
+ * Lista de platillos
+ * -----------------------------------------------------------------------------
+ * Detalle del capítulo 02, como un menú numerado: número en naranja, nombre
+ * del platillo con un distintivo opcional ("Imperdible", "Los jueves") y
+ * descripción. Editable en Keystatic (singleton `guia` › Platillos).
+ */
+interface Props {
+  platillos: { nombre: string; descripcion: string; distintivo: string }[];
+}
+
+const { platillos } = Astro.props;
+---
+
+<ol class="platillos">
+  {
+    platillos.map((platillo, posicion) => (
+      <li class="platillo">
+        <span class="platillo__numero" aria-hidden="true">
+          {String(posicion + 1).padStart(2, "0")}
+        </span>
+        <div>
+          <h3 class="platillo__nombre">
+            {platillo.nombre}
+            {platillo.distintivo && <span class="platillo__distintivo">{platillo.distintivo}</span>}
+          </h3>
+          <p class="platillo__descripcion">{platillo.descripcion}</p>
+        </div>
+      </li>
+    ))
+  }
+</ol>
+
+<style lang="scss">
+  .platillos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+    gap: espacio(3) espacio(6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .platillo {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: espacio(4);
+    padding-block: espacio(4);
+    box-shadow: inset 0 1px 0 rgba(10, 30, 70, 0.1);
+  }
+
+  .platillo__numero {
+    color: color("acento");
+    font-family: var(--fuente-titulos);
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .platillo__nombre {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: espacio(2);
+    color: color("marino");
+    font-size: 20px;
+  }
+
+  .platillo__distintivo {
+    padding: 3px 10px;
+    border-radius: radio("pastilla");
+    background: color("acento-suave");
+    color: color("acento-texto");
+    font-family: var(--fuente-texto);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .platillo__descripcion {
+    margin-top: 6px;
+    color: color("texto-secundario");
+  }
+</style>

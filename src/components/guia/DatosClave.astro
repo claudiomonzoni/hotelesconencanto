@@ -1,0 +1,116 @@
+---
+/**
+ * Datos clave de la guía
+ * -----------------------------------------------------------------------------
+ * Tarjetas translúcidas que se montan sobre el borde inferior de la portada:
+ * icono, dato corto (p. ej. "26–32 °C") y etiqueta. Editables en Keystatic.
+ */
+import Contenedor from "../ui/Contenedor.astro";
+import Icono from "../ui/Icono.astro";
+import type { IconoGuia } from "../../datos/catalogos";
+
+interface Props {
+  datos: { icono: IconoGuia; valor: string; etiqueta: string }[];
+  /** Nombre accesible de la lista. */
+  etiquetaLista: string;
+}
+
+const { datos, etiquetaLista } = Astro.props;
+---
+
+<Contenedor class="datos-clave">
+  <ul class="datos-clave__lista" aria-label={etiquetaLista}>
+    {
+      datos.map((dato) => (
+        <li class="datos-clave__dato">
+          <span class="datos-clave__icono">
+            <Icono nombre={dato.icono} tamano={22} />
+          </span>
+          <span class="datos-clave__textos">
+            <strong class="datos-clave__valor">{dato.valor}</strong>
+            <span class="datos-clave__etiqueta">{dato.etiqueta}</span>
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+</Contenedor>
+
+<style lang="scss">
+  :global(.datos-clave) {
+    position: relative;
+    z-index: 2;
+    margin-top: calc(-1 * #{espacio(7)});
+
+    @include desde("tableta") {
+      margin-top: calc(-1 * #{espacio(8)});
+    }
+  }
+
+  .datos-clave__lista {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: espacio(2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include desde("tableta") {
+      gap: espacio(3);
+    }
+
+    @include desde("escritorio") {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .datos-clave__dato {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: espacio(3);
+    padding: espacio(3);
+    border-radius: radio("mediano");
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(12px);
+    box-shadow: $sombra-tarjeta;
+
+    @include desde("tableta") {
+      flex-direction: row;
+      align-items: center;
+      padding: espacio(4);
+    }
+  }
+
+  .datos-clave__icono {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: radio("pequeno");
+    background: color("menta-suave");
+    color: color("marino");
+  }
+
+  .datos-clave__textos {
+    display: grid;
+  }
+
+  .datos-clave__valor {
+    color: color("primario");
+    font-family: var(--fuente-titulos);
+    font-size: texto("grande");
+    line-height: 1.15;
+
+    @include desde("tableta") {
+      font-size: 20px;
+    }
+  }
+
+  .datos-clave__etiqueta {
+    color: color("texto-secundario");
+    font-size: texto("pequeno");
+  }
+</style>

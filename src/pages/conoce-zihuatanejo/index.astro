@@ -1,14 +1,13 @@
 ---
-/** Sección conoceZihuatanejo en español (provisional). Ruta registrada en src/i18n/rutas.ts. */
+/** Guía "Conoce Zihuatanejo" en español. Ruta registrada en src/i18n/rutas.ts. */
 import LayoutBase from "../../layouts/LayoutBase.astro";
-import VistaProvisional from "../../components/vistas/VistaProvisional.astro";
+import VistaConoceZihuatanejo from "../../components/vistas/VistaConoceZihuatanejo.astro";
 import { idiomaDePagina } from "../../i18n/idiomas";
 import { traductor } from "../../i18n/traducir";
 
 const t = traductor(idiomaDePagina(Astro.currentLocale));
-const titulo = t("navegacion.conoceZihuatanejo");
 ---
 
-<LayoutBase titulo={titulo}>
-  <VistaProvisional titulo={titulo} />
+<LayoutBase titulo={t("navegacion.conoceZihuatanejo")} descripcion={t("guia.descripcionPagina")}>
+  <VistaConoceZihuatanejo />
 </LayoutBase>

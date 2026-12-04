@@ -1,0 +1,197 @@
+---
+/**
+ * Cómo llegar
+ * -----------------------------------------------------------------------------
+ * Detalle del capítulo 01: dos tarjetas, "En avión" (aerolíneas que vuelan a
+ * ZIH) y "Por carretera" (tabla de rutas desde otras ciudades). Las
+ * aerolíneas y las rutas se editan en Keystatic porque cambian por temporada.
+ *
+ * La tabla es una <table> real; en celular cada fila se apila como tarjeta y
+ * se ocultan los encabezados (los datos siguen asociados para lectores).
+ */
+import Icono from "../ui/Icono.astro";
+import { idiomaDePagina } from "../../i18n/idiomas";
+import { traductor } from "../../i18n/traducir";
+
+interface Props {
+  enAvion: { descripcion: string; aerolineas: readonly string[]; nota: string };
+  porCarretera: {
+    descripcion: string;
+    rutas: { ciudad: string; tiempoEnAuto: string; rutaSugerida: string; enAvion: string }[];
+    nota: string;
+  };
+}
+
+const { enAvion, porCarretera } = Astro.props;
+const t = traductor(idiomaDePagina(Astro.currentLocale));
+---
+
+<div class="como-llegar">
+  <article class="como-llegar__tarjeta">
+    <h3 class="como-llegar__titulo"><Icono nombre="avion" tamano={24} />{t("guia.enAvion")}</h3>
+    <p>{enAvion.descripcion}</p>
+    <ul class="como-llegar__aerolineas" aria-label={t("guia.aerolineas")}>
+      {enAvion.aerolineas.map((aerolinea) => <li>{aerolinea}</li>)}
+    </ul>
+    {enAvion.nota && <p class="como-llegar__nota">{enAvion.nota}</p>}
+  </article>
+
+  <article class="como-llegar__tarjeta">
+    <h3 class="como-llegar__titulo" id="titulo-por-carretera">
+      <Icono nombre="auto" tamano={24} />{t("guia.porCarretera")}
+    </h3>
+    <p>{porCarretera.descripcion}</p>
+    <table class="rutas" aria-labelledby="titulo-por-carretera">
+      <thead>
+        <tr>
+          <th scope="col">{t("guia.columnaDesde")}</th>
+          <th scope="col">{t("guia.columnaAuto")}</th>
+          <th scope="col">{t("guia.columnaRuta")}</th>
+          <th scope="col">{t("guia.columnaAvion")}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          porCarretera.rutas.map((ruta) => (
+            <tr>
+              <th scope="row" class="rutas__ciudad">{ruta.ciudad}</th>
+              <td class="rutas__horas">{ruta.tiempoEnAuto}</td>
+              <td class="rutas__secundario">{ruta.rutaSugerida}</td>
+              <td class="rutas__secundario">{ruta.enAvion}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+    {porCarretera.nota && <p class="como-llegar__nota">{porCarretera.nota}</p>}
+  </article>
+</div>
+
+<style lang="scss">
+  .como-llegar {
+    display: grid;
+    gap: espacio(5);
+
+    @include desde("escritorio") {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    }
+  }
+
+  .como-llegar__tarjeta {
+    display: flex;
+    flex-direction: column;
+    gap: espacio(3);
+    padding: espacio(5);
+    border-radius: radio("grande");
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(8px);
+
+    @include desde("tableta") {
+      padding: espacio(6);
+    }
+  }
+
+  .como-llegar__titulo {
+    display: flex;
+    align-items: center;
+    gap: espacio(3);
+    color: color("marino");
+
+    :global(.icono) {
+      color: color("primario");
+    }
+  }
+
+  .como-llegar__aerolineas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: espacio(2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      padding: 6px 12px;
+      border-radius: radio("pastilla");
+      background: rgba(255, 255, 255, 0.85);
+      color: color("marino");
+      font-size: texto("pequeno");
+      font-weight: 600;
+    }
+  }
+
+  .como-llegar__nota {
+    color: color("texto-secundario");
+    font-size: texto("diminuto");
+  }
+
+  // ---------------------------------------------------------------------------
+  // Tabla de rutas
+  // ---------------------------------------------------------------------------
+  .rutas {
+    width: 100%;
+    overflow: hidden;
+    border-collapse: collapse;
+    border-radius: radio("mediano");
+    background: rgba(255, 255, 255, 0.7);
+    text-align: left;
+
+    th,
+    td {
+      padding: espacio(3) espacio(4);
+      vertical-align: middle;
+    }
+
+    thead th {
+      background: rgba(19, 65, 155, 0.06);
+      color: color("texto-secundario");
+      font-size: texto("diminuto");
+      font-weight: 700;
+    }
+
+    tbody tr + tr {
+      box-shadow: inset 0 1px 0 rgba(10, 30, 70, 0.06);
+    }
+
+    // Celular: sin encabezados; cada fila es una tarjeta de dos columnas.
+    @include hasta("tableta") {
+      thead {
+        @include solo-lectores;
+      }
+
+      tbody tr {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        row-gap: 2px;
+        padding: espacio(3);
+      }
+
+      th,
+      td {
+        padding: 0;
+      }
+
+      .rutas__secundario {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+
+  .rutas__ciudad {
+    color: color("marino");
+    font-weight: 700;
+  }
+
+  .rutas__horas {
+    color: color("primario");
+    font-family: var(--fuente-titulos);
+    font-size: texto("grande");
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .rutas__secundario {
+    color: color("texto-secundario");
+    font-size: texto("pequeno");
+  }
+</style>

@@ -1,0 +1,184 @@
+---
+/**
+ * Buscador de hoteles
+ * -----------------------------------------------------------------------------
+ * Formulario con tres filtros (zona, cercanía a la playa y un servicio que no
+ * puede faltar) que lleva al listado de hoteles del idioma actual con los
+ * filtros en la URL: /hoteles/?zona=playa-la-ropa&playa=frente&servicio=alberca
+ *
+ * Funciona sin JavaScript (es un formulario GET). Los filtros vacíos no se
+ * envían para mantener la URL limpia.
+ *
+ * Variante `flotante`: panel blanco que se monta sobre la foto del hero.
+ */
+import Boton from "../ui/Boton.astro";
+import { opcionesZonas, serviciosFiltrables } from "../../datos/catalogos";
+import { idiomaDePagina } from "../../i18n/idiomas";
+import { rutaDe } from "../../i18n/rutas";
+import { traductor } from "../../i18n/traducir";
+
+interface Props {
+  /** Estilo del panel. */
+  variante?: "flotante" | "simple";
+  /** Clase extra para posicionarlo desde el componente padre. */
+  class?: string;
+}
+
+const { variante = "simple", class: claseExtra } = Astro.props;
+const idioma = idiomaDePagina(Astro.currentLocale);
+const t = traductor(idioma);
+
+/** Campos del formulario: nombre en la URL, etiqueta y opciones. */
+const campos = [
+  {
+    nombre: "zona",
+    etiqueta: t("buscador.zona"),
+    opciones: [
+      { valor: "", texto: t("buscador.cualquierZona") },
+      ...opcionesZonas.map((zona) => ({ valor: zona.value, texto: t(`zona.${zona.value}`) })),
+    ],
+  },
+  {
+    nombre: "playa",
+    etiqueta: t("buscador.playa"),
+    opciones: [
+      { valor: "", texto: t("buscador.playaIndistinta") },
+      { valor: "frente", texto: t("playa.frente") },
+      { valor: "cerca", texto: t("playa.cerca") },
+    ],
+  },
+  {
+    nombre: "servicio",
+    etiqueta: t("buscador.noPuedeFaltar"),
+    opciones: [
+      { valor: "", texto: t("buscador.nadaEnEspecial") },
+      ...serviciosFiltrables.map((servicio) => ({ valor: servicio, texto: t(`servicio.${servicio}`) })),
+    ],
+  },
+];
+---
+
+<form
+  class:list={["buscador", `buscador--${variante}`, claseExtra]}
+  role="search"
+  aria-label={t("buscador.etiqueta")}
+  action={rutaDe("hoteles", idioma)}
+  method="get"
+  data-buscador-hoteles
+>
+  {
+    campos.map((campo) => (
+      <div class="buscador__campo">
+        <label class="buscador__etiqueta" for={`buscador-${campo.nombre}`}>
+          {campo.etiqueta}
+        </label>
+        <select class="buscador__lista" id={`buscador-${campo.nombre}`} name={campo.nombre}>
+          {campo.opciones.map((opcion) => (
+            <option value={opcion.valor}>{opcion.texto}</option>
+          ))}
+        </select>
+      </div>
+    ))
+  }
+  <Boton tipo="submit" variante="destacado" icono="flecha-derecha" class="buscador__enviar">
+    {t("buscador.verHoteles")}
+  </Boton>
+</form>
+
+<script>
+  // Quita de la URL los filtros sin valor ("cualquier zona", "me da igual"...).
+  document.querySelectorAll<HTMLFormElement>("[data-buscador-hoteles]").forEach((formulario) => {
+    formulario.addEventListener("formdata", (evento) => {
+      for (const [nombre, valor] of [...evento.formData.entries()]) {
+        if (valor === "") evento.formData.delete(nombre);
+      }
+    });
+  });
+</script>
+
+<style lang="scss">
+  // Flecha del <select> dibujada con SVG en el color primario.
+  $flecha-lista: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2313419B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+  .buscador {
+    display: grid;
+    gap: espacio(2);
+    padding: espacio(3) espacio(4);
+    border-radius: radio("grande");
+    background: color("superficie");
+
+    // Celular: un campo por fila. Tableta: dos columnas. Escritorio: todo en línea.
+    @include desde("tableta") {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    @include desde("escritorio") {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+      align-items: center;
+      gap: 0;
+      padding: espacio(3) espacio(3) espacio(3) espacio(5);
+    }
+  }
+
+  .buscador--flotante {
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 12px 32px rgba(10, 30, 70, 0.14);
+  }
+
+  .buscador--simple {
+    border: 1px solid color("borde");
+    box-shadow: var(--sombra-tarjeta);
+  }
+
+  .buscador__campo {
+    display: grid;
+    gap: 2px;
+    padding: espacio(2) 0;
+
+    @include desde("escritorio") {
+      padding: espacio(1) espacio(4);
+
+      &:first-child {
+        padding-left: 0;
+      }
+
+      // Separador vertical entre campos, como en el diseño.
+      & + & {
+        border-left: 1px solid color("borde");
+      }
+    }
+  }
+
+  .buscador__etiqueta {
+    color: color("primario");
+    font-size: texto("diminuto");
+    font-weight: 700;
+  }
+
+  .buscador__lista {
+    appearance: none;
+    width: 100%;
+    min-height: $area-tactil-minima;
+    padding: 0 28px 0 0;
+    border: 0;
+    border-radius: radio("pequeno");
+    background: transparent $flecha-lista no-repeat right 0 center / 18px;
+    color: color("texto");
+    font-size: texto("normal");
+    cursor: pointer;
+    @include foco-visible;
+
+    @include desde("escritorio") {
+      min-height: 32px;
+    }
+  }
+
+  .buscador :global(.buscador__enviar) {
+    grid-column: 1 / -1;
+
+    @include desde("escritorio") {
+      grid-column: auto;
+      margin-left: espacio(3);
+    }
+  }
+</style>

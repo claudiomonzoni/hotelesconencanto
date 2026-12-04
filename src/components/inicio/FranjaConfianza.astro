@@ -1,0 +1,105 @@
+---
+/**
+ * Franja de confianza
+ * -----------------------------------------------------------------------------
+ * Debajo del hero: las tres garantías del servicio (sin registro, sin
+ * comisiones, tarifa directa) y los logotipos de los aliados.
+ */
+import Icono from "../ui/Icono.astro";
+import { idiomaDePagina } from "../../i18n/idiomas";
+import { traductor } from "../../i18n/traducir";
+
+const t = traductor(idiomaDePagina(Astro.currentLocale));
+
+const garantias = [t("garantias.sinRegistro"), t("garantias.sinComisiones"), t("garantias.tarifaDirecta")];
+
+/** Logotipos de aliados (archivos en /public/imagenes/aliados). Alto visual en píxeles. */
+const aliados = [
+  { archivo: "zihuatanejo-pueblo-magico.svg", nombre: "Zihuatanejo Pueblo Mágico", ancho: 102, alto: 66, altoVisual: 52 },
+  { archivo: "ixtapa-zihuatanejo.svg", nombre: "Ixtapa Zihuatanejo", ancho: 178, alto: 50, altoVisual: 40 },
+  { archivo: "amhmz.svg", nombre: "AMHMZ · Asociación Mexicana de Hoteles y Moteles de Zihuatanejo", ancho: 150, alto: 50, altoVisual: 40 },
+];
+---
+
+<div class="franja-confianza">
+  <ul class="franja-confianza__garantias" aria-label={t("garantias.titulo")}>
+    {
+      garantias.map((garantia) => (
+        <li class="franja-confianza__garantia">
+          <Icono nombre="palomita" tamano={18} />
+          {garantia}
+        </li>
+      ))
+    }
+  </ul>
+
+  <ul class="franja-confianza__aliados" aria-label={t("aliados.titulo")}>
+    {
+      aliados.map((aliado) => (
+        <li>
+          <img
+            src={`/imagenes/aliados/${aliado.archivo}`}
+            width={aliado.ancho}
+            height={aliado.alto}
+            alt={aliado.nombre}
+            style={`height: ${aliado.altoVisual}px`}
+            loading="lazy"
+          />
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style lang="scss">
+  .franja-confianza {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: espacio(5);
+    margin-top: espacio(7);
+    text-align: center;
+
+    @include desde("escritorio") {
+      flex-direction: row;
+      justify-content: space-between;
+      gap: espacio(4) espacio(6);
+      text-align: left;
+    }
+  }
+
+  .franja-confianza__garantias,
+  .franja-confianza__aliados {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .franja-confianza__garantias {
+    gap: espacio(2) espacio(5);
+    color: color("texto-secundario");
+    font-size: texto("pequeno");
+  }
+
+  .franja-confianza__garantia {
+    display: inline-flex;
+    align-items: center;
+    gap: espacio(2);
+
+    :global(.icono) {
+      color: color("menta-hover");
+    }
+  }
+
+  .franja-confianza__aliados {
+    gap: espacio(5) espacio(6);
+
+    img {
+      width: auto;
+    }
+  }
+</style>

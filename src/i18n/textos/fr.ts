@@ -47,4 +47,76 @@ export const textosFr: TextosIdioma = {
   // Inicio
   "inicio.tituloDestacado": "Trouvez",
   "inicio.tituloResto": "votre hôtel à Zihuatanejo",
+  "inicio.entrada":
+    "Des hôtels locaux de l’association. Choisissez le vôtre et demandez votre tarif directement à l’hôtel sur WhatsApp.",
+  "inicio.altPortada": "Vue aérienne de la baie de Zihuatanejo au coucher du soleil",
+
+  // Garantías y aliados
+  "garantias.titulo": "Pourquoi demander ici",
+  "garantias.sinRegistro": "Sans inscription",
+  "garantias.sinComisiones": "Sans commission",
+  "garantias.tarifaDirecta": "Tarif direct de l’hôtel",
+  "aliados.titulo": "Partenaires",
+
+  // Buscador de hoteles
+  "buscador.etiqueta": "Rechercher des hôtels",
+  "buscador.zona": "Quartier",
+  "buscador.cualquierZona": "Tous les quartiers",
+  "buscador.playa": "Plage",
+  "buscador.playaIndistinta": "Peu importe",
+  "buscador.noPuedeFaltar": "Indispensable",
+  "buscador.nadaEnEspecial": "Rien de particulier",
+  "buscador.verHoteles": "Voir les hôtels",
+
+  // Zonas
+  "zona.centro": "Centre-ville",
+  "zona.playa-la-madera": "Playa La Madera",
+  "zona.playa-la-ropa": "Playa La Ropa",
+  "zona.playa-las-gatas": "Playa Las Gatas",
+  "zona.otras-zonas": "Autres quartiers",
+
+  // Cercanía a la playa
+  "playa.frente": "Bord de mer",
+  "playa.cerca": "Près de la plage",
+
+  // Servicios
+  "servicio.alberca": "Piscine",
+  "servicio.aire-acondicionado": "Climatisation",
+  "servicio.cocineta": "Cuisinette",
+  "servicio.estacionamiento": "Stationnement",
+  "servicio.admite-mascotas": "Animaux acceptés",
+  "servicio.restaurante": "Restaurant",
+
+  // Guide « Découvrir Zihuatanejo »
+  "guia.descripcionPagina":
+    "Guide de Zihuatanejo : comment venir en avion ou par la route, quand venir, quoi manger, quoi voir et quoi vivre dans la baie.",
+  "guia.capitulos": "Chapitres du guide",
+  "guia.inicio": "Début",
+  "guia.desliza": "Faites défiler",
+  "guia.datosClave": "Zihuatanejo en bref",
+  "guia.enAvion": "En avion",
+  "guia.porCarretera": "Par la route",
+  "guia.aerolineas": "Compagnies aériennes",
+  "guia.columnaDesde": "Depuis",
+  "guia.columnaAuto": "En voiture",
+  "guia.columnaRuta": "Itinéraire conseillé",
+  "guia.columnaAvion": "En avion",
+  "guia.cuandoVenir": "Quand venir ?",
+  "guia.tituloClima": "Température maximale et pluie par mois",
+  "guia.mesesLluvia": "Mois de pluie",
+  "guia.mesesSecos": "Mois secs",
+  "guia.deLluvia": "de pluie",
+  "guia.antesDeViajar": "Avant de partir",
+  "guia.preguntasFrecuentes": "Questions fréquentes",
+  "guia.cierreTitulo": "Prêt à choisir où séjourner ?",
+  "guia.cierreTexto": "Hôtels locaux de l’association, avec demande directe sur WhatsApp.",
+  "guia.verOfertas": "Voir les offres",
+  "guia.altPortada": "Voilier dans la baie de Zihuatanejo, avec la plage La Ropa et la sierra au fond",
+  "guia.altLlegar": "Avion sur l’aire de stationnement de l’aéroport international d’Ixtapa-Zihuatanejo",
+  "guia.altComer": "Poisson a la talla grillé au feu de bois, avec riz et salade",
+  "guia.altComerDetalle": "Assiette de ceviche avec avocat, pastèque et orange",
+  "guia.altVer": "Coucher de soleil sur la baie de Zihuatanejo avec des barques au mouillage et un palmier",
+  "guia.altVerDetalle": "La plage La Ropa vue d’en haut, entre palmiers et hôtels",
+  "guia.altVivir": "Place de Zihuatanejo au crépuscule avec une statue de pêcheur et des boutiques d’artisanat",
+  "guia.altVivirDetalle": "Trois baleines à bosse nageant, vues du ciel",
 };

@@ -100,7 +100,8 @@ $area-tactil-minima: 44px;      // Tamaño mínimo de botones y enlaces táctile
 $puntos-de-corte: (
   "tableta": 768px,
   "escritorio": 1024px,
-  "escritorio-amplio": 1280px
+  "escritorio-amplio": 1280px,
+  "panoramico": 1360px          // Espacio para la navegación lateral de la guía
 );
 
 // -----------------------------------------------------------------------------

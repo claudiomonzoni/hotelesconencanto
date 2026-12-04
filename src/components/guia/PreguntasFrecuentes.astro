@@ -1,0 +1,171 @@
+---
+/**
+ * Preguntas frecuentes
+ * -----------------------------------------------------------------------------
+ * Acordeón accesible con <details>/<summary> (funciona sin JavaScript); la
+ * primera pregunta aparece abierta. Además publica las preguntas como datos
+ * estructurados FAQPage (JSON-LD) para que los buscadores las muestren.
+ *
+ * El ancla #preguntas-frecuentes se usa desde el pie de página.
+ */
+import Antetitulo from "../ui/Antetitulo.astro";
+import Contenedor from "../ui/Contenedor.astro";
+import Icono from "../ui/Icono.astro";
+
+interface Props {
+  antetitulo: string;
+  titulo: string;
+  preguntas: { pregunta: string; respuesta: string }[];
+}
+
+const { antetitulo, titulo, preguntas } = Astro.props;
+
+/** Datos estructurados schema.org para buscadores. */
+const datosEstructurados = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: preguntas.map((faq) => ({
+    "@type": "Question",
+    name: faq.pregunta,
+    acceptedAnswer: { "@type": "Answer", text: faq.respuesta },
+  })),
+};
+---
+
+<section class="preguntas" id="preguntas-frecuentes" aria-labelledby="titulo-preguntas" data-capitulo-guia>
+  <Contenedor class="preguntas__distribucion">
+    <div class="preguntas__encabezado">
+      <span class="preguntas__marca" aria-hidden="true">?</span>
+      <Antetitulo>{antetitulo}</Antetitulo>
+      <h2 id="titulo-preguntas" class="preguntas__titulo">{titulo}</h2>
+    </div>
+
+    <div class="preguntas__lista">
+      {
+        preguntas.map((faq, posicion) => (
+          <details class="pregunta" open={posicion === 0}>
+            <summary class="pregunta__resumen">
+              <h3 class="pregunta__texto">{faq.pregunta}</h3>
+              <Icono nombre="chevron-abajo" class="pregunta__flecha" />
+            </summary>
+            <p class="pregunta__respuesta">{faq.respuesta}</p>
+          </details>
+        ))
+      }
+    </div>
+  </Contenedor>
+</section>
+
+<script type="application/ld+json" set:html={JSON.stringify(datosEstructurados)} />
+
+<style lang="scss">
+  .preguntas {
+    padding-top: espacio(8);
+    scroll-margin-top: espacio(5);
+
+    @include desde("tableta") {
+      padding-top: espacio(9);
+    }
+  }
+
+  .preguntas :global(.preguntas__distribucion) {
+    display: grid;
+    gap: espacio(5);
+
+    @include desde("escritorio") {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      align-items: start;
+      gap: espacio(7);
+    }
+  }
+
+  .preguntas__encabezado {
+    position: relative;
+    isolation: isolate;
+    padding-top: espacio(6);
+
+    @include desde("tableta") {
+      padding-top: espacio(7);
+    }
+  }
+
+  // Signo de interrogación en marca de agua, como el número de los capítulos.
+  .preguntas__marca {
+    position: absolute;
+    top: -0.12em;
+    left: -0.06em;
+    z-index: -1;
+    color: color("primario");
+    font-family: var(--fuente-titulos);
+    font-size: clamp(120px, 15vw, 220px);
+    font-weight: 900;
+    line-height: 1;
+    opacity: 0.07;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .preguntas__titulo {
+    margin-top: espacio(4);
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.05;
+  }
+
+  .preguntas__lista {
+    display: grid;
+    gap: espacio(2);
+  }
+
+  .pregunta {
+    border-radius: radio("mediano");
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(8px);
+  }
+
+  .pregunta__resumen {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: espacio(3);
+    min-height: 56px;
+    padding: espacio(4);
+    border-radius: radio("mediano");
+    list-style: none;
+    cursor: pointer;
+    @include foco-visible;
+
+    @include desde("tableta") {
+      padding: espacio(4) espacio(5);
+    }
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  .pregunta__texto {
+    color: color("marino");
+    font-family: var(--fuente-texto);
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  .pregunta :global(.pregunta__flecha) {
+    color: color("primario");
+    @include transicion(transform);
+  }
+
+  .pregunta[open] :global(.pregunta__flecha) {
+    transform: rotate(180deg);
+  }
+
+  .pregunta__respuesta {
+    max-width: 70ch;
+    padding: 0 espacio(4) espacio(4);
+    color: color("texto-secundario");
+
+    @include desde("tableta") {
+      padding: 0 espacio(5) espacio(5);
+    }
+  }
+</style>

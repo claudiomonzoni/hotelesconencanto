@@ -1,0 +1,143 @@
+---
+/**
+ * Vista: Conoce Zihuatanejo (guía del destino)
+ * -----------------------------------------------------------------------------
+ * Compartida por /conoce-zihuatanejo/, /en/discover-zihuatanejo/ y
+ * /fr/decouvrir-zihuatanejo/.
+ *
+ * Estructura (storytelling por capítulos):
+ *   Portada → datos clave
+ *   01 Cómo llegar  → avión, carretera, cuándo venir (temporadas y clima)
+ *   02 Qué comer    → platillos
+ *   03 Qué ver      → lugares
+ *   04 Qué vivir    → experiencias
+ *   Preguntas frecuentes → cierre con llamada a la acción
+ *
+ * Los textos editables vienen del singleton `guia` de Keystatic (ver
+ * src/datos/guia.ts); los textos fijos de la interfaz, de src/i18n/textos.
+ * Las fotos viven en src/assets/conoce-zihuatanejo (las de celular terminan
+ * en -cel.webp).
+ */
+import CapituloGuia from "../guia/CapituloGuia.astro";
+import CierreGuia from "../guia/CierreGuia.astro";
+import ComoLlegar from "../guia/ComoLlegar.astro";
+import CuandoVenir from "../guia/CuandoVenir.astro";
+import DatosClave from "../guia/DatosClave.astro";
+import ListaExperiencias from "../guia/ListaExperiencias.astro";
+import ListaLugares from "../guia/ListaLugares.astro";
+import ListaPlatillos from "../guia/ListaPlatillos.astro";
+import NavegacionCapitulos from "../guia/NavegacionCapitulos.astro";
+import PortadaGuia from "../guia/PortadaGuia.astro";
+import PreguntasFrecuentes from "../guia/PreguntasFrecuentes.astro";
+import { leerGuia } from "../../datos/guia";
+import { idiomaDePagina } from "../../i18n/idiomas";
+import { traductor } from "../../i18n/traducir";
+
+// Fotos de la guía
+import portada from "../../assets/conoce-zihuatanejo/cover-conoce-zihuatanejo.webp";
+import portadaCelular from "../../assets/conoce-zihuatanejo/cover-conoce-zihuatanejo-cel.webp";
+import fotoAeropuerto from "../../assets/conoce-zihuatanejo/aeropuerto-ixtapa-zihuatanejo.webp";
+import fotoComer from "../../assets/conoce-zihuatanejo/Que-comer-en-zihuatanejo.webp";
+import fotoComerCelular from "../../assets/conoce-zihuatanejo/Que-comer-en-zihuatanejo-cel.webp";
+import fotoTiritas from "../../assets/conoce-zihuatanejo/que-comer-en-zihuatanejo-tiritas.webp";
+import fotoTiritasCelular from "../../assets/conoce-zihuatanejo/que-comer-en-zihuatanejo-tiritas-cel.webp";
+import fotoAtardecer from "../../assets/conoce-zihuatanejo/la-bahia-zihuatanejo-2.webp";
+import fotoAtardecerCelular from "../../assets/conoce-zihuatanejo/la-bahia-zihuatanejo-2-cel.webp";
+import fotoPlayaLaRopa from "../../assets/conoce-zihuatanejo/la-bahia-zihuatanejo.webp";
+import fotoPlayaLaRopaCelular from "../../assets/conoce-zihuatanejo/la-bahia-zihuatanejo-cel.webp";
+import fotoPlaza from "../../assets/conoce-zihuatanejo/que-vivir-en-zihuatanejo.webp";
+import fotoPlazaCelular from "../../assets/conoce-zihuatanejo/que-vivir-en-zihuatanejo-cel.webp";
+import fotoBallenas from "../../assets/conoce-zihuatanejo/que-vivir-en-zihuatanejo-2.webp";
+import fotoBallenasCelular from "../../assets/conoce-zihuatanejo/que-vivir-en-zihuatanejo-2-cel.webp";
+
+const idioma = idiomaDePagina(Astro.currentLocale);
+const t = traductor(idioma);
+const guia = await leerGuia(idioma);
+
+/** Capítulos en orden: ancla, número y textos de Keystatic. */
+const capitulos = [
+  { ancla: "como-llegar", numero: "01", textos: guia.capituloLlegar },
+  { ancla: "que-comer", numero: "02", textos: guia.capituloComer },
+  { ancla: "que-ver", numero: "03", textos: guia.capituloVer },
+  { ancla: "que-vivir", numero: "04", textos: guia.capituloVivir },
+] as const;
+const [llegar, comer, ver, vivir] = capitulos;
+
+/** Enlaces del riel de navegación: inicio, capítulos y preguntas. */
+const enlacesCapitulos = [
+  { ancla: "inicio-guia", nombre: t("guia.inicio"), marca: "·" },
+  ...capitulos.map((capitulo) => ({ ancla: capitulo.ancla, nombre: capitulo.textos.etiqueta, marca: capitulo.numero })),
+  { ancla: "preguntas-frecuentes", nombre: t("guia.preguntasFrecuentes"), marca: "?" },
+];
+---
+
+<NavegacionCapitulos etiqueta={t("guia.capitulos")} capitulos={enlacesCapitulos} />
+
+<PortadaGuia
+  antetitulo={guia.portada.antetitulo}
+  titulo={guia.portada.titulo}
+  tituloDestacado={guia.portada.tituloDestacado}
+  entrada={guia.portada.entrada}
+  textoDesliza={t("guia.desliza")}
+  anclaPrimerCapitulo={llegar.ancla}
+  imagen={portada}
+  imagenCelular={portadaCelular}
+  altImagen={t("guia.altPortada")}
+/>
+
+<DatosClave datos={guia.datosClave} etiquetaLista={t("guia.datosClave")} />
+
+<CapituloGuia
+  id={llegar.ancla}
+  numero={llegar.numero}
+  {...llegar.textos}
+  foto={{ imagen: fotoAeropuerto, alt: t("guia.altLlegar") }}
+>
+  <ComoLlegar enAvion={guia.enAvion} porCarretera={guia.porCarretera} />
+  <CuandoVenir
+    descripcion={guia.cuandoVenir.descripcion}
+    temporadas={guia.cuandoVenir.temporadas}
+    climaMensual={guia.climaMensual}
+    notaClima={guia.cuandoVenir.nota}
+  />
+</CapituloGuia>
+
+<CapituloGuia
+  id={comer.ancla}
+  numero={comer.numero}
+  {...comer.textos}
+  foto={{ imagen: fotoComer, imagenCelular: fotoComerCelular, alt: t("guia.altComer") }}
+  fotoDetalle={{ imagen: fotoTiritas, imagenCelular: fotoTiritasCelular, alt: t("guia.altComerDetalle") }}
+  invertido
+>
+  <ListaPlatillos platillos={guia.platillos} />
+</CapituloGuia>
+
+<CapituloGuia
+  id={ver.ancla}
+  numero={ver.numero}
+  {...ver.textos}
+  foto={{ imagen: fotoAtardecer, imagenCelular: fotoAtardecerCelular, alt: t("guia.altVer") }}
+  fotoDetalle={{ imagen: fotoPlayaLaRopa, imagenCelular: fotoPlayaLaRopaCelular, alt: t("guia.altVerDetalle") }}
+>
+  <ListaLugares lugares={guia.lugares} />
+</CapituloGuia>
+
+<CapituloGuia
+  id={vivir.ancla}
+  numero={vivir.numero}
+  {...vivir.textos}
+  foto={{ imagen: fotoPlaza, imagenCelular: fotoPlazaCelular, alt: t("guia.altVivir"), encuadre: "72% 50%" }}
+  fotoDetalle={{ imagen: fotoBallenas, imagenCelular: fotoBallenasCelular, alt: t("guia.altVivirDetalle") }}
+  invertido
+>
+  <ListaExperiencias experiencias={guia.experiencias} />
+</CapituloGuia>
+
+<PreguntasFrecuentes
+  antetitulo={t("guia.antesDeViajar")}
+  titulo={t("guia.preguntasFrecuentes")}
+  preguntas={guia.preguntasFrecuentes}
+/>
+
+<CierreGuia />

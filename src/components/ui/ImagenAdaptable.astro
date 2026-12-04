@@ -1,0 +1,115 @@
+---
+/**
+ * Imagen adaptable
+ * -----------------------------------------------------------------------------
+ * Imagen optimizada por Astro (AVIF y WebP, varios anchos) que sirve a cada
+ * dispositivo el archivo adecuado.
+ *
+ * - Con una sola imagen usa el componente <Picture> de Astro: el navegador
+ *   elige el ancho según la pantalla.
+ * - Con `imagenCelular` hace "dirección de arte": en celular (menos de 768 px)
+ *   muestra otra foto, normalmente vertical, y en tableta y escritorio la
+ *   principal. <Picture> no admite dos fotos distintas, así que en ese caso se
+ *   arma el <picture> con getImage(), que aplica la misma optimización.
+ *
+ * Convención de archivos: la versión de celular termina en "-cel.webp".
+ *
+ * @example
+ *   import portada from "../../assets/home/cover-hoteles-con-encanto-home.webp";
+ *   import portadaCelular from "../../assets/home/cover-hoteles-con-encanto-home-cel.webp";
+ *   <ImagenAdaptable imagen={portada} imagenCelular={portadaCelular} alt="…" prioridad />
+ */
+import type { ImageMetadata } from "astro";
+import { Picture, getImage } from "astro:assets";
+
+interface Props {
+  /** Imagen principal (tableta y escritorio, o todas si no hay versión de celular). */
+  imagen: ImageMetadata;
+  /** Versión para celular (opcional). */
+  imagenCelular?: ImageMetadata;
+  /** Texto alternativo. Vacío ("") solo si la imagen es decorativa. */
+  alt: string;
+  /** Atributo `sizes`: qué ancho ocupa la imagen en pantalla en tableta y escritorio. */
+  tamanos?: string;
+  /** Imagen visible al abrir la página (hero): se carga de inmediato y con prioridad. */
+  prioridad?: boolean;
+  /** Clase para el <img>, para darle tamaño y recorte desde el componente padre. */
+  class?: string;
+}
+
+const { imagen, imagenCelular, alt, tamanos = "100vw", prioridad = false, class: claseImagen } = Astro.props;
+
+/** Ancho máximo en el que se usa la versión de celular (debe coincidir con "tableta" en SCSS). */
+const anchoMaximoCelular = 767;
+
+/** Formatos modernos que se generan; el navegador usa el primero que soporte. */
+const formatos = ["avif", "webp"] as const;
+
+/**
+ * Anchos a generar: los de la lista menores al original, más el original.
+ * Astro no amplía imágenes, así que nunca se pide un ancho mayor.
+ */
+function anchosPara(img: ImageMetadata, anchosBase: number[]): number[] {
+  return [...anchosBase.filter((ancho) => ancho < img.width), img.width];
+}
+
+const anchosEscritorio = anchosPara(imagen, [480, 768, 1024, 1440, 1920]);
+const atributosCarga = {
+  loading: prioridad ? ("eager" as const) : ("lazy" as const),
+  decoding: prioridad ? ("sync" as const) : ("async" as const),
+  fetchpriority: prioridad ? ("high" as const) : undefined,
+};
+
+// Dirección de arte: se generan las fuentes de cada versión por separado.
+let fuentesCelular: Awaited<ReturnType<typeof getImage>>[] = [];
+let fuentesEscritorio: Awaited<ReturnType<typeof getImage>>[] = [];
+let respaldo: Awaited<ReturnType<typeof getImage>> | undefined;
+
+if (imagenCelular) {
+  const anchosCelular = anchosPara(imagenCelular, [320, 480, 640, 960]);
+  fuentesCelular = await Promise.all(
+    formatos.map((formato) => getImage({ src: imagenCelular, widths: anchosCelular, format: formato })),
+  );
+  fuentesEscritorio = await Promise.all(
+    formatos.map((formato) => getImage({ src: imagen, widths: anchosEscritorio, format: formato })),
+  );
+  // <img> de respaldo para navegadores sin soporte de <source>.
+  respaldo = await getImage({ src: imagen, format: "webp" });
+}
+---
+
+{
+  imagenCelular && respaldo ? (
+    <picture>
+      {fuentesCelular.map((fuente) => (
+        <source
+          media={`(max-width: ${anchoMaximoCelular}px)`}
+          type={`image/${fuente.options.format}`}
+          srcset={fuente.srcSet.attribute}
+          sizes="100vw"
+        />
+      ))}
+      {fuentesEscritorio.map((fuente) => (
+        <source type={`image/${fuente.options.format}`} srcset={fuente.srcSet.attribute} sizes={tamanos} />
+      ))}
+      <img
+        class={claseImagen}
+        src={respaldo.src}
+        width={imagen.width}
+        height={imagen.height}
+        alt={alt}
+        {...atributosCarga}
+      />
+    </picture>
+  ) : (
+    <Picture
+      src={imagen}
+      formats={[...formatos]}
+      widths={anchosEscritorio}
+      sizes={tamanos}
+      alt={alt}
+      class={claseImagen}
+      {...atributosCarga}
+    />
+  )
+}

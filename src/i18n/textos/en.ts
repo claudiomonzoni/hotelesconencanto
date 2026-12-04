@@ -47,4 +47,76 @@ export const textosEn: TextosIdioma = {
   // Inicio
   "inicio.tituloDestacado": "Find",
   "inicio.tituloResto": "your hotel in Zihuatanejo",
+  "inicio.entrada":
+    "Local hotels from the association. Pick yours and get your rate straight from the hotel on WhatsApp.",
+  "inicio.altPortada": "Aerial view of Zihuatanejo Bay at sunset",
+
+  // Garantías y aliados
+  "garantias.titulo": "Why ask here",
+  "garantias.sinRegistro": "No sign-up",
+  "garantias.sinComisiones": "No commissions",
+  "garantias.tarifaDirecta": "Direct hotel rates",
+  "aliados.titulo": "Partners",
+
+  // Buscador de hoteles
+  "buscador.etiqueta": "Search hotels",
+  "buscador.zona": "Area",
+  "buscador.cualquierZona": "Any area",
+  "buscador.playa": "Beach",
+  "buscador.playaIndistinta": "Doesn’t matter",
+  "buscador.noPuedeFaltar": "Must have",
+  "buscador.nadaEnEspecial": "Nothing specific",
+  "buscador.verHoteles": "See hotels",
+
+  // Zonas
+  "zona.centro": "Downtown",
+  "zona.playa-la-madera": "Playa La Madera",
+  "zona.playa-la-ropa": "Playa La Ropa",
+  "zona.playa-las-gatas": "Playa Las Gatas",
+  "zona.otras-zonas": "Other areas",
+
+  // Cercanía a la playa
+  "playa.frente": "Beachfront",
+  "playa.cerca": "Near the beach",
+
+  // Servicios
+  "servicio.alberca": "Pool",
+  "servicio.aire-acondicionado": "Air conditioning",
+  "servicio.cocineta": "Kitchenette",
+  "servicio.estacionamiento": "Parking",
+  "servicio.admite-mascotas": "Pet friendly",
+  "servicio.restaurante": "Restaurant",
+
+  // "Discover Zihuatanejo" guide
+  "guia.descripcionPagina":
+    "Zihuatanejo guide: how to get here by air or road, when to come, what to eat, what to see and what to do on the bay.",
+  "guia.capitulos": "Guide chapters",
+  "guia.inicio": "Start",
+  "guia.desliza": "Scroll to discover",
+  "guia.datosClave": "Zihuatanejo at a glance",
+  "guia.enAvion": "By air",
+  "guia.porCarretera": "By road",
+  "guia.aerolineas": "Airlines",
+  "guia.columnaDesde": "From",
+  "guia.columnaAuto": "By car",
+  "guia.columnaRuta": "Suggested route",
+  "guia.columnaAvion": "By air",
+  "guia.cuandoVenir": "When to come?",
+  "guia.tituloClima": "High temperature and rainfall by month",
+  "guia.mesesLluvia": "Rainy months",
+  "guia.mesesSecos": "Dry months",
+  "guia.deLluvia": "of rain",
+  "guia.antesDeViajar": "Before you travel",
+  "guia.preguntasFrecuentes": "Frequently asked questions",
+  "guia.cierreTitulo": "Ready to choose where to stay?",
+  "guia.cierreTexto": "Local association hotels, with direct WhatsApp inquiries.",
+  "guia.verOfertas": "See offers",
+  "guia.altPortada": "Sailboat on Zihuatanejo Bay with La Ropa beach and the mountains behind",
+  "guia.altLlegar": "Plane on the apron at Ixtapa-Zihuatanejo International Airport",
+  "guia.altComer": "Wood-grilled pescado a la talla with rice and salad",
+  "guia.altComerDetalle": "Plate of ceviche with avocado, watermelon and orange",
+  "guia.altVer": "Sunset over Zihuatanejo Bay with moored boats and a palm tree",
+  "guia.altVerDetalle": "La Ropa beach seen from above, between palm trees and hotels",
+  "guia.altVivir": "Zihuatanejo plaza at dusk with a fisherman statue and craft shops",
+  "guia.altVivirDetalle": "Three humpback whales swimming, seen from the air",
 };

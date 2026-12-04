@@ -6,43 +6,10 @@
  * src/pages solo eligen el layout y renderizan esta vista; así cada idioma
  * muestra exactamente lo mismo con sus textos.
  *
- * Por ahora solo tiene el titular; las secciones (hero con buscador, hoteles,
- * cómo funciona, guía, ofertas, eventos) se irán añadiendo como componentes.
+ * Secciones ya maquetadas: hero (titular, foto, buscador y franja de confianza).
+ * Pendientes: hoteles destacados, cómo funciona, guía, ofertas y eventos.
  */
-import Contenedor from "../ui/Contenedor.astro";
-import { idiomaDePagina } from "../../i18n/idiomas";
-import { traductor } from "../../i18n/traducir";
-
-const t = traductor(idiomaDePagina(Astro.currentLocale));
+import HeroInicio from "../inicio/HeroInicio.astro";
 ---
 
-<Contenedor etiqueta="section" class="inicio">
-  <h1 class="inicio__titulo">
-    <span class="inicio__titulo-destacado">{t("inicio.tituloDestacado")}</span>{" "}
-    {t("inicio.tituloResto")}
-  </h1>
-  <p class="inicio__entrada">{t("sitio.descripcion")}</p>
-</Contenedor>
-
-<style lang="scss">
-  .inicio {
-    display: grid;
-    gap: espacio(5);
-    padding-block: espacio(7) espacio(9);
-
-    @include desde("escritorio") {
-      grid-template-columns: 1.4fr 1fr;
-      align-items: end;
-    }
-  }
-
-  .inicio__titulo-destacado {
-    color: color("acento");
-  }
-
-  .inicio__entrada {
-    max-width: 42ch;
-    color: color("texto-secundario");
-    font-size: texto("grande");
-  }
-</style>
+<HeroInicio />

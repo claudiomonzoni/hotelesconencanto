@@ -1,0 +1,48 @@
+---
+/**
+ * Antetítulo
+ * -----------------------------------------------------------------------------
+ * Texto corto sobre un título (p. ej. "Cómo llegar" sobre el título del
+ * capítulo), precedido de una línea. Hereda el color del contenedor salvo en
+ * la variante `sobre-oscuro`, que se pinta en menta para leerse sobre fotos.
+ *
+ * @example <Antetitulo>Guía del destino</Antetitulo>
+ */
+interface Props {
+  /** Fondo sobre el que se muestra. */
+  variante?: "claro" | "sobre-oscuro";
+  /** Clase extra para el componente padre. */
+  class?: string;
+}
+
+const { variante = "claro", class: claseExtra } = Astro.props;
+---
+
+<p class:list={["antetitulo", `antetitulo--${variante}`, claseExtra]}><slot /></p>
+
+<style lang="scss">
+  .antetitulo {
+    display: flex;
+    align-items: center;
+    gap: espacio(3);
+    color: color("acento-texto");
+    font-size: texto("pequeno");
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    // Línea decorativa antes del texto.
+    &::before {
+      content: "";
+      flex: none;
+      width: 40px;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+    }
+  }
+
+  .antetitulo--sobre-oscuro {
+    color: color("menta");
+  }
+</style>

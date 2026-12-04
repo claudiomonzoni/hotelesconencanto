@@ -1,0 +1,558 @@
+portada:
+  antetitulo:
+    es: Guía del destino
+    en: Destination guide
+    fr: Guide de la destination
+  titulo:
+    es: Conoce
+    en: Discover
+    fr: Découvrez
+  tituloDestacado:
+    es: Zihuatanejo
+    en: Zihuatanejo
+    fr: Zihuatanejo
+  entrada:
+    es: Una bahía de pescadores en la Costa Grande de Guerrero, con mar tranquilo, cocina de puerto y atardeceres que no se olvidan. Te contamos cómo llegar, qué probar, qué ver y qué vivir.
+    en: A fishing bay on Guerrero’s Costa Grande, with calm water, harbor cooking and unforgettable sunsets. Here’s how to get here, what to eat, what to see and what to do.
+    fr: "Une baie de pêcheurs sur la Costa Grande du Guerrero : mer calme, cuisine de port et couchers de soleil inoubliables. Comment venir, quoi goûter, quoi voir et quoi vivre."
+datosClave:
+  - icono: sol
+    valor:
+      es: 26–32 °C
+      en: 26–32 °C
+      fr: 26–32 °C
+    etiqueta:
+      es: Clima cálido todo el año
+      en: Warm all year round
+      fr: Chaud toute l’année
+  - icono: avion
+    valor:
+      es: ≈ 1 h
+      en: ≈ 1 h
+      fr: ≈ 1 h
+    etiqueta:
+      es: De vuelo desde CDMX
+      en: Flight from Mexico City
+      fr: De vol depuis Mexico
+  - icono: ubicacion
+    valor:
+      es: ≈ 15 min
+      en: ≈ 15 min
+      fr: ≈ 15 min
+    etiqueta:
+      es: Del aeropuerto al centro
+      en: Airport to town
+      fr: De l’aéroport au centre
+  - icono: ballena
+    valor:
+      es: Dic–Mar
+      en: Dec–Mar
+      fr: Déc–Mars
+    etiqueta:
+      es: Temporada de ballenas
+      en: Whale season
+      fr: Saison des baleines
+capituloLlegar:
+  etiqueta:
+    es: Cómo llegar
+    en: Getting here
+    fr: Comment venir
+  titulo:
+    es: A una hora de vuelo, a un día de carretera
+    en: An hour by plane, a day by road
+    fr: Une heure d’avion, une journée de route
+  entrada:
+    es: El aeropuerto está a 15 minutos del centro y recibe vuelos directos desde la Ciudad de México todo el año. Si prefieres manejar, la Autopista Siglo XXI te baja de la sierra hasta el mar.
+    en: The airport is 15 minutes from town, with direct flights from Mexico City all year. If you’d rather drive, the Siglo XXI highway takes you from the mountains down to the sea.
+    fr: L’aéroport est à 15 minutes du centre, avec des vols directs depuis Mexico toute l’année. Par la route, l’autoroute Siglo XXI descend de la sierra jusqu’à la mer.
+enAvion:
+  descripcion:
+    es: Aeropuerto Internacional de Ixtapa-Zihuatanejo (ZIH). En temporada también hay vuelos desde Estados Unidos y Canadá.
+    en: Ixtapa-Zihuatanejo International Airport (ZIH). In season there are also flights from the US and Canada.
+    fr: Aéroport international d’Ixtapa-Zihuatanejo (ZIH). En saison, vols aussi depuis les États-Unis et le Canada.
+  aerolineas:
+    - Aeroméxico
+    - Volaris
+    - Viva Aerobus
+    - American Airlines
+    - Delta
+    - United
+    - Alaska Airlines
+    - WestJet
+    - Air Canada
+  nota:
+    es: Rutas y frecuencias cambian por temporada. Confirma con la aerolínea.
+    en: Routes and frequencies change by season. Check with the airline.
+    fr: Routes et fréquences varient selon la saison. Vérifiez auprès de la compagnie.
+porCarretera:
+  descripcion:
+    es: Maneja de día y carga gasolina antes de los tramos de sierra.
+    en: Drive in daylight and refuel before the mountain stretches.
+    fr: Roulez de jour et faites le plein avant les tronçons de montagne.
+  rutas:
+    - ciudad: Ciudad de México
+      tiempoEnAuto: 7–8 h
+      rutaSugerida:
+        es: Toluca · Morelia · Siglo XXI
+        en: Toluca · Morelia · Siglo XXI
+        fr: Toluca · Morelia · Siglo XXI
+      enAvion:
+        es: Directo ≈ 1 h
+        en: Direct ≈ 1 h
+        fr: Direct ≈ 1 h
+    - ciudad: Guadalajara
+      tiempoEnAuto: 7–8 h
+      rutaSugerida:
+        es: Uruapan · Siglo XXI
+        en: Uruapan · Siglo XXI
+        fr: Uruapan · Siglo XXI
+      enAvion:
+        es: Con escala
+        en: With a stop
+        fr: Avec escale
+    - ciudad: Toluca
+      tiempoEnAuto: 6–7 h
+      rutaSugerida:
+        es: Morelia · Siglo XXI o Cd. Altamirano
+        en: Morelia · Siglo XXI or Cd. Altamirano
+        fr: Morelia · Siglo XXI ou Cd. Altamirano
+      enAvion:
+        es: Vía CDMX
+        en: Via Mexico City
+        fr: Via Mexico
+    - ciudad: Querétaro
+      tiempoEnAuto: 7–8 h
+      rutaSugerida:
+        es: Morelia · Siglo XXI
+        en: Morelia · Siglo XXI
+        fr: Morelia · Siglo XXI
+      enAvion:
+        es: Vía CDMX
+        en: Via Mexico City
+        fr: Via Mexico
+    - ciudad: León, Gto.
+      tiempoEnAuto: 7–8 h
+      rutaSugerida:
+        es: Morelia · Siglo XXI
+        en: Morelia · Siglo XXI
+        fr: Morelia · Siglo XXI
+      enAvion:
+        es: Vía CDMX
+        en: Via Mexico City
+        fr: Via Mexico
+  nota:
+    es: Tiempos aproximados sin paradas.
+    en: Approximate non-stop times.
+    fr: Durées approximatives sans arrêt.
+cuandoVenir:
+  descripcion:
+    es: Hace calor todo el año. De noviembre a mayo casi no llueve; de junio a octubre llueve por las tardes y todo se pone verde.
+    en: It’s warm all year. November to May is nearly dry; June to October brings afternoon rain and everything turns green.
+    fr: Il fait chaud toute l’année. De novembre à mai, presque pas de pluie ; de juin à octobre, averses l’après-midi et tout reverdit.
+  temporadas:
+    - tono: alta
+      nombre:
+        es: Temporada alta
+        en: High season
+        fr: Haute saison
+      meses:
+        es: Dic–Abr · Semana Santa · Jul–Ago
+        en: Dec–Apr · Easter · Jul–Aug
+        fr: Déc–Avr · Pâques · Juil–Août
+      descripcion:
+        es: Más ambiente y mejor clima; reserva con tiempo.
+        en: Busiest, best weather; book early.
+        fr: Plus d’animation et meilleur climat ; réservez tôt.
+    - tono: baja
+      nombre:
+        es: Temporada baja
+        en: Low season
+        fr: Basse saison
+      meses:
+        es: May–Jun · Sep–Nov
+        en: May–Jun · Sep–Nov
+        fr: Mai–Juin · Sept–Nov
+      descripcion:
+        es: Playas tranquilas y mejores tarifas.
+        en: Quiet beaches and better rates.
+        fr: Plages calmes et meilleurs tarifs.
+  clima:
+    enero:
+      temperaturaMaxima: 31
+      lluviaMm: 5
+    febrero:
+      temperaturaMaxima: 31
+      lluviaMm: 2
+    marzo:
+      temperaturaMaxima: 31
+      lluviaMm: 1
+    abril:
+      temperaturaMaxima: 31
+      lluviaMm: 1
+    mayo:
+      temperaturaMaxima: 32
+      lluviaMm: 15
+    junio:
+      temperaturaMaxima: 32
+      lluviaMm: 180
+    julio:
+      temperaturaMaxima: 32
+      lluviaMm: 200
+    agosto:
+      temperaturaMaxima: 32
+      lluviaMm: 220
+    septiembre:
+      temperaturaMaxima: 31
+      lluviaMm: 300
+    octubre:
+      temperaturaMaxima: 32
+      lluviaMm: 120
+    noviembre:
+      temperaturaMaxima: 32
+      lluviaMm: 30
+    diciembre:
+      temperaturaMaxima: 31
+      lluviaMm: 10
+  nota:
+    es: "Promedios aproximados. Temporada de huracanes del Pacífico: mayo a noviembre."
+    en: "Approximate averages. Pacific hurricane season: May to November."
+    fr: "Moyennes approximatives. Saison des ouragans du Pacifique : mai à novembre."
+capituloComer:
+  etiqueta:
+    es: Qué comer
+    en: What to eat
+    fr: Quoi manger
+  titulo:
+    es: Del mar a la mesa, el mismo día
+    en: From the sea to your table, the same day
+    fr: De la mer à l’assiette, le jour même
+  entrada:
+    es: En Zihuatanejo se come lo que trajeron las lanchas esa mañana. Cocina sencilla, con limón, chile y fuego de leña, que se disfruta frente a la bahía.
+    en: In Zihuatanejo you eat what the boats brought in that morning. Simple cooking with lime, chili and wood fire, enjoyed facing the bay.
+    fr: À Zihuatanejo, on mange ce que les barques ont rapporté le matin. Une cuisine simple, citron vert, piment et feu de bois, face à la baie.
+platillos:
+  - nombre:
+      es: Tiritas de pescado
+      en: Tiritas
+      fr: Tiritas de poisson
+    descripcion:
+      es: Pescado crudo en tiras, curtido en limón con cebolla morada y chile. El platillo del puerto.
+      en: Raw fish strips cured in lime with red onion and chili. The port’s signature dish.
+      fr: Lamelles de poisson cru marinées au citron vert, oignon rouge et piment. Le plat du port.
+    distintivo:
+      es: Imperdible
+      en: Must try
+      fr: Incontournable
+  - nombre:
+      es: Pescado a la talla
+      en: Pescado a la talla
+      fr: Poisson a la talla
+    descripcion:
+      es: Pescado entero abierto, untado de chile y asado a las brasas.
+      en: Whole butterflied fish rubbed with chili and grilled over coals.
+      fr: Poisson entier ouvert, badigeonné de piment et grillé sur la braise.
+    distintivo:
+      es: ""
+      en: ""
+      fr: ""
+  - nombre:
+      es: Pozole verde
+      en: Green pozole
+      fr: Pozole vert
+    descripcion:
+      es: Caldo de maíz con pepita y chile verde, como manda la tradición guerrerense.
+      en: Hominy broth with pumpkin seed and green chili, the Guerrero way.
+      fr: Bouillon de maïs aux graines de courge et piment vert, à la mode du Guerrero.
+    distintivo:
+      es: Los jueves
+      en: Thursdays
+      fr: Le jeudi
+  - nombre:
+      es: Ceviche y cocteles
+      en: Ceviche and seafood cocktails
+      fr: Ceviche et cocktails de fruits de mer
+    descripcion:
+      es: Camarón, pulpo y caracol, frescos y con salsa de la casa.
+      en: Shrimp, octopus and conch, fresh with house salsa.
+      fr: Crevette, poulpe et conque, frais avec la sauce maison.
+    distintivo:
+      es: ""
+      en: ""
+      fr: ""
+  - nombre:
+      es: Mezcal y agua de coco
+      en: Mezcal and coconut water
+      fr: Mezcal et eau de coco
+    descripcion:
+      es: Mezcal de la sierra de Guerrero y coco recién abierto en la playa.
+      en: Mezcal from the Guerrero sierra and coconuts cracked open on the beach.
+      fr: Mezcal de la sierra du Guerrero et noix de coco ouverte sur la plage.
+    distintivo:
+      es: ""
+      en: ""
+      fr: ""
+capituloVer:
+  etiqueta:
+    es: Qué ver
+    en: What to see
+    fr: Quoi voir
+  titulo:
+    es: Una bahía, un pueblo y mucha historia
+    en: A bay, a town and plenty of history
+    fr: Une baie, un village et beaucoup d’histoire
+  entrada:
+    es: Playas de agua tranquila, un centro que se recorre a pie y, a poca distancia, vestigios de las culturas que habitaron la Costa Grande mucho antes del puerto.
+    en: Calm-water beaches, a town you can walk and, nearby, traces of the cultures that lived on the Costa Grande long before the port.
+    fr: Des plages aux eaux calmes, un centre à parcourir à pied et, tout près, les traces des cultures de la Costa Grande bien avant le port.
+lugares:
+  - icono: olas
+    nombre:
+      es: Playa La Ropa
+      en: La Ropa beach
+      fr: Plage La Ropa
+    descripcion:
+      es: Arena fina y mar calmado, ideal para nadar.
+      en: Fine sand and calm water, ideal for swimming.
+      fr: Sable fin et mer calme, idéale pour nager.
+    ubicacion:
+      es: En la bahía
+      en: In the bay
+      fr: Dans la baie
+  - icono: olas
+    nombre:
+      es: Playa Las Gatas
+      en: Las Gatas beach
+      fr: Plage Las Gatas
+    descripcion:
+      es: Se llega en lancha desde el muelle; agua clara para esnórquel.
+      en: Reached by boat from the pier; clear water for snorkeling.
+      fr: Accès en bateau depuis le quai ; eau claire pour le snorkeling.
+    ubicacion:
+      es: 10 min en lancha
+      en: 10 min by boat
+      fr: 10 min en bateau
+  - icono: ubicacion
+    nombre:
+      es: Centro y Paseo del Pescador
+      en: Town and Paseo del Pescador
+      fr: Centre et Paseo del Pescador
+    descripcion:
+      es: El muelle, el mercado de artesanías y calles de pueblo para caminar sin prisa.
+      en: The pier, the craft market and village streets to stroll.
+      fr: Le quai, le marché artisanal et des rues à parcourir sans hâte.
+    ubicacion:
+      es: Pueblo Mágico
+      en: Pueblo Mágico
+      fr: Pueblo Mágico
+  - icono: piramide
+    nombre:
+      es: Zona arqueológica Xihuacan
+      en: Xihuacan archaeological site
+      fr: Site archéologique de Xihuacan
+    descripcion:
+      es: En Soledad de Maciel, con museo de sitio de la cultura de la Costa Grande.
+      en: In Soledad de Maciel, with a site museum of Costa Grande culture.
+      fr: À Soledad de Maciel, avec un musée de site sur la culture de la Costa Grande.
+    ubicacion:
+      es: ≈ 45 min en auto
+      en: ≈ 45 min by car
+      fr: ≈ 45 min en voiture
+  - icono: brujula
+    nombre:
+      es: Museo Arqueológico de la Costa Grande
+      en: Costa Grande Archaeological Museum
+      fr: Musée archéologique de la Costa Grande
+    descripcion:
+      es: Pequeño museo frente al mar con la historia de la región.
+      en: A small seafront museum on the region’s history.
+      fr: Petit musée en bord de mer sur l’histoire de la région.
+    ubicacion:
+      es: En el centro
+      en: In town
+      fr: Au centre
+  - icono: olas
+    nombre:
+      es: Isla Ixtapa
+      en: Isla Ixtapa
+      fr: Isla Ixtapa
+    descripcion:
+      es: Playas pequeñas y arrecife, a un paseo corto en lancha desde Playa Linda.
+      en: Small beaches and reef, a short boat ride from Playa Linda.
+      fr: Petites plages et récif, à une courte traversée depuis Playa Linda.
+    ubicacion:
+      es: ≈ 25 min
+      en: ≈ 25 min
+      fr: ≈ 25 min
+capituloVivir:
+  etiqueta:
+    es: Qué vivir
+    en: What to experience
+    fr: Quoi vivre
+  titulo:
+    es: Ballenas, olas y atardeceres
+    en: Whales, waves and sunsets
+    fr: Baleines, vagues et couchers de soleil
+  entrada:
+    es: "Aquí los días se miden por la marea: salir en lancha a buscar ballenas, nadar entre peces de colores, tomar una ola en Troncones o simplemente ver caer el sol."
+    en: "Here days follow the tide: head out by boat to look for whales, swim among bright fish, catch a wave in Troncones or simply watch the sun go down."
+    fr: "Ici, les journées suivent la marée : partir en bateau voir les baleines, nager parmi les poissons, prendre une vague à Troncones ou regarder le soleil se coucher."
+experiencias:
+  - icono: ballena
+    nombre:
+      es: Avistamiento de ballenas
+      en: Whale watching
+      fr: Observation des baleines
+    descripcion:
+      es: La ballena jorobada llega a aparearse y tener a sus crías; a veces la acompañan delfines.
+      en: Humpbacks come to mate and calve, sometimes joined by dolphins.
+      fr: Les baleines à bosse viennent s’accoupler et mettre bas, parfois avec des dauphins.
+    cuando:
+      es: Dic–Mar
+      en: Dec–Mar
+      fr: Déc–Mars
+  - icono: olas
+    nombre:
+      es: Esnórquel y buceo
+      en: Snorkeling and diving
+      fr: Snorkeling et plongée
+    descripcion:
+      es: Peces de colores en Las Gatas e Isla Ixtapa; agua más clara en temporada seca.
+      en: Bright fish at Las Gatas and Isla Ixtapa; clearest water in the dry season.
+      fr: Poissons colorés à Las Gatas et Isla Ixtapa ; eau plus claire en saison sèche.
+    cuando:
+      es: Nov–May
+      en: Nov–May
+      fr: Nov–Mai
+  - icono: olas
+    nombre:
+      es: Surf en Troncones
+      en: Surfing in Troncones
+      fr: Surf à Troncones
+    descripcion:
+      es: Olas para todos los niveles, escuelas y renta de tablas.
+      en: Waves for every level, schools and board rental.
+      fr: Vagues pour tous niveaux, écoles et location de planches.
+    cuando:
+      es: Todo el año
+      en: All year
+      fr: Toute l’année
+  - icono: brujula
+    nombre:
+      es: Aves en Barra de Potosí
+      en: Birds at Barra de Potosí
+      fr: Oiseaux à Barra de Potosí
+    descripcion:
+      es: Laguna y manglar con garzas, pelícanos y espátulas rosadas.
+      en: Lagoon and mangroves with herons, pelicans and roseate spoonbills.
+      fr: "Lagune et mangrove : hérons, pélicans et spatules rosées."
+    cuando:
+      es: Mejor al amanecer
+      en: Best at dawn
+      fr: Idéal à l’aube
+  - icono: sol
+    nombre:
+      es: Atardecer en Playa Larga
+      en: Sunset at Playa Larga
+      fr: Coucher de soleil à Playa Larga
+    descripcion:
+      es: Kilómetros de arena abierta, palapas y cocos frente al Pacífico.
+      en: Miles of open sand, palapas and coconuts facing the Pacific.
+      fr: Des kilomètres de sable, palapas et noix de coco face au Pacifique.
+    cuando:
+      es: Todos los días
+      en: Every day
+      fr: Tous les jours
+  - icono: pez
+    nombre:
+      es: Pesca deportiva
+      en: Sport fishing
+      fr: Pêche sportive
+    descripcion:
+      es: Salidas desde el muelle por pez vela, marlín y dorado.
+      en: Trips from the pier for sailfish, marlin and mahi-mahi.
+      fr: "Sorties depuis le quai : voilier, marlin et dorade coryphène."
+    cuando:
+      es: Todo el año
+      en: All year
+      fr: Toute l’année
+preguntasFrecuentes:
+  - pregunta:
+      es: ¿Cómo llego a Zihuatanejo?
+      en: How do I get to Zihuatanejo?
+      fr: Comment aller à Zihuatanejo ?
+    respuesta:
+      es: En avión al aeropuerto ZIH (≈ 1 h desde CDMX) o por carretera, de 6 a 8 horas desde el centro del país.
+      en: Fly into ZIH (≈ 1 h from Mexico City) or drive, 6 to 8 hours from central Mexico.
+      fr: En avion jusqu’à ZIH (≈ 1 h depuis Mexico) ou par la route, 6 à 8 heures depuis le centre du pays.
+  - pregunta:
+      es: ¿Qué aerolíneas vuelan a Zihuatanejo?
+      en: Which airlines fly to Zihuatanejo?
+      fr: Quelles compagnies desservent Zihuatanejo ?
+    respuesta:
+      es: Aeroméxico, Volaris y Viva Aerobus desde México; en temporada, aerolíneas de Estados Unidos y Canadá. Las rutas cambian, confirma con cada aerolínea.
+      en: Aeroméxico, Volaris and Viva Aerobus within Mexico; in season, US and Canadian airlines. Routes change, so check with each airline.
+      fr: Aeroméxico, Volaris et Viva Aerobus au Mexique ; en saison, des compagnies américaines et canadiennes. Les routes changent, vérifiez.
+  - pregunta:
+      es: ¿Cuántas horas son de la CDMX a Zihuatanejo en auto?
+      en: How long is the drive from Mexico City?
+      fr: Combien d’heures de route depuis Mexico ?
+    respuesta:
+      es: Entre 7 y 8 horas sin paradas, por Morelia y la Autopista Siglo XXI. Desde Guadalajara, Querétaro o León son de 7 a 8 horas, y desde Toluca de 6 a 7.
+      en: About 7 to 8 hours non-stop via Morelia and the Siglo XXI highway. From Guadalajara, Querétaro or León it’s 7 to 8 hours; from Toluca, 6 to 7.
+      fr: Entre 7 et 8 heures sans arrêt, par Morelia et l’autoroute Siglo XXI. Depuis Guadalajara, Querétaro ou León, 7 à 8 heures ; depuis Toluca, 6 à 7.
+  - pregunta:
+      es: ¿Cuál es la mejor época para ir?
+      en: When is the best time to go?
+      fr: Quelle est la meilleure période ?
+    respuesta:
+      es: De noviembre a mayo hay cielos despejados y poca lluvia. De diciembre a marzo además puedes ver ballenas.
+      en: November to May brings clear skies and little rain. December to March is also whale season.
+      fr: De novembre à mai, ciel dégagé et peu de pluie. De décembre à mars, c’est aussi la saison des baleines.
+  - pregunta:
+      es: ¿Qué temperatura hace?
+      en: What’s the temperature like?
+      fr: Quelle température fait-il ?
+    respuesta:
+      es: Máximas de 31 a 32 °C y mínimas de 21 a 24 °C casi todo el año. El mar se mantiene cálido.
+      en: Highs of 31–32 °C and lows of 21–24 °C most of the year. The sea stays warm.
+      fr: Maximales de 31 à 32 °C et minimales de 21 à 24 °C presque toute l’année. La mer reste chaude.
+  - pregunta:
+      es: ¿Cuándo llueve?
+      en: When does it rain?
+      fr: Quand pleut-il ?
+    respuesta:
+      es: De junio a octubre, sobre todo por la tarde o la noche. Septiembre es el mes más lluvioso.
+      en: June to October, mostly afternoons or evenings. September is the wettest month.
+      fr: De juin à octobre, surtout l’après-midi ou la nuit. Septembre est le mois le plus pluvieux.
+  - pregunta:
+      es: ¿Cuándo es temporada alta y temporada baja?
+      en: When are high and low season?
+      fr: Quand sont la haute et la basse saison ?
+    respuesta:
+      es: "Temporada alta: diciembre a abril, Semana Santa y vacaciones de verano. Temporada baja: mayo, junio y de septiembre a noviembre, con mejores tarifas."
+      en: "High season: December to April, Easter and summer holidays. Low season: May, June and September to November, with better rates."
+      fr: "Haute saison : décembre à avril, Pâques et vacances d’été. Basse saison : mai, juin et septembre à novembre, avec de meilleurs tarifs."
+  - pregunta:
+      es: ¿Cuándo se ven ballenas en Zihuatanejo?
+      en: When can you see whales?
+      fr: Quand voir les baleines ?
+    respuesta:
+      es: La ballena jorobada se ve de diciembre a marzo. Los recorridos salen del muelle municipal.
+      en: Humpback whales are seen from December to March. Tours leave from the town pier.
+      fr: Les baleines à bosse s’observent de décembre à mars. Les sorties partent du quai municipal.
+  - pregunta:
+      es: ¿Zihuatanejo e Ixtapa son lo mismo?
+      en: Are Zihuatanejo and Ixtapa the same?
+      fr: Zihuatanejo et Ixtapa, c’est pareil ?
+    respuesta:
+      es: Son vecinos, a unos 10 minutos. Zihuatanejo es el pueblo con su bahía; Ixtapa es la zona hotelera planeada.
+      en: They’re neighbors, about 10 minutes apart. Zihuatanejo is the town and bay; Ixtapa is the planned resort area.
+      fr: Voisines, à environ 10 minutes. Zihuatanejo est le village et sa baie ; Ixtapa, la zone hôtelière planifiée.
+  - pregunta:
+      es: ¿Necesito auto?
+      en: Do I need a car?
+      fr: Faut-il une voiture ?
+    respuesta:
+      es: "No es indispensable: el centro y las playas de la bahía están cerca y hay taxis. Un auto ayuda para Troncones, Barra de Potosí o Xihuacan."
+      en: "Not essential: town and bay beaches are close and taxis are easy. A car helps for Troncones, Barra de Potosí or Xihuacan."
+      fr: "Pas indispensable : centre et plages sont proches et les taxis nombreux. Une voiture aide pour Troncones, Barra de Potosí ou Xihuacan."

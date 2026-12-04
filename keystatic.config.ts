@@ -15,59 +15,71 @@
  *   src/content/hoteles/<slug>/fr/descripcion.mdx  … en francés
  *
  * Los datos iniciales vienen del padrón de la AMHMZ (Excel, marzo de 2026).
+ *
+ * Singleton "Guía Conoce Zihuatanejo" (src/content/guia/index.yaml): datos que
+ * cambian con el tiempo (aerolíneas, rutas, temporadas, clima, preguntas
+ * frecuentes) y los textos de cada capítulo, con cada texto en es/en/fr lado
+ * a lado. La página los lee con src/datos/guia.ts.
  */
-import { collection, config, fields } from "@keystatic/core";
+import { collection, config, fields, singleton } from "@keystatic/core";
+import {
+  mesesDelAnio,
+  opcionesCercaniaPlaya,
+  opcionesIconosGuia,
+  opcionesServicios,
+  opcionesTonoTemporada,
+  opcionesZonas,
+} from "./src/datos/catalogos";
+
+// -----------------------------------------------------------------------------
+// Ayudantes de la guía "Conoce Zihuatanejo"
+// -----------------------------------------------------------------------------
 
 /**
- * Servicios que puede ofrecer un hotel (columnas "SERVICIOS" del padrón).
- * El valor es la clave interna; las traducciones para el sitio viven en
- * src/i18n/textos.
+ * Un mismo texto en los tres idiomas, uno junto al otro en el panel.
+ * Se guarda como { es, en, fr }.
  */
-export const opcionesServicios = [
-  { label: "Aire acondicionado", value: "aire-acondicionado" },
-  { label: "Ventilador", value: "ventilador" },
-  { label: "TV en la habitación", value: "tv-habitacion" },
-  { label: "TV por cable", value: "tv-cable" },
-  { label: "TV en el lobby", value: "tv-lobby" },
-  { label: "Teléfono en la habitación", value: "telefono-habitacion" },
-  { label: "Teléfono en el lobby", value: "telefono-lobby" },
-  { label: "Caja de seguridad en la habitación", value: "caja-seguridad-habitacion" },
-  { label: "Caja de seguridad en recepción", value: "caja-seguridad-recepcion" },
-  { label: "Cocineta", value: "cocineta" },
-  { label: "Minibar / frigobar", value: "frigobar" },
-  { label: "Jacuzzi", value: "jacuzzi" },
-  { label: "Agua caliente", value: "agua-caliente" },
-  { label: "Wi-Fi en habitaciones", value: "wifi-habitaciones" },
-  { label: "Wi-Fi en áreas comunes", value: "wifi-areas-comunes" },
-  { label: "Restaurante", value: "restaurante" },
-  { label: "Snack bar", value: "snack-bar" },
-  { label: "Bar", value: "bar" },
-  { label: "Servicio a cuartos", value: "servicio-cuartos" },
-  { label: "Alberca", value: "alberca" },
-  { label: "Estacionamiento", value: "estacionamiento" },
-  { label: "Renta o préstamo de computadora", value: "computadora" },
-  { label: "Admite mascotas", value: "admite-mascotas" },
-  { label: "Agencia de viajes / tours", value: "tours" },
-  { label: "Lavandería", value: "lavanderia" },
-  { label: "Servicio médico", value: "servicio-medico" },
-  { label: "Boutiques", value: "boutiques" },
-] as const;
+function textoTrilingue(etiqueta: string, opciones: { largo?: boolean; descripcion?: string; obligatorio?: boolean } = {}) {
+  const { largo = false, descripcion, obligatorio = true } = opciones;
+  const campo = (idioma: string) =>
+    fields.text({
+      label: idioma,
+      multiline: largo,
+      validation: obligatorio ? { length: { min: 1 } } : undefined,
+    });
+  return fields.object(
+    { es: campo("Español"), en: campo("English"), fr: campo("Français") },
+    { label: etiqueta, description: descripcion, layout: largo ? [12, 12, 12] : [4, 4, 4] },
+  );
+}
 
-/** Zonas de Zihuatanejo para filtrar hoteles. */
-export const opcionesZonas = [
-  { label: "Centro", value: "centro" },
-  { label: "Playa La Madera", value: "playa-la-madera" },
-  { label: "Playa La Ropa", value: "playa-la-ropa" },
-  { label: "Playa Las Gatas", value: "playa-las-gatas" },
-  { label: "Otras zonas", value: "otras-zonas" },
-] as const;
+/** Selector del icono que acompaña a un dato, lugar o experiencia. */
+function iconoGuia() {
+  return fields.select({ label: "Icono", options: opcionesIconosGuia, defaultValue: "olas" });
+}
 
-/** Qué tan cerca está el hotel de la playa (columnas "UBICACIÓN" del padrón). */
-export const opcionesCercaniaPlaya = [
-  { label: "Frente a la playa", value: "frente" },
-  { label: "Cerca de la playa", value: "cerca" },
-  { label: "No indicado", value: "no-indicado" },
-] as const;
+/** Encabezado de un capítulo de la guía: etiqueta corta, título y párrafo de entrada. */
+function encabezadoCapitulo(nombreCapitulo: string) {
+  return fields.object(
+    {
+      etiqueta: textoTrilingue("Etiqueta", { descripcion: "Nombre corto del capítulo (también en la navegación)." }),
+      titulo: textoTrilingue("Título"),
+      entrada: textoTrilingue("Entrada", { largo: true }),
+    },
+    { label: nombreCapitulo },
+  );
+}
+
+/** Temperatura máxima y lluvia de un mes. */
+function climaDelMes(mes: string) {
+  return fields.object(
+    {
+      temperaturaMaxima: fields.integer({ label: "Máx. °C", validation: { isRequired: true, min: 0, max: 50 } }),
+      lluviaMm: fields.integer({ label: "Lluvia (mm)", validation: { isRequired: true, min: 0, max: 1000 } }),
+    },
+    { label: mes.charAt(0).toUpperCase() + mes.slice(1), layout: [6, 6] },
+  );
+}
 
 /**
  * Textos de un hotel en un idioma. Se repite para es, en y fr.
@@ -252,6 +264,176 @@ export default config({
         es: textosHotel("Español (México)"),
         en: textosHotel("English (US)"),
         fr: textosHotel("Français (Canada)"),
+      },
+    }),
+  },
+
+  singletons: {
+    /**
+     * Guía del destino (/conoce-zihuatanejo, /en/discover-zihuatanejo,
+     * /fr/decouvrir-zihuatanejo). Reúne los datos que cambian con el tiempo
+     * (aerolíneas, rutas, temporadas, clima, preguntas frecuentes) para
+     * poder actualizarlos sin tocar código. Se guarda en src/content/guia/index.yaml.
+     */
+    guia: singleton({
+      label: "Guía Conoce Zihuatanejo",
+      path: "src/content/guia/",
+      format: { data: "yaml" },
+      schema: {
+        // ---------------------------------------------------------------------
+        // Portada y datos clave
+        // ---------------------------------------------------------------------
+        portada: fields.object(
+          {
+            antetitulo: textoTrilingue("Antetítulo"),
+            titulo: textoTrilingue("Título"),
+            tituloDestacado: textoTrilingue("Título destacado", { descripcion: "Se muestra en color menta después del título." }),
+            entrada: textoTrilingue("Entrada", { largo: true }),
+          },
+          { label: "Portada" },
+        ),
+        datosClave: fields.array(
+          fields.object({
+            icono: iconoGuia(),
+            valor: textoTrilingue("Valor", { descripcion: "Dato corto y llamativo. Ej.: 26–32 °C" }),
+            etiqueta: textoTrilingue("Etiqueta"),
+          }),
+          {
+            label: "Datos clave",
+            description: "Tarjetas bajo la portada. Se ven mejor en grupos de 4.",
+            itemLabel: (dato) => `${dato.fields.valor.fields.es.value} · ${dato.fields.etiqueta.fields.es.value}`,
+            validation: { length: { max: 8 } },
+          },
+        ),
+
+        // ---------------------------------------------------------------------
+        // 01 · Cómo llegar
+        // ---------------------------------------------------------------------
+        capituloLlegar: encabezadoCapitulo("01 · Cómo llegar"),
+        enAvion: fields.object(
+          {
+            descripcion: textoTrilingue("Descripción", { largo: true }),
+            aerolineas: fields.array(fields.text({ label: "Aerolínea", validation: { length: { min: 1 } } }), {
+              label: "Aerolíneas",
+              description: "Aerolíneas que vuelan a ZIH. Agrega, quita o reordena según la temporada.",
+              itemLabel: (aerolinea) => aerolinea.value || "Aerolínea",
+            }),
+            nota: textoTrilingue("Nota", { largo: true, obligatorio: false }),
+          },
+          { label: "En avión" },
+        ),
+        porCarretera: fields.object(
+          {
+            descripcion: textoTrilingue("Descripción", { largo: true }),
+            rutas: fields.array(
+              fields.object({
+                ciudad: fields.text({ label: "Ciudad de origen", validation: { length: { min: 1 } } }),
+                tiempoEnAuto: fields.text({ label: "Tiempo en auto", description: "Ej.: 7–8 h" }),
+                rutaSugerida: textoTrilingue("Ruta sugerida"),
+                enAvion: textoTrilingue("En avión", { descripcion: "Ej.: Directo ≈ 1 h, Con escala, Vía CDMX." }),
+              }),
+              {
+                label: "Rutas",
+                itemLabel: (ruta) => `${ruta.fields.ciudad.value} · ${ruta.fields.tiempoEnAuto.value}`,
+              },
+            ),
+            nota: textoTrilingue("Nota", { largo: true, obligatorio: false }),
+          },
+          { label: "Por carretera" },
+        ),
+
+        // ---------------------------------------------------------------------
+        // Cuándo venir: temporadas y clima
+        // ---------------------------------------------------------------------
+        cuandoVenir: fields.object(
+          {
+            descripcion: textoTrilingue("Descripción", { largo: true }),
+            temporadas: fields.array(
+              fields.object({
+                tono: fields.select({ label: "Color", options: opcionesTonoTemporada, defaultValue: "alta" }),
+                nombre: textoTrilingue("Nombre"),
+                meses: textoTrilingue("Meses", { descripcion: "Ej.: Dic–Abr · Semana Santa · Jul–Ago" }),
+                descripcion: textoTrilingue("Descripción"),
+              }),
+              {
+                label: "Temporadas",
+                itemLabel: (temporada) =>
+                  `${temporada.fields.nombre.fields.es.value} · ${temporada.fields.meses.fields.es.value}`,
+              },
+            ),
+            clima: fields.object(
+              Object.fromEntries(mesesDelAnio.map((mes) => [mes, climaDelMes(mes)])) as Record<
+                (typeof mesesDelAnio)[number],
+                ReturnType<typeof climaDelMes>
+              >,
+              {
+                label: "Clima por mes",
+                description: "Promedios. Los meses con 100 mm de lluvia o más se marcan como lluviosos en la gráfica.",
+              },
+            ),
+            nota: textoTrilingue("Nota del clima", { largo: true, obligatorio: false }),
+          },
+          { label: "Cuándo venir" },
+        ),
+
+        // ---------------------------------------------------------------------
+        // 02 · Qué comer
+        // ---------------------------------------------------------------------
+        capituloComer: encabezadoCapitulo("02 · Qué comer"),
+        platillos: fields.array(
+          fields.object({
+            nombre: textoTrilingue("Platillo"),
+            descripcion: textoTrilingue("Descripción", { largo: true }),
+            distintivo: textoTrilingue("Distintivo", {
+              obligatorio: false,
+              descripcion: "Opcional. Ej.: Imperdible, Los jueves.",
+            }),
+          }),
+          { label: "Platillos", itemLabel: (platillo) => platillo.fields.nombre.fields.es.value || "Platillo" },
+        ),
+
+        // ---------------------------------------------------------------------
+        // 03 · Qué ver
+        // ---------------------------------------------------------------------
+        capituloVer: encabezadoCapitulo("03 · Qué ver"),
+        lugares: fields.array(
+          fields.object({
+            icono: iconoGuia(),
+            nombre: textoTrilingue("Lugar"),
+            descripcion: textoTrilingue("Descripción", { largo: true }),
+            ubicacion: textoTrilingue("Ubicación o distancia", { descripcion: "Ej.: En la bahía, 10 min en lancha." }),
+          }),
+          { label: "Lugares", itemLabel: (lugar) => lugar.fields.nombre.fields.es.value || "Lugar" },
+        ),
+
+        // ---------------------------------------------------------------------
+        // 04 · Qué vivir
+        // ---------------------------------------------------------------------
+        capituloVivir: encabezadoCapitulo("04 · Qué vivir"),
+        experiencias: fields.array(
+          fields.object({
+            icono: iconoGuia(),
+            nombre: textoTrilingue("Experiencia"),
+            descripcion: textoTrilingue("Descripción", { largo: true }),
+            cuando: textoTrilingue("Cuándo", { descripcion: "Ej.: Dic–Mar, Todo el año." }),
+          }),
+          { label: "Experiencias", itemLabel: (experiencia) => experiencia.fields.nombre.fields.es.value || "Experiencia" },
+        ),
+
+        // ---------------------------------------------------------------------
+        // Preguntas frecuentes
+        // ---------------------------------------------------------------------
+        preguntasFrecuentes: fields.array(
+          fields.object({
+            pregunta: textoTrilingue("Pregunta"),
+            respuesta: textoTrilingue("Respuesta", { largo: true }),
+          }),
+          {
+            label: "Preguntas frecuentes",
+            description: "También se publican como datos estructurados (FAQPage) para buscadores.",
+            itemLabel: (faq) => faq.fields.pregunta.fields.es.value || "Pregunta",
+          },
+        ),
       },
     }),
   },

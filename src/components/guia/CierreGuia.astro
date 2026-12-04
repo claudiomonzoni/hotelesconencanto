@@ -1,0 +1,87 @@
+---
+/**
+ * Cierre de la guía
+ * -----------------------------------------------------------------------------
+ * Bloque azul marino al final de la guía que invita a elegir hotel o a ver
+ * las ofertas.
+ */
+import Boton from "../ui/Boton.astro";
+import Contenedor from "../ui/Contenedor.astro";
+import { idiomaDePagina } from "../../i18n/idiomas";
+import { rutaDe } from "../../i18n/rutas";
+import { traductor } from "../../i18n/traducir";
+
+const idioma = idiomaDePagina(Astro.currentLocale);
+const t = traductor(idioma);
+---
+
+<section class="cierre-guia" aria-labelledby="titulo-cierre-guia">
+  <Contenedor>
+    <div class="cierre-guia__panel">
+      <div class="cierre-guia__textos">
+        <h2 id="titulo-cierre-guia" class="cierre-guia__titulo">{t("guia.cierreTitulo")}</h2>
+        <p class="cierre-guia__texto">{t("guia.cierreTexto")}</p>
+      </div>
+      <div class="cierre-guia__acciones">
+        <Boton enlace={rutaDe("hoteles", idioma)} variante="whatsapp" icono="flecha-derecha">
+          {t("navegacion.encuentraHospedaje")}
+        </Boton>
+        <Boton enlace={rutaDe("ofertas", idioma)} variante="contorno" class="cierre-guia__secundario">
+          {t("guia.verOfertas")}
+        </Boton>
+      </div>
+    </div>
+  </Contenedor>
+</section>
+
+<style lang="scss">
+  .cierre-guia {
+    padding-block: espacio(8);
+
+    @include desde("tableta") {
+      padding-block: espacio(9);
+    }
+  }
+
+  .cierre-guia__panel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: espacio(5);
+    padding: espacio(5);
+    border-radius: radio("grande");
+    background: color("marino");
+    color: color("superficie");
+
+    @include desde("tableta") {
+      padding: espacio(7);
+    }
+  }
+
+  .cierre-guia__textos {
+    display: grid;
+    gap: espacio(2);
+  }
+
+  .cierre-guia__titulo {
+    color: color("superficie");
+  }
+
+  .cierre-guia__texto {
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  .cierre-guia__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: espacio(3);
+  }
+
+  // Botón de contorno en versión clara sobre el fondo oscuro.
+  .cierre-guia :global(.cierre-guia__secundario) {
+    border-color: rgba(255, 255, 255, 0.6);
+    background: transparent;
+    color: color("superficie");
+  }
+</style>

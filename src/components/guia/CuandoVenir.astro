@@ -1,0 +1,128 @@
+---
+/**
+ * Cuándo venir
+ * -----------------------------------------------------------------------------
+ * Cierre del capítulo 01: texto, tarjetas de temporada (alta en naranja, baja
+ * en menta) y la gráfica de clima mensual. Todo editable en Keystatic
+ * (singleton `guia` › Cuándo venir).
+ */
+import Icono from "../ui/Icono.astro";
+import GraficaClima from "./GraficaClima.astro";
+import type { ClimaMes } from "../../datos/guia";
+import type { TonoTemporada } from "../../datos/catalogos";
+import { idiomaDePagina } from "../../i18n/idiomas";
+import { traductor } from "../../i18n/traducir";
+
+interface Props {
+  descripcion: string;
+  temporadas: { tono: TonoTemporada; nombre: string; meses: string; descripcion: string }[];
+  climaMensual: ClimaMes[];
+  notaClima: string;
+}
+
+const { descripcion, temporadas, climaMensual, notaClima } = Astro.props;
+const t = traductor(idiomaDePagina(Astro.currentLocale));
+---
+
+<div class="cuando-venir" id="clima">
+  <div class="cuando-venir__texto">
+    <h3 class="cuando-venir__titulo"><Icono nombre="sol" tamano={24} />{t("guia.cuandoVenir")}</h3>
+    <p>{descripcion}</p>
+    <ul class="cuando-venir__temporadas">
+      {
+        temporadas.map((temporada) => (
+          <li class:list={["temporada", `temporada--${temporada.tono}`]}>
+            <h4 class="temporada__nombre">{temporada.nombre}</h4>
+            <strong class="temporada__meses">{temporada.meses}</strong>
+            <p class="temporada__descripcion">{temporada.descripcion}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+
+  <div>
+    <GraficaClima meses={climaMensual} />
+    {notaClima && <p class="cuando-venir__nota">{notaClima}</p>}
+  </div>
+</div>
+
+<style lang="scss">
+  .cuando-venir {
+    display: grid;
+    gap: espacio(5);
+    margin-top: espacio(7);
+    scroll-margin-top: espacio(5);
+
+    @include desde("escritorio") {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      align-items: center;
+      gap: espacio(7);
+    }
+  }
+
+  .cuando-venir__texto {
+    display: grid;
+    gap: espacio(3);
+  }
+
+  .cuando-venir__titulo {
+    display: flex;
+    align-items: center;
+    gap: espacio(3);
+    color: color("marino");
+
+    :global(.icono) {
+      color: color("primario");
+    }
+  }
+
+  .cuando-venir__temporadas {
+    display: grid;
+    gap: espacio(3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include desde("tableta") {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .temporada {
+    display: grid;
+    align-content: start;
+    gap: espacio(1);
+    padding: espacio(4);
+    border-radius: radio("mediano");
+    background: rgba(255, 255, 255, 0.6);
+  }
+
+  .temporada__nombre {
+    font-size: texto("grande");
+  }
+
+  .temporada--alta .temporada__nombre {
+    color: color("acento-texto");
+  }
+
+  // Menta oscurecida para tener contraste como texto.
+  .temporada--baja .temporada__nombre {
+    color: #1f7f63;
+  }
+
+  .temporada__meses,
+  .temporada__descripcion {
+    font-size: texto("pequeno");
+  }
+
+  .temporada__descripcion,
+  .cuando-venir__nota {
+    color: color("texto-secundario");
+  }
+
+  .cuando-venir__nota {
+    margin-top: espacio(3);
+    font-size: texto("diminuto");
+  }
+</style>

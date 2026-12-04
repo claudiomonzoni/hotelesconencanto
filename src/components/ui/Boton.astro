@@ -7,6 +7,8 @@
  *   - principal:  azul HCE, acción más importante de la vista.
  *   - contorno:   blanco con borde azul, acción secundaria.
  *   - whatsapp:   menta, solo para iniciar la consulta por WhatsApp.
+ *   - destacado:  menta con esquinas medianas, para acciones dentro de
+ *                 paneles (p. ej. "Ver hoteles" del buscador).
  *   - fantasma:   sin fondo, acción terciaria o enlace con forma de botón.
  *
  * @example <Boton enlace="/hoteles/" variante="principal">Ver hoteles</Boton>
@@ -16,7 +18,7 @@ import Icono, { type NombreIcono } from "./Icono.astro";
 
 interface Props {
   /** Estilo visual del botón. */
-  variante?: "principal" | "contorno" | "whatsapp" | "fantasma";
+  variante?: "principal" | "contorno" | "whatsapp" | "destacado" | "fantasma";
   /** URL de destino; convierte el botón en enlace. */
   enlace?: string;
   /** Tipo de <button> cuando no hay enlace. */
@@ -106,7 +108,8 @@ const clases = [
     }
   }
 
-  .boton--whatsapp {
+  .boton--whatsapp,
+  .boton--destacado {
     background: color("menta");
     color: color("marino");
 
@@ -115,6 +118,11 @@ const clases = [
         background: color("menta-hover");
       }
     }
+  }
+
+  .boton--destacado {
+    min-height: 52px;
+    border-radius: radio("mediano");
   }
 
   .boton--fantasma {
