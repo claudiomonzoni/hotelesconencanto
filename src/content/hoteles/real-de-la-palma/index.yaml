@@ -1,18 +1,39 @@
 nombre: Real de La Palma
+categoria: '4'
 zona: playa-la-ropa
-distanciaPlaya: 4
+cercaniaPlaya: cerca
+distanciaPlaya: null
+direccion: Calle 6 Manzana 4 Lote 2 Colonia La Ropa
+codigoPostal: '40895'
 ubicacion:
-  latitud: 17.6312
-  longitud: -101.5478
-whatsapp: ''
+  latitud: 17.629175
+  longitud: -101.545971
+contacto:
+  whatsapp: ''
+  telefonos:
+  - 755 554 9096
+  correo: hotelrealdelapalma@prodigy.net.mx
+  sitioWeb: https://www.hotelrealdelapalma.com.mx
+  redes: ''
+unidades:
+  habitaciones: 25
+  suites: null
+  bungalows: null
+  villas: null
 servicios:
-  - alberca
-  - estacionamiento
-  - aire-acondicionado
+- aire-acondicionado
+- tv-habitacion
+- tv-cable
+- wifi-habitaciones
+- wifi-areas-comunes
+- restaurante
+- servicio-cuartos
+- alberca
+- estacionamiento
 fotos: []
 es:
-  resumen: Una escapada a pocos minutos de Playa La Ropa.
+  resumen: Hotel con restaurante y alberca, cerca de Playa La Ropa.
 en:
-  resumen: A getaway a few minutes from Playa La Ropa.
+  resumen: Hotel with a restaurant and pool, near Playa La Ropa.
 fr:
-  resumen: Une escapade à quelques minutes de Playa La Ropa.
+  resumen: Hôtel avec restaurant et piscine, près de Playa La Ropa.

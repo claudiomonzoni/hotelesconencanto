@@ -1,0 +1,36 @@
+nombre: Nuevo Hotel Arturo Plus
+categoria: '2'
+zona: centro
+cercaniaPlaya: cerca
+distanciaPlaya: null
+direccion: Juan N. Alvarez Esq. Benito Juarez Col. Centro
+codigoPostal: ''
+ubicacion:
+  latitud: 17.638473
+  longitud: -101.557889
+contacto:
+  whatsapp: ''
+  telefonos:
+  - 755 554 9971
+  correo: contabilidadprofesional21@gmail.com
+  sitioWeb: null
+  redes: ''
+unidades:
+  habitaciones: 32
+  suites: null
+  bungalows: null
+  villas: null
+servicios:
+- aire-acondicionado
+- ventilador
+- tv-habitacion
+- tv-cable
+- wifi-habitaciones
+- alberca
+fotos: []
+es:
+  resumen: Hotel de 32 habitaciones en el centro, cerca de la playa, con alberca.
+en:
+  resumen: 32-room hotel downtown, close to the beach, with a pool.
+fr:
+  resumen: Hôtel de 32 chambres au centre-ville, près de la plage, avec piscine.

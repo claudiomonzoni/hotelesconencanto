@@ -1,0 +1,44 @@
+nombre: La Quinta de Don Andrés
+categoria: '3'
+zona: playa-la-madera
+cercaniaPlaya: frente
+distanciaPlaya: null
+direccion: 'Adelita #11 Col. La Madera'
+codigoPostal: '40894'
+ubicacion:
+  latitud: 17.640172
+  longitud: -101.553588
+contacto:
+  whatsapp: '527555577444'
+  telefonos:
+  - 755 554 3794
+  correo: reservations@laquintadedonandres.com
+  sitioWeb: https://www.laquintadedonandres.com
+  redes: ''
+unidades:
+  habitaciones: 5
+  suites: null
+  bungalows: 8
+  villas: null
+servicios:
+- aire-acondicionado
+- ventilador
+- tv-habitacion
+- tv-cable
+- telefono-lobby
+- caja-seguridad-habitacion
+- cocineta
+- frigobar
+- agua-caliente
+- wifi-habitaciones
+- wifi-areas-comunes
+- alberca
+- estacionamiento
+- computadora
+fotos: []
+es:
+  resumen: Pequeño hotel a pie de playa, ideal para relajarse y descansar.
+en:
+  resumen: Small beachfront hotel, perfect for relaxing and unwinding.
+fr:
+  resumen: Petit hôtel les pieds dans le sable, idéal pour se détendre et se reposer.

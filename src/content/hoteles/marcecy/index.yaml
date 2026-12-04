@@ -1,0 +1,36 @@
+nombre: Marcecy
+categoria: '1'
+zona: centro
+cercaniaPlaya: no-indicado
+distanciaPlaya: null
+direccion: 'Paseo El Riscal #8 Col. Vicente Guerrero'
+codigoPostal: '40880'
+ubicacion:
+  latitud: 17.646422
+  longitud: -101.557664
+contacto:
+  whatsapp: '527551048778'
+  telefonos:
+  - 755 104 8778
+  correo: jaimeanzo@gmail.com
+  sitioWeb: https://hotelmarcecy.my.canva.site/zihuatanejo
+  redes: ''
+unidades:
+  habitaciones: 19
+  suites: null
+  bungalows: null
+  villas: null
+servicios:
+- aire-acondicionado
+- ventilador
+- tv-habitacion
+- tv-cable
+- wifi-areas-comunes
+- alberca
+fotos: []
+es:
+  resumen: Habitaciones con aire acondicionado y alberca para adultos y niños, cerca del mercado.
+en:
+  resumen: Air-conditioned rooms and a pool for adults and kids, near the market.
+fr:
+  resumen: Chambres climatisées et piscine pour adultes et enfants, près du marché.

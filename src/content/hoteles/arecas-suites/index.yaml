@@ -1,0 +1,40 @@
+nombre: Arecas Suites
+categoria: '2'
+zona: playa-la-ropa
+cercaniaPlaya: cerca
+distanciaPlaya: null
+direccion: Calle Caracolito Lt. 105 C., Col. Playa La Ropa
+codigoPostal: '40895'
+ubicacion:
+  latitud: 17.62974
+  longitud: -101.544242
+contacto:
+  whatsapp: ''
+  telefonos:
+  - 755 688 5618
+  - 755 558 1573
+  correo: arecassuites@gmail.com
+  sitioWeb: https://www.arecassuites.com
+  redes: ''
+unidades:
+  habitaciones: null
+  suites: 8
+  bungalows: null
+  villas: null
+servicios:
+- aire-acondicionado
+- ventilador
+- caja-seguridad-habitacion
+- cocineta
+- agua-caliente
+- wifi-habitaciones
+- alberca
+- estacionamiento
+- servicio-medico
+fotos: []
+es:
+  resumen: Suites con cocineta y alberca, cerca de Playa La Ropa.
+en:
+  resumen: Suites with kitchenettes and a pool, near Playa La Ropa.
+fr:
+  resumen: Suites avec cuisinette et piscine, près de Playa La Ropa.

@@ -1,0 +1,57 @@
+nombre: Zihuatanejo Centro
+categoria: '3'
+zona: centro
+cercaniaPlaya: cerca
+distanciaPlaya: null
+direccion: 'Agustín Ramírez # 2, Col. Centro'
+codigoPostal: '40890'
+ubicacion:
+  latitud: 17.639904
+  longitud: -101.557108
+contacto:
+  whatsapp: '527551019549'
+  telefonos:
+  - 755 554 5330
+  - 755 554 5340
+  - 755 554 2669
+  - 755 554 3661
+  correo: reserve@zihuacentro.com
+  sitioWeb: https://www.zihuacentro.com
+  redes: facebook.com/hotelzihuatanejocentro
+unidades:
+  habitaciones: 73
+  suites: 2
+  bungalows: null
+  villas: null
+servicios:
+- aire-acondicionado
+- ventilador
+- tv-habitacion
+- tv-cable
+- telefono-habitacion
+- telefono-lobby
+- caja-seguridad-habitacion
+- caja-seguridad-recepcion
+- cocineta
+- frigobar
+- jacuzzi
+- agua-caliente
+- wifi-habitaciones
+- wifi-areas-comunes
+- restaurante
+- snack-bar
+- bar
+- servicio-cuartos
+- alberca
+- estacionamiento
+- admite-mascotas
+- lavanderia
+- servicio-medico
+- boutiques
+fotos: []
+es:
+  resumen: Hotel emblemático en el corazón del centro, con todo a tu alcance.
+en:
+  resumen: An iconic hotel in the heart of downtown, with everything within reach.
+fr:
+  resumen: Un hôtel emblématique au cœur du centre-ville, avec tout à portée de main.

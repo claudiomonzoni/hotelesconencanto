@@ -1,0 +1,38 @@
+nombre: Posada Riscal
+categoria: '1'
+zona: centro
+cercaniaPlaya: no-indicado
+distanciaPlaya: null
+direccion: Paseo del Riscal s/n, Col. Vicente Guerrero
+codigoPostal: '40880'
+ubicacion:
+  latitud: 17.646422
+  longitud: -101.557664
+contacto:
+  whatsapp: '527551207854'
+  telefonos:
+  - 755 554 2642
+  correo: roqueixtapa@hotmail.com
+  sitioWeb: null
+  redes: Hotel Posada Riscal en Facebook
+unidades:
+  habitaciones: 35
+  suites: null
+  bungalows: null
+  villas: null
+servicios:
+- aire-acondicionado
+- tv-habitacion
+- tv-cable
+- agua-caliente
+- wifi-habitaciones
+- wifi-areas-comunes
+- alberca
+- estacionamiento
+fotos: []
+es:
+  resumen: Posada de 35 habitaciones en el centro, con alberca y estacionamiento.
+en:
+  resumen: 35-room inn downtown, with a pool and parking.
+fr:
+  resumen: Auberge de 35 chambres au centre-ville, avec piscine et stationnement.

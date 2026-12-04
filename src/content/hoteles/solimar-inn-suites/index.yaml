@@ -1,0 +1,44 @@
+nombre: Solimar Inn Suites
+categoria: '3'
+zona: centro
+cercaniaPlaya: cerca
+distanciaPlaya: null
+direccion: 'Higos # 4 Plaza los Faroles, Col. Centro'
+codigoPostal: '40880'
+ubicacion:
+  latitud: 17.641425
+  longitud: -101.55338
+contacto:
+  whatsapp: '527555540662'
+  telefonos:
+  - 755 554 0662
+  - 755 554 0661
+  correo: info@solimarinn.com
+  sitioWeb: https://www.solimarinn.com
+  redes: ''
+unidades:
+  habitaciones: null
+  suites: 12
+  bungalows: null
+  villas: null
+servicios:
+- aire-acondicionado
+- ventilador
+- tv-habitacion
+- tv-cable
+- telefono-habitacion
+- caja-seguridad-habitacion
+- cocineta
+- frigobar
+- agua-caliente
+- wifi-habitaciones
+- wifi-areas-comunes
+- alberca
+- servicio-medico
+fotos: []
+es:
+  resumen: Suites con cocineta en el centro, cerca de la playa, con alberca.
+en:
+  resumen: Suites with kitchenettes downtown, close to the beach, with a pool.
+fr:
+  resumen: Suites avec cuisinette au centre-ville, près de la plage, avec piscine.

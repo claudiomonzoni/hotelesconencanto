@@ -1,0 +1,34 @@
+nombre: Rosimar
+categoria: '1'
+zona: centro
+cercaniaPlaya: cerca
+distanciaPlaya: null
+direccion: 'Ejido # 35, Col. Centro'
+codigoPostal: '40880'
+ubicacion:
+  latitud: 17.640431
+  longitud: -101.557576
+contacto:
+  whatsapp: ''
+  telefonos:
+  - 755 554 2139
+  correo: ''
+  sitioWeb: null
+  redes: ''
+unidades:
+  habitaciones: 15
+  suites: null
+  bungalows: null
+  villas: null
+servicios:
+- ventilador
+- tv-lobby
+- telefono-lobby
+- agua-caliente
+fotos: []
+es:
+  resumen: Hotel económico de 15 habitaciones en el centro, cerca de la playa.
+en:
+  resumen: Budget 15-room hotel downtown, close to the beach.
+fr:
+  resumen: Hôtel économique de 15 chambres au centre-ville, près de la plage.

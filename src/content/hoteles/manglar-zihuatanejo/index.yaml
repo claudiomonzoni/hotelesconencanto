@@ -1,0 +1,42 @@
+nombre: Manglar Zihuatanejo
+categoria: '3'
+zona: centro
+cercaniaPlaya: no-indicado
+distanciaPlaya: null
+direccion: 'Cuauhtemoc #5 Col. Centro'
+codigoPostal: '40880'
+ubicacion:
+  latitud: 17.641315
+  longitud: -101.558892
+contacto:
+  whatsapp: '524431366979'
+  telefonos:
+  - 755 125 7252
+  correo: ''
+  sitioWeb: https://www.hotelmanglarzihua.com
+  redes: www.facebook.com/hotelmanglar.zihuatanejo/
+unidades:
+  habitaciones: 39
+  suites: null
+  bungalows: null
+  villas: null
+servicios:
+- aire-acondicionado
+- ventilador
+- tv-habitacion
+- tv-cable
+- tv-lobby
+- telefono-habitacion
+- telefono-lobby
+- cocineta
+- agua-caliente
+- wifi-habitaciones
+- wifi-areas-comunes
+- alberca
+fotos: []
+es:
+  resumen: A cinco cuadras de Playa Principal, con alberca y habitaciones con cocineta.
+en:
+  resumen: Five blocks from Playa Principal, with a pool and rooms with kitchenettes.
+fr:
+  resumen: À cinq rues de Playa Principal, avec piscine et chambres avec cuisinette.

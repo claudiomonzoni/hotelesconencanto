@@ -1,0 +1,45 @@
+nombre: Villas El Morro
+categoria: '3'
+zona: otras-zonas
+cercaniaPlaya: cerca
+distanciaPlaya: null
+direccion: Paseo de la Mantarraya Lote 4 Manzana 14. Col. El Almacen
+codigoPostal: '40896'
+ubicacion:
+  latitud: 17.631955
+  longitud: -101.560826
+contacto:
+  whatsapp: '527555446781'
+  telefonos:
+  - 755 544 6781
+  correo: villaselmorroymercedes@gmail.com
+  sitioWeb: https://www.zihuatanejo-villaselmorro.com
+  redes: 'FB: Villas el Morro'
+unidades:
+  habitaciones: 3
+  suites: 8
+  bungalows: null
+  villas: 2
+servicios:
+- aire-acondicionado
+- ventilador
+- tv-habitacion
+- tv-cable
+- tv-lobby
+- caja-seguridad-habitacion
+- caja-seguridad-recepcion
+- cocineta
+- frigobar
+- jacuzzi
+- agua-caliente
+- wifi-habitaciones
+- wifi-areas-comunes
+- alberca
+- estacionamiento
+fotos: []
+es:
+  resumen: Habitaciones, suites y villas con vista panorámica a la bahía.
+en:
+  resumen: Rooms, suites and villas with panoramic views of the bay.
+fr:
+  resumen: Chambres, suites et villas avec vue panoramique sur la baie.

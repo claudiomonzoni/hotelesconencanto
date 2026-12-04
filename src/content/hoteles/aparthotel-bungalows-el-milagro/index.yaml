@@ -1,0 +1,39 @@
+nombre: Aparthotel Bungalows El Milagro
+categoria: '2'
+zona: playa-la-madera
+cercaniaPlaya: cerca
+distanciaPlaya: null
+direccion: Paseo del Palmar s/n, Col. La Madera
+codigoPostal: '40894'
+ubicacion:
+  latitud: 17.643102
+  longitud: -101.552781
+contacto:
+  whatsapp: ''
+  telefonos:
+  - 755 554 3045
+  correo: ''
+  sitioWeb: null
+  redes: www.facebook.com/BungalowsElMilagroEspanol/
+unidades:
+  habitaciones: null
+  suites: null
+  bungalows: 17
+  villas: null
+servicios:
+- ventilador
+- tv-habitacion
+- cocineta
+- agua-caliente
+- wifi-habitaciones
+- wifi-areas-comunes
+- alberca
+- estacionamiento
+- computadora
+fotos: []
+es:
+  resumen: Bungalows con cocineta y alberca, cerca de Playa La Madera.
+en:
+  resumen: Bungalows with kitchenettes and a pool, near Playa La Madera.
+fr:
+  resumen: Bungalows avec cuisinette et piscine, près de Playa La Madera.

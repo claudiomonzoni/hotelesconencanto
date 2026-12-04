@@ -1,0 +1,38 @@
+nombre: La Luna
+categoria: '1'
+zona: otras-zonas
+cercaniaPlaya: no-indicado
+distanciaPlaya: null
+direccion: Carr. Federal 200 ZIH-ACA 1501 Col. Agua de Correa
+codigoPostal: '40893'
+ubicacion:
+  latitud: 17.648487
+  longitud: -101.524653
+contacto:
+  whatsapp: '527551719273'
+  telefonos:
+  - 755 171 9773
+  correo: hotellalunazihua@gmail.com
+  sitioWeb: null
+  redes: ''
+unidades:
+  habitaciones: 19
+  suites: null
+  bungalows: null
+  villas: null
+servicios:
+- aire-acondicionado
+- ventilador
+- caja-seguridad-recepcion
+- agua-caliente
+- wifi-areas-comunes
+- servicio-cuartos
+- alberca
+- estacionamiento
+fotos: []
+es:
+  resumen: Hotel cerca del aeropuerto y de la carretera escénica a Playa La Ropa.
+en:
+  resumen: Hotel near the airport and the scenic road to Playa La Ropa.
+fr:
+  resumen: Hôtel près de l’aéroport et de la route panoramique vers Playa La Ropa.

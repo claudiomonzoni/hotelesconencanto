@@ -1,0 +1,41 @@
+nombre: Villas Amarillas
+categoria: '2'
+zona: otras-zonas
+cercaniaPlaya: no-indicado
+distanciaPlaya: null
+direccion: 'Paseo de los Hujes # 109, Col. El Hujal'
+codigoPostal: '40880'
+ubicacion:
+  latitud: 17.650911
+  longitud: -101.535489
+contacto:
+  whatsapp: '527551366062'
+  telefonos:
+  - 755 136 6062
+  correo: villasamarillas@gmail.com
+  sitioWeb: null
+  redes: villas amarillas facebook
+unidades:
+  habitaciones: 27
+  suites: null
+  bungalows: null
+  villas: null
+servicios:
+- aire-acondicionado
+- ventilador
+- tv-habitacion
+- tv-cable
+- caja-seguridad-recepcion
+- cocineta
+- agua-caliente
+- wifi-areas-comunes
+- servicio-cuartos
+- alberca
+- estacionamiento
+fotos: []
+es:
+  resumen: Habitaciones con cocineta y alberca en la colonia El Hujal.
+en:
+  resumen: Rooms with kitchenettes and a pool in the El Hujal neighborhood.
+fr:
+  resumen: Chambres avec cuisinette et piscine dans le quartier El Hujal.
