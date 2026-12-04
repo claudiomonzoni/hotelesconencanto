@@ -93,6 +93,14 @@ textarea {
   }
 }
 
+// Estado inicial de los bloques que se revelan al hacer scroll
+// (src/scripts/movimiento.ts). Solo se ocultan si hay JavaScript y el
+// usuario no pidió menos movimiento: LayoutBase añade "con-movimiento".
+.con-movimiento [data-revelar]:not([data-revelado]) {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
 // Utilidad global: texto solo para lectores de pantalla.
 .solo-lectores {
   @include solo-lectores;

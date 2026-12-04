@@ -74,7 +74,7 @@ const clases = [
     gap: espacio(2);
     min-height: $area-tactil-minima;
     padding: 0 espacio(5);
-    border: 1.5px solid transparent;
+    border: 0; // El sitio no usa bordes: las variantes se distinguen por relleno.
     border-radius: radio("pastilla");
     font-size: texto("normal");
     font-weight: 600;
@@ -83,6 +83,35 @@ const clases = [
     cursor: pointer;
     @include transicion(background-color, border-color, color);
     @include foco-visible;
+
+    // Movimiento (como en el prototipo); se omite si se pidió menos movimiento.
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        background-color $duracion-transicion $curva-salida,
+        border-color $duracion-transicion $curva-salida,
+        color $duracion-transicion $curva-salida,
+        transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1); // regreso con rebote
+
+      :global(.icono:last-child) {
+        transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      @include con-puntero {
+        &:hover {
+          transform: translateY(-2px);
+        }
+
+        &:hover :global(.icono:last-child) {
+          transform: translateX(4px);
+        }
+      }
+
+      // Al pulsar (también en pantallas táctiles) se encoge un poco.
+      &:active {
+        transform: scale(0.96);
+        transition-duration: 0.12s;
+      }
+    }
   }
 
   .boton--principal {
@@ -96,9 +125,9 @@ const clases = [
     }
   }
 
+  // Secundario: fondo blanco y texto azul (sin contorno, regla del sitio).
   .boton--contorno {
     background: color("superficie");
-    border-color: color("primario");
     color: color("primario");
 
     @include con-puntero {

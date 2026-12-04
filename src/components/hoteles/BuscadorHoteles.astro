@@ -120,13 +120,19 @@ const campos = [
     }
   }
 
+  // Vidrio esmerilado: desenfoca lo que hay detrás para que no se note el
+  // borde inferior de la foto que queda debajo del panel.
   .buscador--flotante {
-    background: rgba(255, 255, 255, 0.94);
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(18px) saturate(1.4);
     box-shadow: 0 12px 32px rgba(10, 30, 70, 0.14);
   }
 
+  // Sin bordes (regla del sitio): el panel se separa del fondo por su relleno
+  // translúcido y la sombra.
   .buscador--simple {
-    border: 1px solid color("borde");
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(12px) saturate(1.3);
     box-shadow: var(--sombra-tarjeta);
   }
 
@@ -140,11 +146,6 @@ const campos = [
 
       &:first-child {
         padding-left: 0;
-      }
-
-      // Separador vertical entre campos, como en el diseño.
-      & + & {
-        border-left: 1px solid color("borde");
       }
     }
   }
@@ -170,6 +171,100 @@ const campos = [
 
     @include desde("escritorio") {
       min-height: 32px;
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Lista desplegable personalizada
+  // ---------------------------------------------------------------------------
+  // Con `appearance: base-select` (Chrome y Edge recientes) la lista de
+  // opciones se puede estilizar: panel translúcido con blur, esquinas
+  // redondeadas, sombra y opciones con relleno. Los navegadores sin soporte
+  // muestran la lista nativa y el formulario funciona igual.
+  @supports (appearance: base-select) {
+    .buscador__lista,
+    .buscador__lista::picker(select) {
+      appearance: base-select;
+    }
+
+    .buscador__lista {
+      align-items: center;
+      border: 0;
+      // Se usa la flecha propia (fondo SVG), no la del navegador.
+      &::picker-icon {
+        display: none;
+      }
+    }
+
+    // Panel de opciones
+    .buscador__lista::picker(select) {
+      // Al menos tan ancho como el campo; crece si una opción es más larga.
+      width: max-content;
+      min-width: max(anchor-size(width), 220px);
+      margin-block: espacio(2);
+      padding: espacio(2);
+      border: 0;
+      border-radius: radio("mediano");
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(16px) saturate(1.3);
+      box-shadow: 0 16px 40px rgba(10, 30, 70, 0.18);
+    }
+
+    // Aparece deslizándose suavemente (sin movimiento si se pidió reducirlo).
+    @media (prefers-reduced-motion: no-preference) {
+      .buscador__lista::picker(select) {
+        opacity: 0;
+        translate: 0 -4px;
+        transition:
+          opacity 0.18s $curva-salida,
+          translate 0.18s $curva-salida,
+          display 0.18s allow-discrete,
+          overlay 0.18s allow-discrete;
+      }
+
+      .buscador__lista:open::picker(select) {
+        opacity: 1;
+        translate: 0 0;
+      }
+
+      @starting-style {
+        .buscador__lista:open::picker(select) {
+          opacity: 0;
+          translate: 0 -4px;
+        }
+      }
+    }
+
+    // Cada opción: área táctil cómoda y esquinas redondeadas.
+    .buscador__lista option {
+      display: flex;
+      align-items: center;
+      gap: espacio(2);
+      min-height: $area-tactil-minima;
+      padding: espacio(2) espacio(3);
+      border-radius: radio("pequeno");
+      color: color("texto");
+      font-size: texto("normal");
+      cursor: pointer;
+      @include transicion(background-color, color);
+
+      &:hover,
+      &:focus-visible {
+        background: color("menta-suave");
+        outline: none;
+      }
+
+      // Opción elegida: azul, en negritas y con palomita al final.
+      &:checked {
+        color: color("primario");
+        font-weight: 700;
+      }
+
+      &::checkmark {
+        order: 1;
+        margin-left: auto;
+        color: color("menta-hover");
+      }
     }
   }
 

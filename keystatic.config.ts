@@ -280,6 +280,14 @@ export default config({
       path: "src/content/guia/",
       format: { data: "yaml" },
       schema: {
+        // Señal de frescura para buscadores y motores de IA: se muestra en la
+        // página y se publica como dateModified. Actualízala al revisar datos.
+        fechaActualizacion: fields.date({
+          label: "Última revisión de la guía",
+          description: "Cambia esta fecha cada vez que revises o actualices los datos (temporadas, vuelos, clima…).",
+          validation: { isRequired: true },
+        }),
+
         // ---------------------------------------------------------------------
         // Portada y datos clave
         // ---------------------------------------------------------------------

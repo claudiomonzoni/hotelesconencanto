@@ -1,9 +1,23 @@
 ---
-/** Portada en francés. El contenido vive en VistaInicio para compartirlo entre idiomas. */
+/**
+ * Portada en francés. El contenido vive en VistaInicio para compartirlo entre idiomas.
+ * Título y descripción optimizados para buscadores e IA, con el número real
+ * de hoteles leído de Keystatic.
+ */
 import LayoutBase from "../../layouts/LayoutBase.astro";
 import VistaInicio from "../../components/vistas/VistaInicio.astro";
+import { leerHoteles } from "../../datos/hoteles";
+import { idiomaDePagina } from "../../i18n/idiomas";
+import { traductor } from "../../i18n/traducir";
+
+const idioma = idiomaDePagina(Astro.currentLocale);
+const t = traductor(idioma);
+const cantidadHoteles = (await leerHoteles(idioma)).length;
 ---
 
-<LayoutBase>
+<LayoutBase
+  titulo={t("inicio.tituloSeo")}
+  descripcion={t("inicio.descripcionSeo").replace("{cantidad}", String(cantidadHoteles))}
+>
   <VistaInicio />
 </LayoutBase>

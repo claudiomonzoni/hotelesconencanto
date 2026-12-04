@@ -23,7 +23,7 @@ const t = traductor(idiomaDePagina(Astro.currentLocale));
 
 <section class="hero" aria-labelledby="hero-titulo">
   <Contenedor>
-    <div class="hero__encabezado">
+    <div class="hero__encabezado" data-revelar>
       <h1 id="hero-titulo" class="hero__titulo">
         <span class="hero__titulo-destacado">{t("inicio.tituloDestacado")}</span>{" "}
         {t("inicio.tituloResto")}
@@ -31,7 +31,7 @@ const t = traductor(idiomaDePagina(Astro.currentLocale));
       <p class="hero__entrada">{t("inicio.entrada")}</p>
     </div>
 
-    <figure class="hero__foto">
+    <figure class="hero__foto" data-revelar data-zoom-entrada>
       <ImagenAdaptable
         imagen={portadaEscritorio}
         imagenCelular={portadaCelular}
@@ -98,6 +98,19 @@ const t = traductor(idiomaDePagina(Astro.currentLocale));
     @include desde("tableta") {
       aspect-ratio: auto;
       height: clamp(260px, 38vw, 460px);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: transform 0.9s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+  }
+
+  // Al pasar el puntero, la foto se acerca un poco.
+  @include con-puntero {
+    @media (prefers-reduced-motion: no-preference) {
+      .hero__foto:hover :global(.hero__imagen) {
+        transform: scale(1.05);
+      }
     }
   }
 

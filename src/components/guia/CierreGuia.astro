@@ -3,21 +3,34 @@
  * Cierre de la guía
  * -----------------------------------------------------------------------------
  * Bloque azul marino al final de la guía que invita a elegir hotel o a ver
- * las ofertas.
+ * las ofertas. Debajo muestra la fecha de la última revisión de la guía
+ * (señal de frescura visible para lectores, buscadores e IA).
  */
 import Boton from "../ui/Boton.astro";
 import Contenedor from "../ui/Contenedor.astro";
-import { idiomaDePagina } from "../../i18n/idiomas";
+import { datosIdiomas, idiomaDePagina } from "../../i18n/idiomas";
 import { rutaDe } from "../../i18n/rutas";
 import { traductor } from "../../i18n/traducir";
 
 const idioma = idiomaDePagina(Astro.currentLocale);
 const t = traductor(idioma);
+
+interface Props {
+  /** Fecha ISO (AAAA-MM-DD) de la última revisión, desde Keystatic. */
+  fechaRevision?: string;
+}
+
+const { fechaRevision } = Astro.props;
+const fechaLegible = fechaRevision
+  ? new Intl.DateTimeFormat(datosIdiomas[idioma].codigo, { dateStyle: "long", timeZone: "UTC" }).format(
+      new Date(`${fechaRevision}T00:00:00Z`),
+    )
+  : "";
 ---
 
 <section class="cierre-guia" aria-labelledby="titulo-cierre-guia">
   <Contenedor>
-    <div class="cierre-guia__panel">
+    <div class="cierre-guia__panel" data-revelar>
       <div class="cierre-guia__textos">
         <h2 id="titulo-cierre-guia" class="cierre-guia__titulo">{t("guia.cierreTitulo")}</h2>
         <p class="cierre-guia__texto">{t("guia.cierreTexto")}</p>
@@ -31,6 +44,13 @@ const t = traductor(idioma);
         </Boton>
       </div>
     </div>
+    {
+      fechaRevision && (
+        <p class="cierre-guia__revision">
+          {t("guia.revisada")} <time datetime={fechaRevision}>{fechaLegible}</time>
+        </p>
+      )
+    }
   </Contenedor>
 </section>
 
@@ -72,6 +92,13 @@ const t = traductor(idioma);
     color: rgba(255, 255, 255, 0.8);
   }
 
+  .cierre-guia__revision {
+    margin-block-start: espacio(4);
+    text-align: center;
+    font-size: texto("pequeno");
+    color: color("texto-secundario");
+  }
+
   .cierre-guia__acciones {
     display: flex;
     flex-wrap: wrap;
@@ -80,8 +107,13 @@ const t = traductor(idioma);
 
   // Botón de contorno en versión clara sobre el fondo oscuro.
   .cierre-guia :global(.cierre-guia__secundario) {
-    border-color: rgba(255, 255, 255, 0.6);
-    background: transparent;
+    background: rgba(255, 255, 255, 0.12);
     color: color("superficie");
+
+    @include con-puntero {
+      &:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+    }
   }
 </style>

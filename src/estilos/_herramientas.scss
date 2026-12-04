@@ -6,6 +6,11 @@
 // mixins: nada aquí debe generar CSS por sí mismo.
 //
 // Los valores salen del diseño aprobado de HCE 2027 (Figma / Open Design).
+//
+// Regla del sitio: SIN BORDES. Las superficies se separan por relleno
+// (blanco translúcido, arena, tonos suaves de azul) y sombra, nunca con
+// líneas. La única excepción es el anillo de foco del teclado (foco-visible),
+// necesario para la accesibilidad.
 // =============================================================================
 
 @use "sass:list";
@@ -32,9 +37,7 @@ $colores: (
   "texto-secundario": #44506a,
   "texto-sobre-oscuro": #dce3f2,
 
-  // Líneas y fondos
-  "borde": #e2e6ee,
-  "borde-fuerte": #cdd4e0,
+  // Fondos (no hay colores de borde: el sitio no usa bordes)
   "fondo": #f6f2ea,             // Lino: fondo general del sitio
   "arena": #f7f5f1,             // Secciones alternas
   "superficie": #ffffff         // Tarjetas, campos y menús

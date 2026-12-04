@@ -49,11 +49,17 @@ const enlaces = enlacesPrincipales(idioma);
 </dialog>
 
 <script>
+  import { animarDialogo } from "../../scripts/movimiento";
+
   const menu = document.querySelector<HTMLDialogElement>("[data-menu-movil]");
 
-  // Abrir desde el botón de la cabecera.
+  // Abrir desde el botón de la cabecera, con entrada animada.
   document.querySelectorAll("[data-abrir-menu]").forEach((boton) => {
-    boton.addEventListener("click", () => menu?.showModal());
+    boton.addEventListener("click", () => {
+      if (!menu) return;
+      menu.showModal();
+      animarDialogo(menu);
+    });
   });
 
   // Cerrar con el botón X o al elegir un enlace (útil para anclas como #eventos).
@@ -121,7 +127,6 @@ const enlaces = enlacesPrincipales(idioma);
     align-items: center;
     justify-content: space-between;
     min-height: 56px;
-    border-bottom: 1px solid color("borde");
     color: color("texto");
     font-family: var(--fuente-titulos);
     font-size: texto("muy-grande");

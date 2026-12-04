@@ -16,6 +16,7 @@ export const textosEn: TextosIdioma = {
 
   // Navegación
   "navegacion.principal": "Main",
+  "navegacion.inicio": "Home",
   "navegacion.hoteles": "Hotels",
   "navegacion.conoceZihuatanejo": "Discover Zihuatanejo",
   "navegacion.ofertas": "Deals",
@@ -50,6 +51,9 @@ export const textosEn: TextosIdioma = {
   "inicio.entrada":
     "Local hotels from the association. Pick yours and get your rate straight from the hotel on WhatsApp.",
   "inicio.altPortada": "Aerial view of Zihuatanejo Bay at sunset",
+  "inicio.tituloSeo": "Zihuatanejo hotels with direct rates",
+  "inicio.descripcionSeo":
+    "Choose from {cantidad} local hotels of the Zihuatanejo hotel association in Guerrero, Mexico. No sign-up, no fees: get your rate straight from the hotel on WhatsApp.",
 
   // Garantías y aliados
   "garantias.titulo": "Why ask here",
@@ -119,4 +123,6 @@ export const textosEn: TextosIdioma = {
   "guia.altVerDetalle": "La Ropa beach seen from above, between palm trees and hotels",
   "guia.altVivir": "Zihuatanejo plaza at dusk with a fisherman statue and craft shops",
   "guia.altVivirDetalle": "Three humpback whales swimming, seen from the air",
+  "guia.tituloSeo": "Zihuatanejo travel guide: getting there, weather, food and things to do",
+  "guia.revisada": "Information reviewed on",
 };

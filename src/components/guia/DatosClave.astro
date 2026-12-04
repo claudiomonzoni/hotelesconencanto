@@ -22,7 +22,7 @@ const { datos, etiquetaLista } = Astro.props;
   <ul class="datos-clave__lista" aria-label={etiquetaLista}>
     {
       datos.map((dato) => (
-        <li class="datos-clave__dato">
+        <li class="datos-clave__dato" data-revelar>
           <span class="datos-clave__icono">
             <Icono nombre={dato.icono} tamano={22} />
           </span>

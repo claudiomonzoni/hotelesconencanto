@@ -19,7 +19,7 @@ const { lugares } = Astro.props;
 <ul class="lugares">
   {
     lugares.map((lugar) => (
-      <li class="lugar">
+      <li class="lugar" data-revelar>
         <span class="lugar__icono">
           <Icono nombre={lugar.icono} tamano={22} />
         </span>

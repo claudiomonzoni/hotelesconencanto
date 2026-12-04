@@ -25,7 +25,7 @@ const t = traductor(idiomaDePagina(Astro.currentLocale));
 ---
 
 <div class="cuando-venir" id="clima">
-  <div class="cuando-venir__texto">
+  <div class="cuando-venir__texto" data-revelar>
     <h3 class="cuando-venir__titulo"><Icono nombre="sol" tamano={24} />{t("guia.cuandoVenir")}</h3>
     <p>{descripcion}</p>
     <ul class="cuando-venir__temporadas">
@@ -41,7 +41,7 @@ const t = traductor(idiomaDePagina(Astro.currentLocale));
     </ul>
   </div>
 
-  <div>
+  <div data-revelar>
     <GraficaClima meses={climaMensual} />
     {notaClima && <p class="cuando-venir__nota">{notaClima}</p>}
   </div>

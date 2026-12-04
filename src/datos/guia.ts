@@ -11,6 +11,7 @@
 import { createReader } from "@keystatic/core/reader";
 import configuracionKeystatic from "../../keystatic.config";
 import type { Idioma } from "../i18n/idiomas";
+import { idsSchema } from "./seo";
 import { mesesDelAnio, type IconoGuia, type Mes, type TonoTemporada } from "./catalogos";
 
 /** Texto capturado en los tres idiomas. */
@@ -83,3 +84,25 @@ export async function leerGuia(idioma: Idioma) {
 
 export type Guia = Awaited<ReturnType<typeof leerGuia>>;
 export type { IconoGuia, TonoTemporada };
+
+/**
+ * Datos estructurados (JSON-LD) propios de la guía: amplía el nodo del destino
+ * (mismo @id que schemaDestino en seo.ts) como TouristDestination, con sus
+ * lugares como atracciones. Solo usa lo que la página muestra, como pide Google.
+ */
+export function datosEstructuradosGuia(guia: Guia, urlPagina: string) {
+  return [
+    {
+      "@type": ["City", "TouristDestination"],
+      "@id": idsSchema.destino,
+      subjectOf: { "@id": `${urlPagina}#pagina` },
+      touristType: guia.experiencias.map((experiencia) => experiencia.nombre),
+      includesAttraction: guia.lugares.map((lugar) => ({
+        "@type": "TouristAttraction",
+        name: lugar.nombre,
+        description: lugar.descripcion,
+        address: lugar.ubicacion,
+      })),
+    },
+  ];
+}

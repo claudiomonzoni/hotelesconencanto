@@ -18,6 +18,7 @@ export const textosEs = {
 
   // Navegación
   "navegacion.principal": "Principal",
+  "navegacion.inicio": "Inicio",
   "navegacion.hoteles": "Hoteles",
   "navegacion.conoceZihuatanejo": "Conoce Zihuatanejo",
   "navegacion.ofertas": "Ofertas",
@@ -52,6 +53,10 @@ export const textosEs = {
   "inicio.entrada":
     "Hoteles locales de la asociación. Elige el tuyo y pide tu tarifa directo al hotel por WhatsApp.",
   "inicio.altPortada": "Vista aérea de la bahía de Zihuatanejo al atardecer",
+  // SEO del inicio. {cantidad} se sustituye por el número de hoteles.
+  "inicio.tituloSeo": "Hoteles en Zihuatanejo con tarifa directa",
+  "inicio.descripcionSeo":
+    "Elige entre {cantidad} hoteles locales de la asociación de Zihuatanejo, Guerrero. Sin registro ni comisiones: pide tu tarifa directo al hotel por WhatsApp.",
 
   // Garantías y aliados
   "garantias.titulo": "Por qué consultar aquí",
@@ -121,6 +126,8 @@ export const textosEs = {
   "guia.altVerDetalle": "Playa La Ropa vista desde lo alto, entre palmeras y hoteles",
   "guia.altVivir": "Plaza de Zihuatanejo al anochecer con una estatua de pescador y tiendas de artesanías",
   "guia.altVivirDetalle": "Tres ballenas jorobadas nadando, vistas desde el aire",
+  "guia.tituloSeo": "Guía de Zihuatanejo: cómo llegar, clima, qué comer y qué hacer",
+  "guia.revisada": "Información revisada el",
 } as const;
 
 /** Todas las claves de texto disponibles. */

@@ -16,6 +16,7 @@ export const textosFr: TextosIdioma = {
 
   // Navegación
   "navegacion.principal": "Principale",
+  "navegacion.inicio": "Accueil",
   "navegacion.hoteles": "Hôtels",
   "navegacion.conoceZihuatanejo": "Découvrir Zihuatanejo",
   "navegacion.ofertas": "Offres",
@@ -50,6 +51,9 @@ export const textosFr: TextosIdioma = {
   "inicio.entrada":
     "Des hôtels locaux de l’association. Choisissez le vôtre et demandez votre tarif directement à l’hôtel sur WhatsApp.",
   "inicio.altPortada": "Vue aérienne de la baie de Zihuatanejo au coucher du soleil",
+  "inicio.tituloSeo": "Hôtels à Zihuatanejo au tarif direct",
+  "inicio.descripcionSeo":
+    "Choisissez parmi {cantidad} hôtels locaux de l’association de Zihuatanejo, au Guerrero (Mexique). Sans inscription ni commission : demandez votre tarif directement à l’hôtel sur WhatsApp.",
 
   // Garantías y aliados
   "garantias.titulo": "Pourquoi demander ici",
@@ -119,4 +123,6 @@ export const textosFr: TextosIdioma = {
   "guia.altVerDetalle": "La plage La Ropa vue d’en haut, entre palmiers et hôtels",
   "guia.altVivir": "Place de Zihuatanejo au crépuscule avec une statue de pêcheur et des boutiques d’artisanat",
   "guia.altVivirDetalle": "Trois baleines à bosse nageant, vues du ciel",
+  "guia.tituloSeo": "Guide de Zihuatanejo : comment venir, climat, quoi manger et quoi faire",
+  "guia.revisada": "Informations vérifiées le",
 };

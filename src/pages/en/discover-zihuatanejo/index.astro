@@ -1,13 +1,30 @@
 ---
-/** Guía "Conoce Zihuatanejo" en inglés. Ruta registrada en src/i18n/rutas.ts. */
+/**
+ * Guía "Conoce Zihuatanejo" en inglés. Ruta registrada en src/i18n/rutas.ts.
+ * Los datos estructurados de la guía los arma datosEstructuradosGuia().
+ */
 import LayoutBase from "../../../layouts/LayoutBase.astro";
 import VistaConoceZihuatanejo from "../../../components/vistas/VistaConoceZihuatanejo.astro";
+import portadaGuia from "../../../assets/conoce-zihuatanejo/cover-conoce-zihuatanejo.webp";
+import { datosEstructuradosGuia, leerGuia } from "../../../datos/guia";
 import { idiomaDePagina } from "../../../i18n/idiomas";
+import { rutaDe } from "../../../i18n/rutas";
 import { traductor } from "../../../i18n/traducir";
 
-const t = traductor(idiomaDePagina(Astro.currentLocale));
+const idioma = idiomaDePagina(Astro.currentLocale);
+const t = traductor(idioma);
+const guia = await leerGuia(idioma);
+const urlPagina = new URL(rutaDe("conoceZihuatanejo", idioma), Astro.site).href;
 ---
 
-<LayoutBase titulo={t("navegacion.conoceZihuatanejo")} descripcion={t("guia.descripcionPagina")}>
+<LayoutBase
+  titulo={t("guia.tituloSeo")}
+  descripcion={t("guia.descripcionPagina")}
+  imagen={portadaGuia}
+  altImagen={t("guia.altPortada")}
+  migas={[{ nombre: t("navegacion.conoceZihuatanejo"), ruta: rutaDe("conoceZihuatanejo", idioma) }]}
+  fechaModificacion={guia.fechaActualizacion}
+  datosEstructurados={datosEstructuradosGuia(guia, urlPagina)}
+>
   <VistaConoceZihuatanejo />
 </LayoutBase>

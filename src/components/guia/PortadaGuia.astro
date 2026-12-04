@@ -42,7 +42,7 @@ const {
 } = Astro.props;
 ---
 
-<section class="portada-guia" id="inicio-guia" aria-labelledby="titulo-guia" data-capitulo-guia>
+<section class="portada-guia" id="inicio-guia" aria-labelledby="titulo-guia" data-capitulo-guia data-zoom-entrada>
   <ImagenAdaptable
     imagen={imagen}
     imagenCelular={imagenCelular}
@@ -52,12 +52,12 @@ const {
     class="portada-guia__imagen"
   />
   <Contenedor class="portada-guia__contenido">
-    <Antetitulo variante="sobre-oscuro">{antetitulo}</Antetitulo>
-    <h1 id="titulo-guia" class="portada-guia__titulo">
+    <Antetitulo variante="sobre-oscuro" data-revelar>{antetitulo}</Antetitulo>
+    <h1 id="titulo-guia" class="portada-guia__titulo" data-revelar>
       {titulo} <span class="portada-guia__destacado">{tituloDestacado}</span>
     </h1>
-    <p class="portada-guia__entrada">{entrada}</p>
-    <a class="portada-guia__desliza" href={`#${anclaPrimerCapitulo}`}>
+    <p class="portada-guia__entrada" data-revelar>{entrada}</p>
+    <a class="portada-guia__desliza" href={`#${anclaPrimerCapitulo}`} data-revelar>
       {textoDesliza}
       <span class="portada-guia__flecha"><Icono nombre="chevron-abajo" /></span>
     </a>

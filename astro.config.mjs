@@ -11,6 +11,7 @@ import netlify from "@astrojs/netlify";
 import mdx from "@astrojs/mdx";
 import react from "@astrojs/react";
 import keystatic from "@keystatic/astro";
+import { redireccionesSitioAnterior } from "./src/datos/redirecciones";
 
 export default defineConfig({
   // Dominio público; se usa para URLs absolutas, hreflang y canonical.
@@ -22,6 +23,10 @@ export default defineConfig({
   adapter: netlify({
     devFeatures: { edgeFunctions: false, images: true, environmentVariables: false },
   }),
+
+  // Redirecciones 301 de las URLs del sitio anterior (conservan el
+  // posicionamiento ganado). Netlify las recibe en su archivo _redirects.
+  redirects: redireccionesSitioAnterior(),
 
   // React solo lo usa el panel de Keystatic.
   integrations: [react(), mdx(), keystatic()],

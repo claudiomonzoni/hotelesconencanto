@@ -34,8 +34,8 @@ const datosEstructurados = {
 
 <section class="preguntas" id="preguntas-frecuentes" aria-labelledby="titulo-preguntas" data-capitulo-guia>
   <Contenedor class="preguntas__distribucion">
-    <div class="preguntas__encabezado">
-      <span class="preguntas__marca" aria-hidden="true">?</span>
+    <div class="preguntas__encabezado" data-revelar>
+      <span class="preguntas__marca" aria-hidden="true" data-numero-capitulo>?</span>
       <Antetitulo>{antetitulo}</Antetitulo>
       <h2 id="titulo-preguntas" class="preguntas__titulo">{titulo}</h2>
     </div>
@@ -43,12 +43,12 @@ const datosEstructurados = {
     <div class="preguntas__lista">
       {
         preguntas.map((faq, posicion) => (
-          <details class="pregunta" open={posicion === 0}>
+          <details class="pregunta" open={posicion === 0} data-revelar data-desplegable>
             <summary class="pregunta__resumen">
               <h3 class="pregunta__texto">{faq.pregunta}</h3>
               <Icono nombre="chevron-abajo" class="pregunta__flecha" />
             </summary>
-            <p class="pregunta__respuesta">{faq.respuesta}</p>
+            <p class="pregunta__respuesta" data-desplegable-contenido>{faq.respuesta}</p>
           </details>
         ))
       }

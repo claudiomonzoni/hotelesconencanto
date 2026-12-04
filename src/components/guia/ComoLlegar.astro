@@ -27,7 +27,7 @@ const t = traductor(idiomaDePagina(Astro.currentLocale));
 ---
 
 <div class="como-llegar">
-  <article class="como-llegar__tarjeta">
+  <article class="como-llegar__tarjeta" data-revelar>
     <h3 class="como-llegar__titulo"><Icono nombre="avion" tamano={24} />{t("guia.enAvion")}</h3>
     <p>{enAvion.descripcion}</p>
     <ul class="como-llegar__aerolineas" aria-label={t("guia.aerolineas")}>
@@ -36,7 +36,7 @@ const t = traductor(idiomaDePagina(Astro.currentLocale));
     {enAvion.nota && <p class="como-llegar__nota">{enAvion.nota}</p>}
   </article>
 
-  <article class="como-llegar__tarjeta">
+  <article class="como-llegar__tarjeta" data-revelar>
     <h3 class="como-llegar__titulo" id="titulo-por-carretera">
       <Icono nombre="auto" tamano={24} />{t("guia.porCarretera")}
     </h3>
@@ -149,8 +149,9 @@ const t = traductor(idiomaDePagina(Astro.currentLocale));
       font-weight: 700;
     }
 
-    tbody tr + tr {
-      box-shadow: inset 0 1px 0 rgba(10, 30, 70, 0.06);
+    // Filas alternas con un tono muy suave en lugar de líneas divisorias.
+    tbody tr:nth-child(even) {
+      background: rgba(19, 65, 155, 0.03);
     }
 
     // Celular: sin encabezados; cada fila es una tarjeta de dos columnas.

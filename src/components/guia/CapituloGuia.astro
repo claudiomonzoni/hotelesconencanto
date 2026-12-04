@@ -54,8 +54,8 @@ const { id, numero, etiqueta, titulo, entrada, foto, fotoDetalle, invertido = fa
 >
   <Contenedor>
     <div class="capitulo__principal">
-      <div class="capitulo__texto">
-        <span class="capitulo__numero" aria-hidden="true">{numero}</span>
+      <div class="capitulo__texto" data-revelar>
+        <span class="capitulo__numero" aria-hidden="true" data-numero-capitulo>{numero}</span>
         <Antetitulo>{etiqueta}</Antetitulo>
         <h2 id={`titulo-${id}`} class="capitulo__titulo">{titulo}</h2>
         <p class="capitulo__entrada">{entrada}</p>
@@ -64,6 +64,7 @@ const { id, numero, etiqueta, titulo, entrada, foto, fotoDetalle, invertido = fa
       <figure
         class:list={["capitulo__fotos", { "capitulo__fotos--con-detalle": fotoDetalle }]}
         style={foto.encuadre ? `--encuadre-foto: ${foto.encuadre}` : undefined}
+        data-revelar="fotos"
       >
         <ImagenAdaptable
           imagen={foto.imagen}
@@ -194,6 +195,19 @@ const { id, numero, etiqueta, titulo, entrada, foto, fotoDetalle, invertido = fa
 
     @include desde("escritorio") {
       aspect-ratio: 4 / 5;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition: transform 0.9s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+  }
+
+  // Al pasar el puntero sobre las fotos, la principal se acerca un poco.
+  @include con-puntero {
+    @media (prefers-reduced-motion: no-preference) {
+      .capitulo__fotos:hover :global(.capitulo__foto) {
+        transform: scale(1.05);
+      }
     }
   }
 
