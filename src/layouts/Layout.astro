@@ -1,28 +1,23 @@
 ---
+interface Props {
+  title?: string;
+  description?: string;
+}
 
-
-const { titulo, descripcion } = Astro.props;
-import "../estilos/style.scss"
-import Nav from "../components/Nav.astro"
-import Footer from "../components/Footer.astro"
-import i18next, {t} from "i18next"
+const { title = "Nuevo sitio", description } = Astro.props;
 ---
 
-<!DOCTYPE html>
-<html lang={i18next.language}>
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image" href="/favicon.png" />
-		<link rel="canonical" href={Astro.url} />	
-		<meta name="description" content={t("site.description")}>
-		<title>{t("site.title")}</title>
-	</head>
-	<body>
-    <Nav></Nav>
-	<slot />
-	<Footer></Footer>
-</body>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+  </head>
+  <body>
+    <slot />
+  </body>
 </html>
 
 
