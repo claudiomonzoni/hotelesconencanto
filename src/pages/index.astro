@@ -1,9 +1,9 @@
 ---
-import Layout from "../layouts/Layout.astro";
+/** Portada en español. El contenido vive en VistaInicio para compartirlo entre idiomas. */
+import LayoutBase from "../layouts/LayoutBase.astro";
+import VistaInicio from "../components/vistas/VistaInicio.astro";
 ---
 
-<Layout>
-  <main>
-    <h1>Astro listo para un sitio nuevo</h1>
-  </main>
-</Layout>
+<LayoutBase>
+  <VistaInicio />
+</LayoutBase>

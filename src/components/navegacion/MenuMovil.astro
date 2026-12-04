@@ -1,0 +1,136 @@
+---
+/**
+ * Menú móvil
+ * -----------------------------------------------------------------------------
+ * Panel a pantalla completa con la navegación principal para móvil y tableta.
+ * Usa <dialog> nativo: atrapa el foco, se cierra con Escape y devuelve el foco
+ * al botón que lo abrió. Se abre desde el botón [data-abrir-menu] de la cabecera.
+ */
+import Logo from "../marca/Logo.astro";
+import Boton from "../ui/Boton.astro";
+import Icono from "../ui/Icono.astro";
+import { enlacesPrincipales, esSeccionActual } from "./enlacesNavegacion";
+import { idiomaDePagina } from "../../i18n/idiomas";
+import { rutaDe } from "../../i18n/rutas";
+import { traductor } from "../../i18n/traducir";
+
+const idioma = idiomaDePagina(Astro.currentLocale);
+const t = traductor(idioma);
+const enlaces = enlacesPrincipales(idioma);
+---
+
+<dialog id="menu-movil" class="menu-movil" aria-label={t("navegacion.principal")} data-menu-movil>
+  <div class="menu-movil__barra">
+    <Logo />
+    <button class="menu-movil__cerrar" type="button" aria-label={t("navegacion.cerrarMenu")} data-cerrar-menu>
+      <Icono nombre="cerrar" tamano={26} />
+    </button>
+  </div>
+
+  <nav class="menu-movil__navegacion" aria-label={t("navegacion.principal")}>
+    {
+      enlaces.map((enlace) => (
+        <a
+          class="menu-movil__enlace"
+          href={enlace.url}
+          aria-current={esSeccionActual(enlace, Astro.url.pathname) ? "page" : undefined}
+          data-cerrar-menu
+        >
+          {t(enlace.claveTexto)}
+          <Icono nombre="flecha-derecha" />
+        </a>
+      ))
+    }
+  </nav>
+
+  <Boton enlace={rutaDe("hoteles", idioma)} anchoCompleto>
+    {t("navegacion.encuentraHospedaje")}
+  </Boton>
+</dialog>
+
+<script>
+  const menu = document.querySelector<HTMLDialogElement>("[data-menu-movil]");
+
+  // Abrir desde el botón de la cabecera.
+  document.querySelectorAll("[data-abrir-menu]").forEach((boton) => {
+    boton.addEventListener("click", () => menu?.showModal());
+  });
+
+  // Cerrar con el botón X o al elegir un enlace (útil para anclas como #eventos).
+  menu?.querySelectorAll("[data-cerrar-menu]").forEach((elemento) => {
+    elemento.addEventListener("click", () => menu.close());
+  });
+
+  // Si la ventana crece a escritorio con el menú abierto, se cierra.
+  window.matchMedia("(min-width: 1024px)").addEventListener("change", (consulta) => {
+    if (consulta.matches) menu?.close();
+  });
+</script>
+
+<style lang="scss">
+  .menu-movil {
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0 espacio(4) espacio(6);
+    border: 0;
+    background: color("fondo");
+    color: color("texto");
+
+    &[open] {
+      display: flex;
+      flex-direction: column;
+      gap: espacio(5);
+    }
+
+    &::backdrop {
+      background: rgba(10, 30, 70, 0.4);
+    }
+  }
+
+  .menu-movil__barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--alto-cabecera);
+  }
+
+  .menu-movil__cerrar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: $area-tactil-minima;
+    height: $area-tactil-minima;
+    margin-right: -10px;
+    border: 0;
+    border-radius: radio("pequeno");
+    background: transparent;
+    color: color("primario");
+    cursor: pointer;
+    @include foco-visible;
+  }
+
+  .menu-movil__navegacion {
+    display: grid;
+  }
+
+  .menu-movil__enlace {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 56px;
+    border-bottom: 1px solid color("borde");
+    color: color("texto");
+    font-family: var(--fuente-titulos);
+    font-size: texto("muy-grande");
+    font-weight: 600;
+    text-decoration: none;
+    @include foco-visible;
+
+    &[aria-current="page"] {
+      color: color("primario");
+    }
+  }
+</style>

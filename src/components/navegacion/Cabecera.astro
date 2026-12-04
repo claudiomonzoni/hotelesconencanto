@@ -1,0 +1,187 @@
+---
+/**
+ * Cabecera del sitio
+ * -----------------------------------------------------------------------------
+ * Barra fija superior con logo, navegación principal, selector de idioma y la
+ * llamada a la acción "Encuentra tu hospedaje".
+ *
+ * En pantallas menores a escritorio, la navegación y la llamada a la acción se
+ * mueven al menú móvil (MenuMovil), que se abre con el botón de hamburguesa.
+ * Al bajar, la cabecera se oculta; al subir, reaparece con sombra.
+ */
+import Logo from "../marca/Logo.astro";
+import Boton from "../ui/Boton.astro";
+import Contenedor from "../ui/Contenedor.astro";
+import Icono from "../ui/Icono.astro";
+import MenuMovil from "./MenuMovil.astro";
+import SelectorIdioma from "./SelectorIdioma.astro";
+import { enlacesPrincipales, esSeccionActual } from "./enlacesNavegacion";
+import { idiomaDePagina } from "../../i18n/idiomas";
+import { rutaDe } from "../../i18n/rutas";
+import { traductor } from "../../i18n/traducir";
+
+const idioma = idiomaDePagina(Astro.currentLocale);
+const t = traductor(idioma);
+const enlaces = enlacesPrincipales(idioma);
+---
+
+<header class="cabecera" data-cabecera>
+  <Contenedor class="cabecera__barra">
+    <Logo />
+
+    <nav class="cabecera__navegacion" aria-label={t("navegacion.principal")}>
+      {
+        enlaces.map((enlace) => (
+          <a
+            class="cabecera__enlace"
+            href={enlace.url}
+            aria-current={esSeccionActual(enlace, Astro.url.pathname) ? "page" : undefined}
+          >
+            {t(enlace.claveTexto)}
+          </a>
+        ))
+      }
+    </nav>
+
+    <SelectorIdioma />
+
+    <Boton enlace={rutaDe("hoteles", idioma)} class="cabecera__accion">
+      {t("navegacion.encuentraHospedaje")}
+    </Boton>
+
+    <button
+      class="cabecera__abrir-menu"
+      type="button"
+      aria-haspopup="dialog"
+      aria-controls="menu-movil"
+      aria-label={t("navegacion.abrirMenu")}
+      data-abrir-menu
+    >
+      <Icono nombre="menu" tamano={26} />
+    </button>
+  </Contenedor>
+</header>
+
+<MenuMovil />
+
+<script>
+  // Oculta la cabecera al bajar y la muestra al subir.
+  const cabecera = document.querySelector<HTMLElement>("[data-cabecera]");
+  let posicionAnterior = window.scrollY;
+  const umbralOcultar = 120; // píxeles desde arriba antes de empezar a ocultar
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!cabecera) return;
+      const posicion = window.scrollY;
+      const bajando = posicion > posicionAnterior;
+      cabecera.classList.toggle("cabecera--oculta", bajando && posicion > umbralOcultar);
+      cabecera.classList.toggle("cabecera--flotante", posicion > 8);
+      posicionAnterior = posicion;
+    },
+    { passive: true },
+  );
+</script>
+
+<style lang="scss">
+  .cabecera {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(246, 242, 234, 0.94);
+    backdrop-filter: saturate(1.4) blur(8px);
+    border-bottom: 1px solid color("borde");
+    transition:
+      transform 0.35s var(--curva-salida),
+      box-shadow 0.35s var(--curva-salida);
+  }
+
+  .cabecera--oculta {
+    transform: translateY(-100%);
+  }
+
+  .cabecera--flotante {
+    box-shadow: 0 6px 20px rgba(10, 30, 70, 0.08);
+  }
+
+  .cabecera :global(.cabecera__barra) {
+    display: flex;
+    align-items: center;
+    gap: espacio(5);
+    height: var(--alto-cabecera);
+  }
+
+  // Navegación: solo visible en escritorio.
+  .cabecera__navegacion {
+    display: none;
+    gap: espacio(1);
+    margin-inline: auto;
+
+    @include desde("escritorio") {
+      display: flex;
+    }
+  }
+
+  .cabecera__enlace {
+    display: inline-flex;
+    align-items: center;
+    min-height: $area-tactil-minima;
+    padding: 0 espacio(3);
+    border-radius: radio("pastilla");
+    color: color("texto");
+    font-weight: 500;
+    text-decoration: none;
+    @include transicion(background-color, color);
+    @include foco-visible;
+
+    &[aria-current="page"] {
+      color: color("primario");
+      font-weight: 700;
+    }
+
+    @include con-puntero {
+      &:hover {
+        background: color("arena");
+        color: color("primario");
+      }
+    }
+  }
+
+  // En móvil el selector de idioma se empuja a la derecha.
+  .cabecera :global(.selector-idioma) {
+    margin-left: auto;
+
+    @include desde("escritorio") {
+      margin-left: 0;
+    }
+  }
+
+  .cabecera :global(.cabecera__accion) {
+    display: none;
+    flex: none;
+
+    @include desde("escritorio") {
+      display: inline-flex;
+    }
+  }
+
+  .cabecera__abrir-menu {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: $area-tactil-minima;
+    height: $area-tactil-minima;
+    margin-right: -10px;
+    border: 0;
+    border-radius: radio("pequeno");
+    background: transparent;
+    color: color("primario");
+    cursor: pointer;
+    @include foco-visible;
+
+    @include desde("escritorio") {
+      display: none;
+    }
+  }
+</style>

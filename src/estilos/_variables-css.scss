@@ -1,0 +1,39 @@
+// =============================================================================
+// Propiedades personalizadas de CSS
+// -----------------------------------------------------------------------------
+// Convierte los mapas de _herramientas.scss en variables CSS (--color-primario,
+// --espacio-4, ...). Las funciones color(), espacio(), texto() y radio() apuntan
+// a estas variables, así un cambio aquí se refleja en todo el sitio.
+// =============================================================================
+
+@use "sass:map";
+@use "herramientas" as *;
+
+:root {
+  @each $nombre, $valor in $colores {
+    --color-#{$nombre}: #{$valor};
+  }
+
+  @each $nombre, $valor in $tamanos-texto {
+    --texto-#{$nombre}: #{$valor};
+  }
+
+  @each $paso, $valor in $espacios {
+    --espacio-#{$paso}: #{$valor};
+  }
+
+  @each $nombre, $valor in $radios {
+    --radio-#{$nombre}: #{$valor};
+  }
+
+  // --fuente-titulos y --fuente-texto las genera el componente <Font /> de Astro.
+  --sombra-tarjeta: #{$sombra-tarjeta};
+  --curva-salida: #{$curva-salida};
+  --duracion-transicion: #{$duracion-transicion};
+  --ancho-contenido: #{$ancho-contenido};
+  --alto-cabecera: #{$alto-cabecera-movil};
+
+  @include desde("escritorio") {
+    --alto-cabecera: #{$alto-cabecera};
+  }
+}

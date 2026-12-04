@@ -1,0 +1,64 @@
+---
+/**
+ * Icono
+ * -----------------------------------------------------------------------------
+ * Iconos de trazo del sitio en SVG en línea (heredan el color del texto con
+ * `currentColor`). Para añadir uno nuevo, agrega su contenido SVG a `trazos`.
+ *
+ * Por defecto es decorativo (aria-hidden). Si el icono transmite información
+ * por sí solo, pasa `etiqueta` para que lo anuncien los lectores de pantalla.
+ *
+ * @example <Icono nombre="flecha-derecha" />
+ * @example <Icono nombre="menu" tamano={26} />
+ */
+
+/** Contenido interno de cada icono (viewBox 24×24). */
+const trazos = {
+  globo: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  cerrar: '<path d="M6 6l12 12M18 6 6 18"/>',
+  "flecha-derecha": '<path d="M5 12h14M13 6l6 6-6 6"/>',
+  "flecha-izquierda": '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+  "chevron-abajo": '<path d="m6 9 6 6 6-6"/>',
+  ubicacion: '<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+} as const;
+
+export type NombreIcono = keyof typeof trazos;
+
+interface Props {
+  /** Nombre del icono dentro de `trazos`. */
+  nombre: NombreIcono;
+  /** Tamaño en píxeles (ancho y alto). */
+  tamano?: number;
+  /** Texto alternativo; si se omite, el icono es decorativo. */
+  etiqueta?: string;
+  /** Clase extra para posicionarlo desde el componente padre. */
+  class?: string;
+}
+
+const { nombre, tamano = 20, etiqueta, class: claseExtra } = Astro.props;
+---
+
+<svg
+  class:list={["icono", claseExtra]}
+  width={tamano}
+  height={tamano}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  role={etiqueta ? "img" : undefined}
+  aria-label={etiqueta}
+  aria-hidden={etiqueta ? undefined : "true"}
+  focusable="false"
+  set:html={trazos[nombre]}
+/>
+
+<style lang="scss">
+  .icono {
+    display: inline-block;
+    flex: none;
+  }
+</style>

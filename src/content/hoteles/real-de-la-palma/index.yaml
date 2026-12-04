@@ -1,0 +1,18 @@
+nombre: Real de La Palma
+zona: playa-la-ropa
+distanciaPlaya: 4
+ubicacion:
+  latitud: 17.6312
+  longitud: -101.5478
+whatsapp: ''
+servicios:
+  - alberca
+  - estacionamiento
+  - aire-acondicionado
+fotos: []
+es:
+  resumen: Una escapada a pocos minutos de Playa La Ropa.
+en:
+  resumen: A getaway a few minutes from Playa La Ropa.
+fr:
+  resumen: Une escapade à quelques minutes de Playa La Ropa.

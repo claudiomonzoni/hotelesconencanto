@@ -1,0 +1,155 @@
+---
+/**
+ * Pie de página
+ * -----------------------------------------------------------------------------
+ * Fondo azul marino con los logos de HCE y de la asociación (AMHMZ), tres
+ * columnas de enlaces y la franja inferior con derechos y avisos legales.
+ */
+import Logo from "../marca/Logo.astro";
+import Contenedor from "../ui/Contenedor.astro";
+import { enlacesPrincipales } from "./enlacesNavegacion";
+import { idiomaDePagina } from "../../i18n/idiomas";
+import { rutaDe } from "../../i18n/rutas";
+import { traductor } from "../../i18n/traducir";
+
+const idioma = idiomaDePagina(Astro.currentLocale);
+const t = traductor(idioma);
+
+const enlacesExplora = enlacesPrincipales(idioma);
+
+// TODO: enlazar a las páginas reales cuando existan (preguntas frecuentes, contacto, legales).
+const enlacesAyuda = [
+  { texto: t("pie.comoFunciona"), url: rutaDe("inicio", idioma, { ancla: "como-funciona" }) },
+  { texto: t("pie.preguntasFrecuentes"), url: rutaDe("conoceZihuatanejo", idioma, { ancla: "preguntas-frecuentes" }) },
+  { texto: t("pie.contacto"), url: rutaDe("inicio", idioma, { ancla: "contacto" }) },
+];
+---
+
+<footer class="pie">
+  <Contenedor>
+    <div class="pie__columnas">
+      <div class="pie__marca">
+        <div class="pie__logos">
+          <Logo version="blanco" />
+          <img src="/imagenes/marca/logo-amhmz.png" width="120" height="37" alt={t("pie.logoAsociacion")} />
+        </div>
+        <p class="pie__texto-pequeno">{t("pie.descripcion")}</p>
+      </div>
+
+      <nav aria-labelledby="pie-explora">
+        <h2 id="pie-explora" class="pie__titulo">{t("pie.explora")}</h2>
+        <ul class="pie__lista">
+          {
+            enlacesExplora.map((enlace) => (
+              <li>
+                <a class="pie__enlace" href={enlace.url}>
+                  {t(enlace.claveTexto)}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <nav aria-labelledby="pie-ayuda">
+        <h2 id="pie-ayuda" class="pie__titulo">{t("pie.ayuda")}</h2>
+        <ul class="pie__lista">
+          {
+            enlacesAyuda.map((enlace) => (
+              <li>
+                <a class="pie__enlace" href={enlace.url}>
+                  {enlace.texto}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="pie__titulo">{t("pie.zihuatanejoHoy")}</h2>
+        <p class="pie__texto-pequeno">{t("pie.clima")}</p>
+      </div>
+    </div>
+
+    <div class="pie__franja-inferior">
+      <span>{t("pie.derechos")}</span>
+      <span>{t("pie.privacidad")} · {t("pie.terminos")}</span>
+    </div>
+  </Contenedor>
+</footer>
+
+<style lang="scss">
+  .pie {
+    padding: espacio(8) 0 espacio(5);
+    background: color("marino");
+    color: color("texto-sobre-oscuro");
+  }
+
+  .pie__columnas {
+    display: grid;
+    gap: espacio(6);
+
+    @include desde("tableta") {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    @include desde("escritorio") {
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    }
+  }
+
+  .pie__logos {
+    display: flex;
+    align-items: center;
+    gap: espacio(5);
+    margin-bottom: espacio(4);
+  }
+
+  .pie__titulo {
+    margin-bottom: espacio(3);
+    color: color("menta");
+    font-size: texto("pequeno");
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .pie__texto-pequeno {
+    font-size: texto("pequeno");
+  }
+
+  .pie__lista {
+    display: grid;
+    gap: espacio(1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pie__enlace {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    color: color("superficie");
+    text-decoration: none;
+    @include foco-visible;
+
+    @include con-puntero {
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .pie__franja-inferior {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: espacio(3);
+    margin-top: espacio(7);
+    padding-top: espacio(5);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: texto("diminuto");
+  }
+</style>

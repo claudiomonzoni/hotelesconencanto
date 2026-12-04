@@ -1,0 +1,14 @@
+---
+/** Sección ofertas en inglés (provisional). Ruta registrada en src/i18n/rutas.ts. */
+import LayoutBase from "../../../layouts/LayoutBase.astro";
+import VistaProvisional from "../../../components/vistas/VistaProvisional.astro";
+import { idiomaDePagina } from "../../../i18n/idiomas";
+import { traductor } from "../../../i18n/traducir";
+
+const t = traductor(idiomaDePagina(Astro.currentLocale));
+const titulo = t("navegacion.ofertas");
+---
+
+<LayoutBase titulo={titulo}>
+  <VistaProvisional titulo={titulo} />
+</LayoutBase>

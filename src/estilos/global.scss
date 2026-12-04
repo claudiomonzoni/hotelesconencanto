@@ -1,0 +1,11 @@
+// =============================================================================
+// Estilos globales
+// -----------------------------------------------------------------------------
+// Se importa una sola vez desde el layout base. Genera las propiedades
+// personalizadas de CSS y los estilos mínimos de los elementos HTML.
+// Las fuentes las gestiona Astro (ver `fonts` en astro.config.mjs).
+// Los estilos de cada pieza visual viven en su propio componente.
+// =============================================================================
+
+@use "variables-css";
+@use "base";

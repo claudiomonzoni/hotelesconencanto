@@ -1,0 +1,102 @@
+---
+/**
+ * Layout base
+ * -----------------------------------------------------------------------------
+ * Estructura común de todas las páginas públicas: <head> con SEO multilingüe
+ * (lang, canonical, hreflang, Open Graph), estilos globales, enlace para saltar
+ * al contenido, cabecera, contenido principal y pie de página.
+ *
+ * El idioma se toma de la URL (Astro.currentLocale), así que cada página solo
+ * tiene que indicar su título y descripción.
+ */
+import { Font } from "astro:assets";
+import "../estilos/global.scss";
+import Cabecera from "../components/navegacion/Cabecera.astro";
+import PiePagina from "../components/navegacion/PiePagina.astro";
+import { datosIdiomas, idiomaDePagina, idiomaPrincipal, idiomas } from "../i18n/idiomas";
+import { rutaEquivalente } from "../i18n/rutas";
+import { traductor } from "../i18n/traducir";
+
+interface Props {
+  /** Título de la página; se le añade el nombre del sitio. */
+  titulo?: string;
+  /** Descripción para buscadores y redes sociales. */
+  descripcion?: string;
+}
+
+const idioma = idiomaDePagina(Astro.currentLocale);
+const t = traductor(idioma);
+const { titulo, descripcion = t("sitio.descripcion") } = Astro.props;
+
+const nombreSitio = t("sitio.nombre");
+const tituloCompleto = titulo ? `${titulo} · ${nombreSitio}` : nombreSitio;
+
+// URL canónica y versiones de esta misma página en los otros idiomas.
+const urlCanonica = new URL(Astro.url.pathname, Astro.site);
+const versionesIdioma = idiomas.map((otroIdioma) => ({
+  codigo: datosIdiomas[otroIdioma].codigo,
+  url: new URL(rutaEquivalente(Astro.url.pathname, otroIdioma), Astro.site).href,
+}));
+const urlVersionPrincipal = new URL(rutaEquivalente(Astro.url.pathname, idiomaPrincipal), Astro.site).href;
+---
+
+<!doctype html>
+<html lang={datosIdiomas[idioma].codigo}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descripcion} />
+    <link rel="canonical" href={urlCanonica} />
+
+    <!-- Versiones de la página en cada idioma -->
+    {versionesIdioma.map((version) => <link rel="alternate" hreflang={version.codigo} href={version.url} />)}
+    <link rel="alternate" hreflang="x-default" href={urlVersionPrincipal} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={nombreSitio} />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={urlCanonica} />
+    <meta property="og:locale" content={datosIdiomas[idioma].codigoOpenGraph} />
+
+    <!--
+      Fuentes (API nativa de Astro, configuradas en astro.config.mjs).
+      Se precargan solo los archivos que se ven al abrir la página:
+      Hurme Bold para los títulos y ABeeZee normal para el texto.
+    -->
+    <Font cssVariable="--fuente-titulos" preload={[{ weight: 700 }]} />
+    <Font cssVariable="--fuente-texto" preload={[{ style: "normal" }]} />
+
+    <meta name="theme-color" content="#f6f2ea" />
+  </head>
+  <body>
+    <a class="saltar-contenido" href="#contenido">{t("accesibilidad.saltarAlContenido")}</a>
+    <Cabecera />
+    <main id="contenido">
+      <slot />
+    </main>
+    <PiePagina />
+  </body>
+</html>
+
+<style lang="scss">
+  // Enlace oculto que aparece al recibir foco con el teclado.
+  .saltar-contenido {
+    position: absolute;
+    top: espacio(2);
+    left: espacio(2);
+    z-index: 100;
+    padding: espacio(2) espacio(4);
+    border-radius: radio("pastilla");
+    background: color("primario");
+    color: color("superficie");
+    font-weight: 600;
+    transform: translateY(-200%);
+
+    &:focus {
+      transform: none;
+    }
+  }
+</style>

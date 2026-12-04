@@ -1,0 +1,88 @@
+---
+/**
+ * Selector de idioma
+ * -----------------------------------------------------------------------------
+ * Cambia a la MISMA página en otro idioma (no a la portada), usando las rutas
+ * traducidas de src/i18n/rutas.ts. Cada opción guarda su URL de destino.
+ */
+import Icono from "../ui/Icono.astro";
+import { datosIdiomas, idiomaDePagina, idiomas } from "../../i18n/idiomas";
+import { rutaEquivalente } from "../../i18n/rutas";
+import { traductor } from "../../i18n/traducir";
+
+const idiomaActual = idiomaDePagina(Astro.currentLocale);
+const t = traductor(idiomaActual);
+
+// Una opción por idioma con la URL equivalente de la página actual.
+const opciones = idiomas.map((idioma) => ({
+  idioma,
+  destino: rutaEquivalente(Astro.url.pathname, idioma),
+  ...datosIdiomas[idioma],
+}));
+---
+
+<label class="selector-idioma">
+  <span class="solo-lectores">{t("navegacion.idioma")}</span>
+  <Icono nombre="globo" tamano={18} class="selector-idioma__globo" />
+  <select class="selector-idioma__lista" data-selector-idioma>
+    {
+      opciones.map((opcion) => (
+        <option
+          value={opcion.destino}
+          lang={opcion.codigo}
+          selected={opcion.idioma === idiomaActual}
+          aria-label={opcion.nombre}
+        >
+          {opcion.etiquetaCorta}
+        </option>
+      ))
+    }
+  </select>
+  <Icono nombre="chevron-abajo" tamano={16} class="selector-idioma__flecha" />
+</label>
+
+<script>
+  // Al elegir un idioma, navega a la URL guardada en la opción.
+  document.querySelectorAll<HTMLSelectElement>("[data-selector-idioma]").forEach((lista) => {
+    lista.addEventListener("change", () => {
+      window.location.href = lista.value;
+    });
+  });
+</script>
+
+<style lang="scss">
+  .selector-idioma {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    color: color("primario");
+  }
+
+  // Iconos superpuestos al <select>; no deben capturar clics.
+  .selector-idioma :global(.selector-idioma__globo),
+  .selector-idioma :global(.selector-idioma__flecha) {
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .selector-idioma :global(.selector-idioma__globo) {
+    left: espacio(3);
+  }
+
+  .selector-idioma :global(.selector-idioma__flecha) {
+    right: espacio(3);
+  }
+
+  .selector-idioma__lista {
+    appearance: none;
+    min-height: $area-tactil-minima;
+    padding: 0 34px 0 38px;
+    border: 0;
+    border-radius: radio("pastilla");
+    background: color("superficie");
+    color: color("primario");
+    font-weight: 600;
+    cursor: pointer;
+    @include foco-visible;
+  }
+</style>

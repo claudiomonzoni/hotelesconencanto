@@ -1,0 +1,40 @@
+---
+/**
+ * Vista: página provisional
+ * -----------------------------------------------------------------------------
+ * Marcador para las secciones que aún no se construyen (hoteles, ofertas,
+ * conoce Zihuatanejo). Permite probar desde ya la navegación y las rutas
+ * traducidas. Se reemplaza por la vista real de cada sección.
+ */
+import Boton from "../ui/Boton.astro";
+import Contenedor from "../ui/Contenedor.astro";
+import { idiomaDePagina } from "../../i18n/idiomas";
+import { rutaDe } from "../../i18n/rutas";
+import { traductor } from "../../i18n/traducir";
+
+interface Props {
+  /** Título de la sección en el idioma de la página. */
+  titulo: string;
+}
+
+const { titulo } = Astro.props;
+const idioma = idiomaDePagina(Astro.currentLocale);
+const t = traductor(idioma);
+---
+
+<Contenedor etiqueta="section" class="provisional">
+  <h1>{titulo}</h1>
+  <p>{t("provisional.enConstruccion")}</p>
+  <Boton enlace={rutaDe("inicio", idioma)} variante="contorno" icono="flecha-izquierda" posicionIcono="inicio">
+    {t("provisional.volverInicio")}
+  </Boton>
+</Contenedor>
+
+<style lang="scss">
+  .provisional {
+    display: grid;
+    justify-items: start;
+    gap: espacio(5);
+    padding-block: espacio(8) espacio(9);
+  }
+</style>

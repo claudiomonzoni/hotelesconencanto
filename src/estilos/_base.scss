@@ -1,0 +1,99 @@
+// =============================================================================
+// Base
+// -----------------------------------------------------------------------------
+// Reinicio ligero y estilos por defecto de los elementos HTML.
+// =============================================================================
+
+@use "herramientas" as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  // Deja espacio para la cabecera fija al saltar a un ancla (#seccion).
+  scroll-padding-top: calc(var(--alto-cabecera) + #{espacio(4)});
+}
+
+body {
+  margin: 0;
+  font-family: var(--fuente-texto);
+  font-size: texto("normal");
+  line-height: 1.55;
+  color: color("texto");
+  // Fondo de lino del diseño, repetido como textura.
+  background: color("fondo") url("/imagenes/textura-lino.jpg") repeat 0 0 / 560px auto;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  line-height: 1.1;
+  color: color("primario");
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: texto("titulo-1");
+}
+
+h2 {
+  font-size: texto("titulo-2");
+}
+
+h3 {
+  font-size: texto("titulo-3");
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: color("primario");
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+// Respeta a quienes piden menos movimiento en su sistema.
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+// Utilidad global: texto solo para lectores de pantalla.
+.solo-lectores {
+  @include solo-lectores;
+}
