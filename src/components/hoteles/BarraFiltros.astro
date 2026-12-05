@@ -1,0 +1,331 @@
+---
+/**
+ * Barra de filtros del listado de hoteles
+ * -----------------------------------------------------------------------------
+ * Diseño del prototipo de Open Design: barra fija bajo la cabecera con
+ *   - Zona y Playa: listas desplegables con etiqueta azul encima del valor.
+ *   - Servicios: panel emergente (<details>) con casillas e iconos; se pueden
+ *     elegir varios.
+ *   - Interruptor Lista / Mapa a la derecha.
+ *
+ * La lógica (filtrar, URL, cambiar de vista) vive en VistaHoteles; aquí solo
+ * está el marcado. Los controles se reconocen por sus atributos data-*.
+ */
+import Icono, { type NombreIcono } from "../ui/Icono.astro";
+import Contenedor from "../ui/Contenedor.astro";
+import { iconoServicio, opcionesZonas, serviciosFiltrables } from "../../datos/catalogos";
+import { idiomaDePagina } from "../../i18n/idiomas";
+import { traductor } from "../../i18n/traducir";
+
+const t = traductor(idiomaDePagina(Astro.currentLocale));
+---
+
+<div class="barra-filtros" data-barra-filtros>
+  <Contenedor class="barra-filtros__fila">
+    <div class="barra-filtros__controles" role="group" aria-label={t("buscador.etiqueta")}>
+      <label class="control-filtro">
+        <span class="control-filtro__etiqueta">{t("buscador.zona")}</span>
+        <select class="control-filtro__lista" data-filtro="zona">
+          <option value="">{t("buscador.cualquierZona")}</option>
+          {opcionesZonas.map((zona) => <option value={zona.value}>{t(`zona.${zona.value}`)}</option>)}
+        </select>
+      </label>
+
+      <label class="control-filtro">
+        <span class="control-filtro__etiqueta">{t("buscador.playa")}</span>
+        <select class="control-filtro__lista" data-filtro="playa">
+          <option value="">{t("buscador.playaIndistinta")}</option>
+          <option value="frente">{t("playa.frente")}</option>
+          <option value="cerca">{t("playa.cerca")}</option>
+        </select>
+      </label>
+
+      <details class="control-filtro control-filtro--emergente" data-filtro-servicios>
+        <summary>
+          <span class="control-filtro__etiqueta">{t("hoteles.filtroServicios")}</span>
+          <span
+            class="control-filtro__valor"
+            data-resumen-servicios
+            data-texto-ninguno={t("buscador.nadaEnEspecial")}
+            data-texto-varios={t("hoteles.serviciosSeleccionados")}
+          >
+            {t("buscador.nadaEnEspecial")}
+          </span>
+        </summary>
+        <div class="emergente-servicios" role="group" aria-label={t("hoteles.filtroServicios")}>
+          {
+            serviciosFiltrables.map((servicio) => (
+              <label class="emergente-servicios__opcion">
+                <input type="checkbox" value={servicio} data-filtro="servicio" data-nombre={t(`servicio.${servicio}`)} />
+                <Icono nombre={iconoServicio[servicio] as NombreIcono} tamano={18} />
+                <span>{t(`servicio.${servicio}`)}</span>
+              </label>
+            ))
+          }
+        </div>
+      </details>
+    </div>
+
+    <div class="selector-vista" role="group" aria-label={`${t("hoteles.vistaLista")} / ${t("hoteles.vistaMapa")}`}>
+      <button type="button" data-cambiar-vista="lista" aria-pressed="true">
+        <Icono nombre="cuadricula" tamano={16} />
+        <span>{t("hoteles.vistaLista")}</span>
+      </button>
+      <button type="button" data-cambiar-vista="mapa" aria-pressed="false">
+        <Icono nombre="mapa" tamano={16} />
+        <span>{t("hoteles.vistaMapa")}</span>
+      </button>
+    </div>
+  </Contenedor>
+</div>
+
+<style lang="scss">
+  $flecha: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2313419B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+  // Barra fija bajo la cabecera, de vidrio esmerilado (sin bordes).
+  .barra-filtros {
+    position: sticky;
+    z-index: 800; // Por encima del mapa de Leaflet
+    top: var(--alto-cabecera);
+    padding-block: espacio(3);
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(12px) saturate(1.3);
+
+    @include hasta("tableta") {
+      position: static;
+    }
+  }
+
+  .barra-filtros :global(.barra-filtros__fila) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: espacio(4);
+
+    @include hasta("escritorio") {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: espacio(2);
+    }
+  }
+
+  .barra-filtros__controles {
+    display: flex;
+    align-items: stretch;
+    gap: espacio(2);
+    min-width: 0;
+
+    @include hasta("escritorio") {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    }
+
+    @include hasta("tableta") {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  // Control: etiqueta azul pequeña sobre el valor, flecha a la derecha.
+  .control-filtro {
+    position: relative;
+    display: grid;
+    align-content: center;
+    min-width: 168px;
+    min-height: 56px;
+    padding: 6px 36px 6px espacio(4);
+    border-radius: radio("mediano");
+    background: color("superficie");
+    cursor: pointer;
+    @include transicion(box-shadow, background-color);
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      right: 14px;
+      width: 16px;
+      height: 16px;
+      margin-top: -8px;
+      background: $flecha no-repeat center / 16px;
+      pointer-events: none;
+      @include transicion(transform);
+    }
+
+    @include con-puntero {
+      &:hover {
+        box-shadow: 0 2px 10px rgba(10, 30, 70, 0.1);
+      }
+    }
+
+    &:focus-within {
+      box-shadow: 0 0 0 3px color("acento");
+    }
+
+    // Con un valor elegido, el control se tiñe de azul claro.
+    &:has(.control-filtro__lista option:not(:first-child):checked),
+    &:has(input:checked) {
+      background: #eaf0fb;
+    }
+
+    @include hasta("escritorio") {
+      min-width: 0;
+    }
+  }
+
+  .control-filtro__etiqueta {
+    color: color("primario");
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .control-filtro__lista,
+  .control-filtro__valor {
+    overflow: hidden;
+    color: color("texto");
+    font: inherit;
+    font-size: 15px;
+    line-height: 1.4;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .control-filtro__lista {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    appearance: none;
+    cursor: pointer;
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
+  // Servicios: panel emergente con casillas.
+  .control-filtro--emergente {
+    &:focus-within:not([open]) {
+      box-shadow: none;
+    }
+
+    &:has(summary:focus-visible) {
+      box-shadow: 0 0 0 3px color("acento");
+    }
+
+    &[open]::after {
+      transform: rotate(180deg);
+    }
+
+    summary {
+      display: grid;
+      list-style: none;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &:focus-visible {
+        outline: none;
+      }
+    }
+  }
+
+  .emergente-servicios {
+    position: absolute;
+    z-index: 30;
+    top: calc(100% + 8px);
+    left: 0;
+    display: grid;
+    gap: 2px;
+    min-width: 260px;
+    padding: espacio(2);
+    border-radius: radio("grande");
+    background: color("superficie");
+    box-shadow: 0 16px 40px rgba(10, 30, 70, 0.18);
+    cursor: default;
+
+    @include hasta("escritorio") {
+      width: min(320px, calc(100vw - 2 * #{espacio(4)}));
+      min-width: 0;
+    }
+
+    @include hasta("tableta") {
+      right: 0;
+      left: auto;
+    }
+  }
+
+  .emergente-servicios__opcion {
+    display: flex;
+    align-items: center;
+    gap: espacio(3);
+    min-height: $area-tactil-minima;
+    padding: 0 espacio(3);
+    border-radius: radio("mediano");
+    color: color("texto");
+    font-size: 15px;
+    cursor: pointer;
+
+    :global(svg) {
+      color: color("primario");
+    }
+
+    input {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      accent-color: color("primario");
+    }
+
+    @include con-puntero {
+      &:hover {
+        background: color("arena");
+      }
+    }
+  }
+
+  // Interruptor Lista / Mapa.
+  .selector-vista {
+    display: inline-flex;
+    flex: none;
+    gap: 4px;
+    padding: 4px;
+    border-radius: radio("pastilla");
+    background: rgba(19, 65, 155, 0.08);
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 0 espacio(4);
+      border: 0;
+      border-radius: radio("pastilla");
+      background: transparent;
+      color: color("texto-secundario");
+      font: inherit;
+      font-size: texto("pequeno");
+      font-weight: 600;
+      cursor: pointer;
+      @include transicion(background-color, color);
+
+      &[aria-pressed="true"] {
+        background: color("superficie");
+        color: color("primario");
+        box-shadow: 0 1px 3px rgba(10, 30, 70, 0.12);
+      }
+    }
+
+    @include hasta("escritorio") {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+
+      button {
+        justify-content: center;
+        min-height: $area-tactil-minima;
+      }
+    }
+  }
+</style>

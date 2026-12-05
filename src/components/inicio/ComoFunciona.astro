@@ -1,0 +1,83 @@
+---
+/**
+ * "Así funciona" (portada, #como-funciona)
+ * -----------------------------------------------------------------------------
+ * Tres pasos numerados: elegir hotel, contar el viaje y escribir por
+ * WhatsApp. El pie de página enlaza a esta sección.
+ */
+import EncabezadoSeccion from "../ui/EncabezadoSeccion.astro";
+import Seccion from "../ui/Seccion.astro";
+import { idiomaDePagina } from "../../i18n/idiomas";
+import { traductor } from "../../i18n/traducir";
+
+const t = traductor(idiomaDePagina(Astro.currentLocale));
+const pasos = [
+  { titulo: t("inicio.paso1Titulo"), texto: t("inicio.paso1Texto") },
+  { titulo: t("inicio.paso2Titulo"), texto: t("inicio.paso2Texto") },
+  { titulo: t("inicio.paso3Titulo"), texto: t("inicio.paso3Texto") },
+];
+---
+
+<Seccion id="como-funciona" titulo="titulo-como-funciona">
+  <EncabezadoSeccion id="titulo-como-funciona" titulo={t("inicio.comoTitulo")} subtitulo={t("inicio.comoSubtitulo")} />
+
+  <ol class="pasos">
+    {
+      pasos.map((paso, indice) => (
+        <li class="pasos__paso" data-revelar>
+          <span class="pasos__numero" aria-hidden="true">
+            {indice + 1}
+          </span>
+          <div>
+            <h3 class="pasos__titulo">{paso.titulo}</h3>
+            <p class="pasos__texto">{paso.texto}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</Seccion>
+
+<style lang="scss">
+  .pasos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: espacio(5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include hasta("tableta") {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .pasos__paso {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: espacio(4);
+  }
+
+  .pasos__numero {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: radio("pastilla");
+    background: color("primario");
+    color: color("superficie");
+    font-family: $fuente-titulos;
+    font-weight: 700;
+  }
+
+  .pasos__titulo {
+    margin-bottom: espacio(1);
+    font-size: texto("grande");
+  }
+
+  .pasos__texto {
+    color: color("texto-secundario");
+  }
+</style>

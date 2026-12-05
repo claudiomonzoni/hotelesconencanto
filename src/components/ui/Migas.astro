@@ -1,0 +1,115 @@
+---
+/**
+ * Migas de pan con botón "Volver"
+ * -----------------------------------------------------------------------------
+ * Diseño del prototipo: pastilla "Volver" y la ruta Inicio / Sección / Página.
+ * "Volver" regresa en el historial si se llegó desde la página de `volver`
+ * (así se conservan filtros y posición); si no, sigue el enlace.
+ *
+ * @example
+ *   <Migas volver={{ ruta: "/ofertas/", texto: "Volver" }}
+ *          migas={[{ nombre: "Inicio", ruta: "/" }, { nombre: "Ofertas", ruta: "/ofertas/" }, { nombre: "3×2" }]} />
+ */
+import Icono from "./Icono.astro";
+import { idiomaDePagina } from "../../i18n/idiomas";
+import { traductor } from "../../i18n/traducir";
+
+interface Props {
+  volver: { ruta: string; texto: string };
+  /** La última miga (sin ruta) es la página actual. */
+  migas: { nombre: string; ruta?: string }[];
+}
+
+const { volver, migas } = Astro.props;
+const t = traductor(idiomaDePagina(Astro.currentLocale));
+---
+
+<div class="migas">
+  <a class="migas__volver" href={volver.ruta} data-volver>
+    <Icono nombre="flecha-izquierda" tamano={18} />
+    {volver.texto}
+  </a>
+  <nav aria-label={t("navegacion.migas")}>
+    <ol>
+      {
+        migas.map((miga) =>
+          miga.ruta ? (
+            <li>
+              <a href={miga.ruta}>{miga.nombre}</a>
+            </li>
+          ) : (
+            <li aria-current="page">{miga.nombre}</li>
+          ),
+        )
+      }
+    </ol>
+  </nav>
+</div>
+
+<script>
+  // "Volver": si se llegó desde esa página, regresa en el historial para
+  // conservar filtros, vista y posición; si no, sigue el enlace normal.
+  document.querySelectorAll<HTMLAnchorElement>("[data-volver]").forEach((enlace) => {
+    enlace.addEventListener("click", (evento) => {
+      const anterior = document.referrer ? new URL(document.referrer) : null;
+      if (anterior?.origin === location.origin && anterior.pathname === enlace.pathname && history.length > 1) {
+        evento.preventDefault();
+        history.back();
+      }
+    });
+  });
+</script>
+
+<style lang="scss">
+  .migas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: espacio(3);
+    padding-top: espacio(5);
+
+    ol {
+      display: flex;
+      flex-wrap: wrap;
+      gap: espacio(2);
+      margin: 0;
+      padding: 0;
+      color: color("texto-secundario");
+      font-size: texto("pequeno");
+      list-style: none;
+    }
+
+    li + li::before {
+      content: "/";
+      margin-right: espacio(2);
+      color: #b7bfcd;
+    }
+
+    ol a {
+      color: color("primario");
+      @include foco-visible;
+    }
+  }
+
+  .migas__volver {
+    display: inline-flex;
+    align-items: center;
+    gap: espacio(2);
+    min-height: $area-tactil-minima;
+    padding: 0 espacio(4);
+    border-radius: radio("pastilla");
+    background: color("superficie");
+    color: color("primario");
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 1px 3px rgba(10, 30, 70, 0.1);
+    @include transicion(background-color);
+    @include foco-visible;
+
+    @include con-puntero {
+      &:hover {
+        background: #eef3fc;
+      }
+    }
+  }
+</style>

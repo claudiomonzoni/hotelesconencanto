@@ -1,0 +1,1049 @@
+---
+/**
+ * Consulta al hotel: "Planea tu estancia"
+ * -----------------------------------------------------------------------------
+ * Diseño del prototipo de Open Design. El huésped arma un mensaje de WhatsApp
+ * para el hotel; no hay reservas ni pagos en el sitio.
+ *
+ * Dos modos (interruptor arriba):
+ *   - Cotizar con fechas: llegada y salida (o "Aún no tengo fechas"),
+ *     adultos y menores con sus edades. Se ve el mensaje en vivo y el botón
+ *     abre WhatsApp con ese texto.
+ *   - Solo WhatsApp: número del hotel, mensaje corto y enlace para llamar.
+ *
+ * Escritorio: panel fijo a la derecha de la ficha.
+ * Celular y tableta (< 1024 px): barra fija abajo con el resumen y el botón
+ * "Consultar", que abre el mismo formulario en una hoja inferior (<dialog>).
+ *
+ * Los datos de la estancia se guardan en localStorage para no volver a
+ * escribirlos al consultar otro hotel.
+ *
+ * Hoteles sin WhatsApp: el panel ofrece llamar o escribir un correo.
+ */
+import Boton from "../ui/Boton.astro";
+import Icono from "../ui/Icono.astro";
+import type { Hotel } from "../../datos/hoteles";
+import type { Oferta } from "../../datos/ofertas";
+import { enlaceTelefono, enlaceWhatsapp, whatsappLegible } from "../../datos/presentacion-hotel";
+import { datosIdiomas, idiomaDePagina } from "../../i18n/idiomas";
+import { traductor } from "../../i18n/traducir";
+import type { ClaveTexto } from "../../i18n/textos/es";
+
+interface Props {
+  hotel: Hotel;
+  /**
+   * Ofertas en las que participa el hotel. Si se llega desde una oferta
+   * (?oferta=<slug>), el mensaje de WhatsApp la menciona.
+   */
+  ofertas?: Oferta[];
+}
+
+const { hotel, ofertas = [] } = Astro.props;
+const idioma = idiomaDePagina(Astro.currentLocale);
+const t = traductor(idioma);
+
+const tieneWhatsapp = Boolean(hotel.whatsapp);
+const telefono = hotel.telefonos[0];
+const [palabraAcento, ...restoTitulo] = t("consulta.planea").split(" ");
+
+// Textos que necesita el script para armar el mensaje y el resumen.
+const clavesCliente = [
+  "consulta.msgHola",
+  "consulta.msgPregunta",
+  "consulta.msgRapido",
+  "consulta.msgFechas",
+  "consulta.msgSinFechas",
+  "consulta.msgPara",
+  "consulta.msgOferta",
+  "consulta.noches",
+  "consulta.noche",
+  "consulta.adultosN",
+  "consulta.adulto",
+  "consulta.menoresN",
+  "consulta.menor",
+  "consulta.y",
+  "consulta.edadesDe",
+  "consulta.anios",
+  "consulta.anio",
+  "consulta.menosDeUnAnio",
+  "consulta.errorFechas",
+  "consulta.errorOrden",
+  "consulta.barraSinFechas",
+  "consulta.barraDirecto",
+] as const satisfies readonly ClaveTexto[];
+const textosCliente = Object.fromEntries(clavesCliente.map((clave) => [clave.replace("consulta.", ""), t(clave)]));
+
+const configuracion = {
+  hotel: hotel.nombre,
+  whatsapp: hotel.whatsapp,
+  idioma: datosIdiomas[idioma].codigo,
+  textos: textosCliente,
+  ofertas: Object.fromEntries(ofertas.map((oferta) => [oferta.slug, oferta.titulo])),
+};
+
+const mensajeInicial = `${t("consulta.msgHola").replace("{hotel}", hotel.nombre)} ${t("consulta.msgRapido")}`;
+const maximoMenores = 8;
+const garantias: ClaveTexto[] = ["consulta.garantia1", "consulta.garantia2", "consulta.garantia3"];
+---
+
+<aside class="consulta-hotel" aria-labelledby="consulta-titulo">
+  <div class="consulta-hotel__panel" data-ranura-consulta>
+    {
+      tieneWhatsapp ? (
+        <div class="consulta" data-consulta data-configuracion={JSON.stringify(configuracion)}>
+          <div>
+            <h2 class="consulta__titulo" id="consulta-titulo">
+              <span class="consulta__acento">{palabraAcento}</span>{` ${restoTitulo.join(" ")}`}
+            </h2>
+            <p class="consulta__subtitulo">{t("consulta.subtitulo")}</p>
+          </div>
+
+          <div class="consulta__modos" role="radiogroup" aria-label={t("consulta.modoEtiqueta")}>
+            <button type="button" role="radio" aria-checked="true" data-modo="cotizar">
+              {t("consulta.modoCotizar")}
+            </button>
+            <button type="button" role="radio" aria-checked="false" tabindex="-1" data-modo="directo">
+              {t("consulta.modoDirecto")}
+            </button>
+          </div>
+
+          {/* Modo "Cotizar con fechas" */}
+          <div class="consulta__modo" data-panel-modo="cotizar">
+            <div class="consulta__dos" data-fechas>
+              <div class="campo">
+                <label class="campo__etiqueta" for="consulta-llegada">
+                  {t("consulta.llegada")}
+                </label>
+                <input class="campo__entrada" type="date" id="consulta-llegada" data-campo="llegada" />
+              </div>
+              <div class="campo">
+                <label class="campo__etiqueta" for="consulta-salida">
+                  {t("consulta.salida")}
+                </label>
+                <input class="campo__entrada" type="date" id="consulta-salida" data-campo="salida" />
+              </div>
+            </div>
+            <p class="consulta__error" id="consulta-error" data-error hidden>
+              <Icono nombre="alerta" tamano={18} />
+              <span data-error-texto />
+            </p>
+            <label class="consulta__casilla">
+              <input type="checkbox" data-campo="sinFechas" />
+              {t("consulta.sinFechas")}
+            </label>
+
+            <div class="consulta__dos">
+              {(
+                [
+                  ["adultos", t("consulta.adultos"), 2],
+                  ["menores", t("consulta.menores"), 0],
+                ] as const
+              ).map(([clave, etiqueta, valor]) => (
+                <div class="campo">
+                  <span class="campo__etiqueta" id={`etiqueta-${clave}`}>
+                    {etiqueta}
+                  </span>
+                  <div class="contador" role="group" aria-labelledby={`etiqueta-${clave}`}>
+                    <output aria-live="polite" data-valor={clave}>
+                      {valor}
+                    </output>
+                    <span class="contador__botones">
+                      <button type="button" data-paso={clave} data-direccion="-1" aria-label={`− ${etiqueta}`}>
+                        <Icono nombre="menos" tamano={18} />
+                      </button>
+                      <button type="button" data-paso={clave} data-direccion="1" aria-label={`+ ${etiqueta}`}>
+                        <Icono nombre="mas" tamano={18} />
+                      </button>
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div class="consulta__dos" data-edades hidden>
+              {Array.from({ length: maximoMenores }, (_, indice) => (
+                <div class="campo" data-edad-campo={indice} hidden>
+                  <label class="campo__etiqueta" for={`consulta-edad-${indice}`}>
+                    {t("consulta.edadMenor").replace("{cantidad}", String(indice + 1))}
+                  </label>
+                  <select class="campo__entrada campo__entrada--lista" id={`consulta-edad-${indice}`} data-edad={indice}>
+                    {Array.from({ length: 18 }, (_, edad) => (
+                      <option value={edad} selected={edad === 5}>
+                        {edad === 0
+                          ? t("consulta.menosDeUnAnio")
+                          : edad === 1
+                            ? t("consulta.anio")
+                            : t("consulta.anios").replace("{cantidad}", String(edad))}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Modo "Solo WhatsApp" */}
+          <div class="consulta__modo" data-panel-modo="directo" hidden>
+            <div class="tarjeta-whatsapp">
+              <span class="tarjeta-whatsapp__icono">
+                <Icono nombre="whatsapp" tamano={22} />
+              </span>
+              <span class="tarjeta-whatsapp__texto">
+                <strong>{t("consulta.whatsappHotel")}</strong>
+                <span>{whatsappLegible(hotel.whatsapp)}</span>
+              </span>
+            </div>
+            <p class="consulta__nota">{t("consulta.textoDirecto")}</p>
+          </div>
+
+          <div class="consulta__vista-previa" aria-live="polite" data-solo-cotizar>
+            <span class="consulta__vista-previa-etiqueta">{t("consulta.tuMensaje")}</span>
+            <p data-mensaje>{mensajeInicial}</p>
+          </div>
+
+          <Boton
+            variante="whatsapp"
+            enlace={enlaceWhatsapp(hotel.whatsapp, mensajeInicial)}
+            icono="whatsapp"
+            posicionIcono="inicio"
+            anchoCompleto
+            target="_blank"
+            rel="noopener"
+            data-enviar
+          >
+            {t("consulta.abrirWhatsapp")}
+          </Boton>
+
+          {telefono && (
+            <a class="consulta__llamar" href={enlaceTelefono(telefono)} data-solo-directo hidden>
+              <Icono nombre="telefono" tamano={20} />
+              <span>{`${t("consulta.prefieresLlamar")} ${telefono}`}</span>
+            </a>
+          )}
+
+          <ul class="consulta__garantias">
+            {garantias.map((clave) => (
+              <li>
+                <Icono nombre="palomita" tamano={18} />
+                {t(clave)}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : (
+        <div class="consulta">
+          <div>
+            <h2 class="consulta__titulo" id="consulta-titulo">
+              <span class="consulta__acento">{palabraAcento}</span>{` ${restoTitulo.join(" ")}`}
+            </h2>
+            <p class="consulta__subtitulo">{t("consulta.sinWhatsappTexto")}</p>
+          </div>
+          {hotel.telefonos.map((numero, indice) => (
+            <Boton
+              variante={indice === 0 ? "principal" : "contorno"}
+              enlace={enlaceTelefono(numero)}
+              icono="telefono"
+              posicionIcono="inicio"
+              anchoCompleto
+            >
+              {`${t("consulta.llamar")} ${numero}`}
+            </Boton>
+          ))}
+          {hotel.correo && (
+            <Boton
+              variante={hotel.telefonos.length ? "contorno" : "principal"}
+              enlace={`mailto:${hotel.correo}`}
+              icono="correo"
+              posicionIcono="inicio"
+              anchoCompleto
+            >
+              {t("consulta.escribirCorreo")}
+            </Boton>
+          )}
+          <ul class="consulta__garantias">
+            {garantias.slice(1).map((clave) => (
+              <li>
+                <Icono nombre="palomita" tamano={18} />
+                {t(clave)}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+  </div>
+</aside>
+
+{/* Celular y tableta: barra fija con resumen y hoja inferior con el formulario. */}
+<div class="barra-consulta">
+  <div class="barra-consulta__texto">
+    <strong>{t("consulta.planea")}</strong>
+    <span data-resumen-barra>{tieneWhatsapp ? t("consulta.barraSinFechas") : t("consulta.sinWhatsappTitulo")}</span>
+  </div>
+  {
+    tieneWhatsapp ? (
+      <Boton variante="whatsapp" icono="whatsapp" posicionIcono="inicio" data-abrir-hoja aria-haspopup="dialog">
+        {t("consulta.barraConsultar")}
+      </Boton>
+    ) : telefono ? (
+      <Boton variante="principal" enlace={enlaceTelefono(telefono)} icono="telefono" posicionIcono="inicio">
+        {t("consulta.llamar")}
+      </Boton>
+    ) : (
+      hotel.correo && (
+        <Boton variante="principal" enlace={`mailto:${hotel.correo}`} icono="correo" posicionIcono="inicio">
+          {t("consulta.escribirCorreo")}
+        </Boton>
+      )
+    )
+  }
+</div>
+
+{
+  tieneWhatsapp && (
+    <dialog class="hoja-consulta" aria-labelledby="hoja-consulta-titulo" data-hoja-consulta>
+      <div class="hoja-consulta__cabeza">
+        <h2 class="hoja-consulta__titulo" id="hoja-consulta-titulo">
+          {hotel.nombre}
+        </h2>
+        <button type="button" class="hoja-consulta__cerrar" data-cerrar-hoja aria-label={t("ficha.cerrar")}>
+          <Icono nombre="cerrar" tamano={22} />
+        </button>
+      </div>
+      <div class="hoja-consulta__cuerpo" data-cuerpo-hoja />
+    </dialog>
+  )
+}
+
+<script>
+  import { enlaceWhatsapp } from "../../datos/presentacion-hotel";
+
+  interface Configuracion {
+    hotel: string;
+    whatsapp: string;
+    idioma: string;
+    textos: Record<string, string>;
+    /** slug → título de las ofertas en las que participa el hotel. */
+    ofertas: Record<string, string>;
+  }
+
+  interface Estancia {
+    modo: "cotizar" | "directo";
+    llegada: string;
+    salida: string;
+    sinFechas: boolean;
+    adultos: number;
+    menores: number;
+    edades: number[];
+  }
+
+  const CLAVE_GUARDADO = "hce:estancia";
+  const limites = { adultos: [1, 12], menores: [0, 8] } as const;
+
+  const consulta = document.querySelector<HTMLElement>("[data-consulta]");
+  if (consulta) iniciarConsulta(consulta);
+
+  function iniciarConsulta(raiz: HTMLElement) {
+    const { hotel, whatsapp, idioma, textos, ofertas } = JSON.parse(raiz.dataset.configuracion ?? "{}") as Configuracion;
+    /** Texto con marcadores {clave} reemplazados. */
+    const texto = (clave: string, valores: Record<string, string | number> = {}) =>
+      Object.entries(valores).reduce((resultado, [marca, valor]) => resultado.replace(`{${marca}}`, String(valor)), textos[clave] ?? "");
+
+    const $ = <T extends Element>(selector: string) => raiz.querySelector<T>(selector)!;
+    const llegada = $<HTMLInputElement>('[data-campo="llegada"]');
+    const salida = $<HTMLInputElement>('[data-campo="salida"]');
+    const sinFechas = $<HTMLInputElement>('[data-campo="sinFechas"]');
+    const error = $<HTMLElement>("[data-error]");
+    const errorTexto = $<HTMLElement>("[data-error-texto]");
+    const mensaje = $<HTMLElement>("[data-mensaje]");
+    const enviar = $<HTMLAnchorElement>("[data-enviar]");
+    const resumenBarra = document.querySelector<HTMLElement>("[data-resumen-barra]");
+
+    // Estado inicial: lo guardado en visitas anteriores o valores por defecto.
+    const hoy = new Date().toISOString().slice(0, 10);
+    let estancia: Estancia = { modo: "cotizar", llegada: "", salida: "", sinFechas: false, adultos: 2, menores: 0, edades: [] };
+    try {
+      estancia = { ...estancia, ...JSON.parse(localStorage.getItem(CLAVE_GUARDADO) ?? "{}") };
+    } catch {
+      // Sin almacenamiento disponible (modo privado estricto): se usa el estado por defecto.
+    }
+    if (estancia.llegada && estancia.llegada < hoy) {
+      estancia.llegada = "";
+      estancia.salida = "";
+    }
+    let tocado = false;
+
+    const fecha = (valor: string, mes: "long" | "short") => {
+      const [anio, numeroMes, dia] = valor.split("-").map(Number);
+      return new Intl.DateTimeFormat(idioma, { day: "numeric", month: mes, ...(mes === "long" && { year: "numeric" }) }).format(
+        new Date(anio, numeroMes - 1, dia),
+      );
+    };
+    const noches = () => Math.round((Date.parse(estancia.salida) - Date.parse(estancia.llegada)) / 864e5);
+    const fechasValidas = () => Boolean(estancia.llegada && estancia.salida && noches() >= 1);
+
+    const claveError = () => {
+      if (estancia.modo === "directo" || estancia.sinFechas) return null;
+      if (!estancia.llegada || !estancia.salida) return "errorFechas";
+      if (noches() < 1) return "errorOrden";
+      return null;
+    };
+
+    const textoAdultos = () => (estancia.adultos === 1 ? texto("adulto") : texto("adultosN", { cantidad: estancia.adultos }));
+    const textoMenores = () => (estancia.menores === 1 ? texto("menor") : texto("menoresN", { cantidad: estancia.menores }));
+
+    const textoHuespedes = () => {
+      let huespedes = textoAdultos();
+      if (estancia.menores > 0) {
+        const edades = estancia.edades
+          .slice(0, estancia.menores)
+          .map((edad) =>
+            edad === 0 ? texto("menosDeUnAnio").toLowerCase() : edad === 1 ? texto("anio") : texto("anios", { cantidad: edad }),
+          );
+        huespedes += ` ${texto("y")} ${textoMenores()} (${texto("edadesDe", { edades: edades.join(", ") })})`;
+      }
+      return huespedes;
+    };
+
+    // Oferta de la que viene el visitante (?oferta=<slug>), si aplica en este hotel.
+    const tituloOferta = ofertas[new URLSearchParams(location.search).get("oferta") ?? ""];
+    const conOferta = (mensaje: string) => (tituloOferta ? `${mensaje} ${texto("msgOferta", { oferta: tituloOferta })}` : mensaje);
+
+    const textoMensaje = () => conOferta(textoMensajeBase());
+    const textoMensajeBase = () => {
+      const saludo = texto("msgHola", { hotel });
+      if (estancia.modo === "directo") return `${saludo} ${texto("msgRapido")}`;
+      const fechas =
+        !estancia.sinFechas && fechasValidas()
+          ? texto("msgFechas", {
+              llegada: fecha(estancia.llegada, "long"),
+              salida: fecha(estancia.salida, "long"),
+              noches: noches() === 1 ? texto("noche") : texto("noches", { cantidad: noches() }),
+            })
+          : texto("msgSinFechas");
+      return `${saludo} ${texto("msgPregunta")} ${fechas} ${texto("msgPara", { huespedes: textoHuespedes() })}`;
+    };
+
+    const textoResumen = () => {
+      if (estancia.modo === "directo") return texto("barraDirecto");
+      const fechas =
+        !estancia.sinFechas && fechasValidas()
+          ? `${fecha(estancia.llegada, "short")} – ${fecha(estancia.salida, "short")}`
+          : texto("barraSinFechas");
+      return `${fechas} · ${textoAdultos()}${estancia.menores ? `, ${textoMenores()}` : ""}`;
+    };
+
+    /** Pinta el formulario a partir del estado y guarda el estado. */
+    const pintar = () => {
+      const directo = estancia.modo === "directo";
+      raiz.querySelectorAll<HTMLButtonElement>("[data-modo]").forEach((boton) => {
+        const activo = boton.dataset.modo === estancia.modo;
+        boton.setAttribute("aria-checked", String(activo));
+        boton.tabIndex = activo ? 0 : -1;
+      });
+      raiz.querySelectorAll<HTMLElement>("[data-panel-modo]").forEach((panel) => {
+        panel.hidden = panel.dataset.panelModo !== estancia.modo;
+      });
+      raiz.querySelectorAll<HTMLElement>("[data-solo-directo]").forEach((elemento) => (elemento.hidden = !directo));
+      raiz.querySelectorAll<HTMLElement>("[data-solo-cotizar]").forEach((elemento) => (elemento.hidden = directo));
+
+      llegada.value = estancia.llegada;
+      salida.value = estancia.salida;
+      llegada.min = hoy;
+      salida.min = estancia.llegada || hoy;
+      sinFechas.checked = estancia.sinFechas;
+      $<HTMLElement>("[data-fechas]").hidden = estancia.sinFechas;
+
+      (["adultos", "menores"] as const).forEach((clave) => {
+        $<HTMLElement>(`[data-valor="${clave}"]`).textContent = String(estancia[clave]);
+        raiz.querySelectorAll<HTMLButtonElement>(`[data-paso="${clave}"]`).forEach((boton) => {
+          const [minimo, maximo] = limites[clave];
+          boton.disabled = boton.dataset.direccion === "-1" ? estancia[clave] <= minimo : estancia[clave] >= maximo;
+        });
+      });
+
+      $<HTMLElement>("[data-edades]").hidden = estancia.menores === 0;
+      raiz.querySelectorAll<HTMLElement>("[data-edad-campo]").forEach((campo) => {
+        const indice = Number(campo.dataset.edadCampo);
+        campo.hidden = indice >= estancia.menores;
+        const lista = campo.querySelector("select")!;
+        lista.value = String(estancia.edades[indice] ?? 5);
+      });
+
+      const errorActual = tocado ? claveError() : null;
+      error.hidden = !errorActual;
+      errorTexto.textContent = errorActual ? texto(errorActual) : "";
+      [llegada, salida].forEach((campo) => {
+        campo.setAttribute("aria-invalid", String(Boolean(errorActual)));
+        if (errorActual) campo.setAttribute("aria-describedby", "consulta-error");
+        else campo.removeAttribute("aria-describedby");
+      });
+
+      const textoFinal = textoMensaje();
+      mensaje.textContent = textoFinal;
+      enviar.href = enlaceWhatsapp(whatsapp, textoFinal);
+      if (resumenBarra) resumenBarra.textContent = textoResumen();
+
+      try {
+        localStorage.setItem(CLAVE_GUARDADO, JSON.stringify(estancia));
+      } catch {
+        // Sin almacenamiento: el formulario funciona igual, solo no recuerda los datos.
+      }
+    };
+
+    // Interruptor de modo (radiogroup: clic y flechas).
+    const botonesModo = [...raiz.querySelectorAll<HTMLButtonElement>("[data-modo]")];
+    botonesModo.forEach((boton) => {
+      boton.addEventListener("click", () => {
+        estancia.modo = boton.dataset.modo as Estancia["modo"];
+        pintar();
+      });
+      boton.addEventListener("keydown", (evento) => {
+        if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(evento.key)) return;
+        evento.preventDefault();
+        const otro = botonesModo.find((candidato) => candidato !== boton)!;
+        estancia.modo = otro.dataset.modo as Estancia["modo"];
+        pintar();
+        otro.focus();
+      });
+    });
+
+    llegada.addEventListener("change", () => {
+      estancia.llegada = llegada.value;
+      // Si la salida queda antes de la llegada, se propone la noche siguiente.
+      if (estancia.llegada && (!estancia.salida || estancia.salida <= estancia.llegada)) {
+        const siguiente = new Date(`${estancia.llegada}T12:00:00`);
+        siguiente.setDate(siguiente.getDate() + 1);
+        estancia.salida = siguiente.toISOString().slice(0, 10);
+      }
+      pintar();
+    });
+    salida.addEventListener("change", () => {
+      estancia.salida = salida.value;
+      pintar();
+    });
+    sinFechas.addEventListener("change", () => {
+      estancia.sinFechas = sinFechas.checked;
+      pintar();
+    });
+
+    raiz.querySelectorAll<HTMLButtonElement>("[data-paso]").forEach((boton) => {
+      boton.addEventListener("click", () => {
+        const clave = boton.dataset.paso as "adultos" | "menores";
+        const [minimo, maximo] = limites[clave];
+        estancia[clave] = Math.min(maximo, Math.max(minimo, estancia[clave] + Number(boton.dataset.direccion)));
+        pintar();
+        // Si el botón quedó deshabilitado, el foco pasa a su pareja.
+        if (boton.disabled) boton.parentElement?.querySelector<HTMLButtonElement>("button:not(:disabled)")?.focus();
+      });
+    });
+
+    raiz.querySelectorAll<HTMLSelectElement>("[data-edad]").forEach((lista) => {
+      lista.addEventListener("change", () => {
+        const indice = Number(lista.dataset.edad);
+        for (let posicion = 0; posicion <= indice; posicion++) estancia.edades[posicion] ??= 5;
+        estancia.edades[indice] = Number(lista.value);
+        pintar();
+      });
+    });
+
+    // Sin fechas válidas no se abre WhatsApp: se muestra el error.
+    enviar.addEventListener("click", (evento) => {
+      tocado = true;
+      if (claveError()) {
+        evento.preventDefault();
+        pintar();
+        (estancia.llegada ? salida : llegada).focus();
+      }
+    });
+
+    pintar();
+    iniciarHoja(raiz);
+  }
+
+  /** Celular: el formulario se mueve a la hoja inferior mientras está abierta. */
+  function iniciarHoja(formulario: HTMLElement) {
+    const hoja = document.querySelector<HTMLDialogElement>("[data-hoja-consulta]");
+    const cuerpo = hoja?.querySelector<HTMLElement>("[data-cuerpo-hoja]");
+    const ranura = document.querySelector<HTMLElement>("[data-ranura-consulta]");
+    const abrir = document.querySelector<HTMLButtonElement>("[data-abrir-hoja]");
+    if (!hoja || !cuerpo || !ranura || !abrir) return;
+
+    abrir.addEventListener("click", () => {
+      cuerpo.append(formulario);
+      hoja.showModal();
+      formulario.querySelector<HTMLElement>("[aria-checked='true']")?.focus();
+    });
+    hoja.querySelector("[data-cerrar-hoja]")?.addEventListener("click", () => hoja.close());
+    hoja.addEventListener("click", (evento) => {
+      if (evento.target === hoja) hoja.close();
+    });
+    hoja.addEventListener("close", () => {
+      ranura.append(formulario);
+      abrir.focus();
+    });
+    // Si la ventana crece a escritorio con la hoja abierta, se cierra.
+    matchMedia("(min-width: 1024px)").addEventListener("change", (consulta) => {
+      if (consulta.matches && hoja.open) hoja.close();
+    });
+  }
+</script>
+
+<style lang="scss">
+  // ---------------------------------------------------------------------------
+  // Panel lateral (escritorio)
+  // ---------------------------------------------------------------------------
+  // El aside ocupa todo el alto de la columna para que el panel, que es
+  // sticky, pueda acompañar al usuario mientras baja por la ficha.
+  .consulta-hotel {
+    align-self: stretch;
+    min-width: 0;
+
+    @include hasta("escritorio") {
+      display: none;
+    }
+  }
+
+  .consulta-hotel__panel {
+    position: sticky;
+    top: calc(var(--alto-cabecera) + #{espacio(5)});
+    // En pantallas bajas el panel no debe salirse de la ventana: si no cabe,
+    // se desplaza por dentro y el botón de WhatsApp sigue alcanzable.
+    max-height: calc(100dvh - var(--alto-cabecera) - 2 * #{espacio(5)});
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    padding: espacio(5);
+    border-radius: radio("grande");
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(12px) saturate(1.3);
+    box-shadow: $sombra-tarjeta;
+  }
+
+  .consulta {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: espacio(4);
+
+    > * {
+      min-width: 0;
+    }
+  }
+
+  .consulta__titulo {
+    margin-bottom: espacio(1);
+    font-size: texto("titulo-3");
+  }
+
+  .consulta__acento {
+    color: color("acento");
+  }
+
+  .consulta__subtitulo,
+  .consulta__nota {
+    color: color("texto-secundario");
+    font-size: texto("pequeno");
+  }
+
+  .consulta__modo {
+    display: grid;
+    gap: espacio(4);
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  // Interruptor de modo, en pastilla arena.
+  .consulta__modos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+    padding: 4px;
+    border-radius: radio("pastilla");
+    background: #efebe1;
+
+    button {
+      min-height: $area-tactil-minima;
+      padding: 0 espacio(3);
+      border: 0;
+      border-radius: radio("pastilla");
+      background: transparent;
+      color: color("texto-secundario");
+      font: inherit;
+      font-size: 15px;
+      cursor: pointer;
+      @include transicion(background-color, color);
+      @include foco-visible;
+
+      &[aria-checked="true"] {
+        background: color("superficie");
+        color: color("marino");
+        font-family: $fuente-titulos;
+        font-weight: 700;
+        box-shadow: 0 1px 4px rgba(10, 30, 70, 0.12);
+      }
+
+      @include con-puntero {
+        &[aria-checked="false"]:hover {
+          color: color("primario");
+        }
+      }
+    }
+  }
+
+  .consulta__dos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: espacio(3);
+
+    &[hidden] {
+      display: none;
+    }
+
+    > * {
+      min-width: 0;
+    }
+  }
+
+  .campo {
+    display: grid;
+    gap: espacio(1);
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .campo__etiqueta {
+    color: color("texto-secundario");
+    font-size: texto("pequeno");
+    font-weight: 600;
+  }
+
+  .campo__entrada {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 0 espacio(4);
+    border: 0;
+    border-radius: radio("mediano");
+    background: color("superficie");
+    color: color("texto");
+    font: inherit;
+    box-shadow: 0 1px 2px rgba(10, 30, 70, 0.08);
+    @include foco-visible;
+
+    &[aria-invalid="true"] {
+      box-shadow: 0 0 0 2px #b42318;
+    }
+  }
+
+  .campo__entrada--lista {
+    padding-right: 40px;
+    background: color("superficie")
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2313419B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+      no-repeat right 14px center / 18px;
+    appearance: none;
+    cursor: pointer;
+  }
+
+  .consulta__error {
+    display: flex;
+    align-items: flex-start;
+    gap: espacio(2);
+    color: #b42318;
+    font-size: texto("pequeno");
+    font-weight: 600;
+
+    &[hidden] {
+      display: none;
+    }
+
+    :global(svg) {
+      margin-top: 2px;
+    }
+  }
+
+  .consulta__casilla {
+    display: flex;
+    align-items: center;
+    gap: espacio(3);
+    min-height: $area-tactil-minima;
+    font-weight: 500;
+    cursor: pointer;
+
+    input {
+      width: 20px;
+      height: 20px;
+      margin: 0;
+      accent-color: color("primario");
+    }
+  }
+
+  // Contador de huéspedes en pastilla.
+  .contador {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: espacio(2);
+    min-height: 48px;
+    padding: 0 4px 0 espacio(3);
+    border-radius: radio("pastilla");
+    background: rgba(255, 255, 255, 0.7);
+
+    output {
+      min-width: 2ch;
+      font-weight: 700;
+      text-align: center;
+    }
+  }
+
+  .contador__botones {
+    display: flex;
+    gap: 4px;
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border: 0;
+      border-radius: radio("pastilla");
+      background: color("superficie");
+      color: color("primario");
+      box-shadow: 0 1px 3px rgba(10, 30, 70, 0.12);
+      cursor: pointer;
+      @include foco-visible;
+
+      &:disabled {
+        color: #c4cad6;
+        box-shadow: none;
+        cursor: not-allowed;
+      }
+    }
+  }
+
+  .tarjeta-whatsapp {
+    display: flex;
+    align-items: center;
+    gap: espacio(4);
+    padding: espacio(4);
+    border-radius: radio("mediano");
+    background: color("menta-suave");
+  }
+
+  .tarjeta-whatsapp__icono {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: radio("pastilla");
+    background: color("menta");
+    color: color("marino");
+  }
+
+  .tarjeta-whatsapp__texto {
+    display: grid;
+
+    strong {
+      color: color("marino");
+      font-family: $fuente-titulos;
+    }
+  }
+
+  // Vista previa del mensaje.
+  .consulta__vista-previa {
+    display: grid;
+    gap: espacio(2);
+    padding: espacio(4);
+    border-radius: radio("mediano");
+    background: color("menta-suave");
+
+    &[hidden] {
+      display: none;
+    }
+
+    p {
+      font-size: texto("pequeno");
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .consulta__vista-previa-etiqueta {
+    color: #1f6e57;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .consulta__llamar {
+    display: inline-flex;
+    align-items: center;
+    gap: espacio(2);
+    min-height: $area-tactil-minima;
+    color: color("primario");
+    font-family: $fuente-titulos;
+    font-weight: 700;
+    text-decoration: none;
+    @include foco-visible;
+
+    &[hidden] {
+      display: none;
+    }
+
+    @include con-puntero {
+      &:hover span {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+    }
+  }
+
+  .consulta__garantias {
+    display: grid;
+    gap: espacio(2);
+    margin: espacio(2) 0 0;
+    padding: 0;
+    color: color("texto-secundario");
+    font-size: texto("pequeno");
+    list-style: none;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: espacio(2);
+    }
+
+    :global(svg) {
+      color: color("menta-hover");
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Barra inferior (celular y tableta)
+  // ---------------------------------------------------------------------------
+  .barra-consulta {
+    display: none;
+
+    @include hasta("escritorio") {
+      position: fixed;
+      z-index: 900;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: espacio(3);
+      padding: espacio(3) espacio(5) calc(#{espacio(3)} + env(safe-area-inset-bottom));
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px) saturate(1.3);
+      box-shadow: 0 -4px 16px rgba(10, 30, 70, 0.08);
+    }
+  }
+
+  .barra-consulta__texto {
+    display: grid;
+    min-width: 0;
+
+    strong {
+      color: color("primario");
+      font-family: $fuente-titulos;
+    }
+
+    span {
+      overflow: hidden;
+      color: color("texto-secundario");
+      font-size: texto("pequeno");
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Hoja inferior con el formulario (celular y tableta)
+  // ---------------------------------------------------------------------------
+  .hoja-consulta {
+    width: 100%;
+    max-width: 560px;
+    max-height: 92dvh;
+    margin: auto auto 0;
+    padding: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 0;
+    border-radius: radio("grande") radio("grande") 0 0;
+    background: color("fondo");
+    color: color("texto");
+
+    &[open] {
+      animation: subir-hoja 280ms $curva-salida;
+    }
+
+    &::backdrop {
+      background: rgba(10, 30, 70, 0.5);
+      backdrop-filter: blur(4px);
+    }
+  }
+
+  @keyframes subir-hoja {
+    from {
+      transform: translateY(40px);
+      opacity: 0;
+    }
+  }
+
+  .hoja-consulta__cabeza {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: espacio(3);
+    padding: espacio(4) espacio(5);
+    background: rgba(246, 242, 234, 0.92);
+    backdrop-filter: blur(8px);
+  }
+
+  .hoja-consulta__titulo {
+    min-width: 0;
+    overflow: hidden;
+    font-size: texto("grande");
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .hoja-consulta__cerrar {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: $area-tactil-minima;
+    height: $area-tactil-minima;
+    padding: 0;
+    border: 0;
+    border-radius: radio("pastilla");
+    background: color("superficie");
+    color: color("texto");
+    cursor: pointer;
+    @include foco-visible;
+  }
+
+  .hoja-consulta__cuerpo {
+    padding: 0 espacio(5) calc(#{espacio(6)} + env(safe-area-inset-bottom));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hoja-consulta[open] {
+      animation: none;
+    }
+  }
+</style>

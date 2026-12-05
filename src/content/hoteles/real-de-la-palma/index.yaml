@@ -30,7 +30,23 @@ servicios:
 - servicio-cuartos
 - alberca
 - estacionamiento
-fotos: []
+fotos:
+  - imagen: ../../../assets/hoteles/real-de-la-palma/real-de-palma1.webp
+    textoAlternativo: "Real de La Palma, hotel en Zihuatanejo (foto 1 de 8)"
+  - imagen: ../../../assets/hoteles/real-de-la-palma/real-de-palma2.webp
+    textoAlternativo: "Real de La Palma, hotel en Zihuatanejo (foto 2 de 8)"
+  - imagen: ../../../assets/hoteles/real-de-la-palma/real-de-palma3.webp
+    textoAlternativo: "Real de La Palma, hotel en Zihuatanejo (foto 3 de 8)"
+  - imagen: ../../../assets/hoteles/real-de-la-palma/real-de-palma4.jpg
+    textoAlternativo: "Real de La Palma, hotel en Zihuatanejo (foto 4 de 8)"
+  - imagen: ../../../assets/hoteles/real-de-la-palma/real-de-palma5.jpg
+    textoAlternativo: "Real de La Palma, hotel en Zihuatanejo (foto 5 de 8)"
+  - imagen: ../../../assets/hoteles/real-de-la-palma/real-de-palma6.jpg
+    textoAlternativo: "Real de La Palma, hotel en Zihuatanejo (foto 6 de 8)"
+  - imagen: ../../../assets/hoteles/real-de-la-palma/real-de-palma7.jpg
+    textoAlternativo: "Real de La Palma, hotel en Zihuatanejo (foto 7 de 8)"
+  - imagen: ../../../assets/hoteles/real-de-la-palma/real-de-palma8.jpg
+    textoAlternativo: "Real de La Palma, hotel en Zihuatanejo (foto 8 de 8)"
 es:
   resumen: Hotel con restaurante y alberca, cerca de Playa La Ropa.
 en:

@@ -1,0 +1,42 @@
+nombre: "Tercera noche gratis"
+desde: 2027-05-01
+hasta: 2027-06-30
+todosLosHoteles: false
+hoteles:
+  - aparthotel-bungalows-el-milagro
+  - arecas-suites
+  - la-escollera-suites
+  - la-quinta-de-don-andres
+  - real-de-la-palma
+titulo:
+  es: "Tercera noche gratis"
+  en: "Third night free"
+  fr: "Troisième nuit offerte"
+resumen:
+  es: "Reserva tres noches entre mayo y junio y paga dos."
+  en: "Book three nights between May and June, pay for two."
+  fr: "Réservez trois nuits entre mai et juin, payez-en deux."
+descripcion:
+  es: "Quédate tres noches y la tercera corre por cuenta del hotel. Ideal para conocer La Ropa y La Madera sin prisas, antes de la temporada de verano."
+  en: "Stay three nights and the third one is on the hotel. Ideal for getting to know La Ropa and La Madera at an easy pace before summer."
+  fr: "Restez trois nuits, la troisième est offerte par l’hôtel. Idéal pour découvrir La Ropa et La Madera sans se presser avant l’été."
+condiciones:
+  - es: "Mínimo 3 noches consecutivas"
+    en: "Minimum 3 consecutive nights"
+    fr: "Minimum 3 nuits consécutives"
+  - es: "Sujeto a disponibilidad del hotel"
+    en: "Subject to hotel availability"
+    fr: "Selon disponibilité de l’hôtel"
+  - es: "No acumulable con otras promociones"
+    en: "Cannot be combined with other offers"
+    fr: "Non cumulable avec d’autres offres"
+  - es: "No aplica en puentes ni días festivos"
+    en: "Not valid on long weekends or holidays"
+    fr: "Hors ponts et jours fériés"
+imagenes:
+  - imagen: ../../assets/ofertas/tercera-noche-gratis/playa-avion.jpg
+    textoAlternativo: "Playa con palmeras y un avión cruzando el cielo"
+  - imagen: ../../assets/ofertas/tercera-noche-gratis/bahia-atardecer.jpg
+    textoAlternativo: "Bahía de Zihuatanejo al atardecer"
+  - imagen: ../../assets/ofertas/tercera-noche-gratis/hotel-alberca.jpg
+    textoAlternativo: "Alberca de hotel con palapa"

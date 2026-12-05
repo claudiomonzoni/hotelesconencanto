@@ -29,7 +29,15 @@ servicios:
 - servicio-cuartos
 - alberca
 - estacionamiento
-fotos: []
+fotos:
+  - imagen: ../../../assets/hoteles/la-luna/la-luna-zihuatanejo-1.webp
+    textoAlternativo: "La Luna, hotel en Zihuatanejo (foto 1 de 4)"
+  - imagen: ../../../assets/hoteles/la-luna/la-luna-zihuatanejo-2.webp
+    textoAlternativo: "La Luna, hotel en Zihuatanejo (foto 2 de 4)"
+  - imagen: ../../../assets/hoteles/la-luna/la-luna-zihuatanejo-3.webp
+    textoAlternativo: "La Luna, hotel en Zihuatanejo (foto 3 de 4)"
+  - imagen: ../../../assets/hoteles/la-luna/la-luna-zihuatanejo-4.webp
+    textoAlternativo: "La Luna, hotel en Zihuatanejo (foto 4 de 4)"
 es:
   resumen: Hotel cerca del aeropuerto y de la carretera escénica a Playa La Ropa.
 en:

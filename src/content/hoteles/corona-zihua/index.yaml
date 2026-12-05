@@ -35,7 +35,35 @@ servicios:
 - bar
 - alberca
 - servicio-medico
-fotos: []
+fotos:
+  - imagen: ../../../assets/hoteles/corona-zihua/hotel-corona1.webp
+    textoAlternativo: "Corona Zihua, hotel en Zihuatanejo (foto 1 de 14)"
+  - imagen: ../../../assets/hoteles/corona-zihua/hotel-corona2.webp
+    textoAlternativo: "Corona Zihua, hotel en Zihuatanejo (foto 2 de 14)"
+  - imagen: ../../../assets/hoteles/corona-zihua/hotel-corona3.webp
+    textoAlternativo: "Corona Zihua, hotel en Zihuatanejo (foto 3 de 14)"
+  - imagen: ../../../assets/hoteles/corona-zihua/hotel-corona4.webp
+    textoAlternativo: "Corona Zihua, hotel en Zihuatanejo (foto 4 de 14)"
+  - imagen: ../../../assets/hoteles/corona-zihua/hotel-corona5.webp
+    textoAlternativo: "Corona Zihua, hotel en Zihuatanejo (foto 5 de 14)"
+  - imagen: ../../../assets/hoteles/corona-zihua/hotel-corona6.webp
+    textoAlternativo: "Corona Zihua, hotel en Zihuatanejo (foto 6 de 14)"
+  - imagen: ../../../assets/hoteles/corona-zihua/hotel-corona7.webp
+    textoAlternativo: "Corona Zihua, hotel en Zihuatanejo (foto 7 de 14)"
+  - imagen: ../../../assets/hoteles/corona-zihua/hotel-corona8.webp
+    textoAlternativo: "Corona Zihua, hotel en Zihuatanejo (foto 8 de 14)"
+  - imagen: ../../../assets/hoteles/corona-zihua/hotel-corona9.webp
+    textoAlternativo: "Corona Zihua, hotel en Zihuatanejo (foto 9 de 14)"
+  - imagen: ../../../assets/hoteles/corona-zihua/hotel-corona10.webp
+    textoAlternativo: "Corona Zihua, hotel en Zihuatanejo (foto 10 de 14)"
+  - imagen: ../../../assets/hoteles/corona-zihua/hotel-corona11.webp
+    textoAlternativo: "Corona Zihua, hotel en Zihuatanejo (foto 11 de 14)"
+  - imagen: ../../../assets/hoteles/corona-zihua/hotel-corona12.webp
+    textoAlternativo: "Corona Zihua, hotel en Zihuatanejo (foto 12 de 14)"
+  - imagen: ../../../assets/hoteles/corona-zihua/hotel-corona13.webp
+    textoAlternativo: "Corona Zihua, hotel en Zihuatanejo (foto 13 de 14)"
+  - imagen: ../../../assets/hoteles/corona-zihua/hotel-corona14.webp
+    textoAlternativo: "Corona Zihua, hotel en Zihuatanejo (foto 14 de 14)"
 es:
   resumen: Hotel familiar cerca de todo, a unos pasos de Playa Principal.
 en:

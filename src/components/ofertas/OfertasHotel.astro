@@ -1,0 +1,120 @@
+---
+/**
+ * Ofertas de este hotel (sección de la ficha de hotel)
+ * -----------------------------------------------------------------------------
+ * Diseño del prototipo: una fila por oferta con icono de etiqueta, título,
+ * resumen + "Menciónala al escribir al hotel" y enlace "Ver oferta".
+ */
+import Icono from "../ui/Icono.astro";
+import { textoVigencia, type Oferta } from "../../datos/ofertas";
+import { idiomaDePagina } from "../../i18n/idiomas";
+import { rutaDe } from "../../i18n/rutas";
+import { traductor } from "../../i18n/traducir";
+
+interface Props {
+  ofertas: Oferta[];
+}
+
+const { ofertas } = Astro.props;
+const idioma = idiomaDePagina(Astro.currentLocale);
+const t = traductor(idioma);
+---
+
+<section aria-labelledby="ficha-ofertas">
+  <h2 class="ofertas-hotel__titulo" id="ficha-ofertas">{t("ofertas.delHotel")}</h2>
+  <ul class="ofertas-hotel">
+    {
+      ofertas.map((oferta) => (
+        <li class="oferta-hotel">
+          <span class="oferta-hotel__icono">
+            <Icono nombre="etiqueta" tamano={20} />
+          </span>
+          <div class="oferta-hotel__texto">
+            <small>{textoVigencia(oferta, idioma, t("ofertas.rango"))}</small>
+            <h3>{oferta.titulo}</h3>
+            <p>{`${oferta.resumen} ${t("ofertas.delHotelNota")}`}</p>
+            <a href={rutaDe("ofertas", idioma, { detalle: oferta.slug })}>
+              {t("ofertas.verOferta")}
+              <Icono nombre="flecha-derecha" tamano={16} />
+            </a>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style lang="scss">
+  .ofertas-hotel__titulo {
+    margin-bottom: espacio(4);
+    font-size: texto("titulo-3");
+  }
+
+  .ofertas-hotel {
+    display: grid;
+    gap: espacio(3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  // Sin borde (regla del sitio): fila de vidrio blanco.
+  .oferta-hotel {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: espacio(4);
+    padding: espacio(4) espacio(5);
+    border-radius: radio("grande");
+    background: rgba(255, 255, 255, 0.6);
+  }
+
+  .oferta-hotel__icono {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: radio("pastilla");
+    background: color("acento-suave");
+    color: color("acento-texto");
+  }
+
+  .oferta-hotel__texto {
+    display: grid;
+    gap: 4px;
+
+    small {
+      color: color("acento-texto");
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    h3 {
+      font-size: texto("grande");
+    }
+
+    p {
+      color: color("texto-secundario");
+    }
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      justify-self: start;
+      margin-top: 4px;
+      color: color("primario");
+      font-weight: 600;
+      text-decoration: none;
+      @include foco-visible;
+
+      @include con-puntero {
+        &:hover {
+          text-decoration: underline;
+          text-underline-offset: 3px;
+        }
+      }
+    }
+  }
+</style>

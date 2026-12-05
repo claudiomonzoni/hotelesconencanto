@@ -13,6 +13,7 @@ import type { APIRoute } from "astro";
 import { opcionesServicios } from "../datos/catalogos";
 import { leerGuia } from "../datos/guia";
 import { leerHoteles, type Hotel } from "../datos/hoteles";
+import { leerOfertas, textoVigencia } from "../datos/ofertas";
 import { fichasHotelPublicadas, organizacion, seccionesPublicadas, urlAbsoluta, versionesDeSeccion } from "../datos/seo";
 import { rutaDe, type SeccionSitio } from "../i18n/rutas";
 import { traductor } from "../i18n/traducir";
@@ -45,7 +46,27 @@ function lineaHotel(hotel: Hotel, t: ReturnType<typeof traductor>): string {
 
 export const GET: APIRoute = async () => {
   const t = traductor("es");
-  const [guia, hoteles] = await Promise.all([leerGuia("es"), leerHoteles("es")]);
+  const [guia, hoteles, ofertas] = await Promise.all([leerGuia("es"), leerHoteles("es"), leerOfertas("es")]);
+
+  // Ofertas vigentes o próximas (sección opcional: solo si hay).
+  const bloqueOfertas =
+    ofertas.length === 0
+      ? ""
+      : `
+## Ofertas vigentes (${ofertas.length})
+
+Cada hotel confirma disponibilidad y condiciones al consultar.
+
+${ofertas
+  .map((oferta) => {
+    const quienes = oferta.todosLosHoteles
+      ? "todos los hoteles de la asociación"
+      : oferta.hoteles.map((hotel) => hotel.nombre).join(", ");
+    const enlace = urlAbsoluta(rutaDe("ofertas", "es", { detalle: oferta.slug }));
+    return `- [${oferta.titulo}](${enlace}) (${textoVigencia(oferta, "es", t("ofertas.rango"))}; participan: ${quienes}): ${oferta.resumen}`;
+  })
+  .join("\n")}
+`;
   const guiaEn = await leerGuia("en");
 
   const paginas = seccionesPublicadas.map((seccion) => {
@@ -75,7 +96,7 @@ ${paginas.join("\n")}
 ## Hoteles de la asociación (${hoteles.length})
 
 ${hoteles.map((hotel) => lineaHotel(hotel, t)).join("\n")}
-
+${bloqueOfertas}
 ## Zihuatanejo en datos
 
 ${guia.datosClave.map((dato) => `- ${dato.etiqueta}: ${dato.valor}`).join("\n")}

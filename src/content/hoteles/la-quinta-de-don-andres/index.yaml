@@ -35,7 +35,23 @@ servicios:
 - alberca
 - estacionamiento
 - computadora
-fotos: []
+fotos:
+  - imagen: ../../../assets/hoteles/la-quinta-de-don-andres/cache_7857060.jpg
+    textoAlternativo: "La Quinta de Don Andrés, hotel en Zihuatanejo (foto 1 de 8)"
+  - imagen: ../../../assets/hoteles/la-quinta-de-don-andres/cache_7857062.jpg
+    textoAlternativo: "La Quinta de Don Andrés, hotel en Zihuatanejo (foto 2 de 8)"
+  - imagen: ../../../assets/hoteles/la-quinta-de-don-andres/cache_7857063.jpg
+    textoAlternativo: "La Quinta de Don Andrés, hotel en Zihuatanejo (foto 3 de 8)"
+  - imagen: ../../../assets/hoteles/la-quinta-de-don-andres/cache_7857065.jpg
+    textoAlternativo: "La Quinta de Don Andrés, hotel en Zihuatanejo (foto 4 de 8)"
+  - imagen: ../../../assets/hoteles/la-quinta-de-don-andres/cache_7857081.jpg
+    textoAlternativo: "La Quinta de Don Andrés, hotel en Zihuatanejo (foto 5 de 8)"
+  - imagen: ../../../assets/hoteles/la-quinta-de-don-andres/cache_7857082.jpg
+    textoAlternativo: "La Quinta de Don Andrés, hotel en Zihuatanejo (foto 6 de 8)"
+  - imagen: ../../../assets/hoteles/la-quinta-de-don-andres/cache_7857084.jpg
+    textoAlternativo: "La Quinta de Don Andrés, hotel en Zihuatanejo (foto 7 de 8)"
+  - imagen: ../../../assets/hoteles/la-quinta-de-don-andres/cache_7857086.jpg
+    textoAlternativo: "La Quinta de Don Andrés, hotel en Zihuatanejo (foto 8 de 8)"
 es:
   resumen: Pequeño hotel a pie de playa, ideal para relajarse y descansar.
 en:

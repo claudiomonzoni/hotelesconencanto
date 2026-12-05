@@ -12,6 +12,7 @@
 import type { APIRoute } from "astro";
 import { leerGuia } from "../datos/guia";
 import { leerHoteles } from "../datos/hoteles";
+import { leerOfertas } from "../datos/ofertas";
 import { fichasHotelPublicadas, seccionesPublicadas, urlAbsoluta, versionesDeSeccion } from "../datos/seo";
 import { datosIdiomas, idiomas, type Idioma } from "../i18n/idiomas";
 import { rutaDe, type SeccionSitio } from "../i18n/rutas";
@@ -62,6 +63,17 @@ export const GET: APIRoute = async () => {
         },
       });
     }
+  }
+
+  // Páginas de ofertas vigentes o próximas (las vencidas salen solas).
+  for (const oferta of await leerOfertas("es")) {
+    paginas.push({
+      versiones: {
+        es: urlAbsoluta(rutaDe("ofertas", "es", { detalle: oferta.slug })),
+        en: urlAbsoluta(rutaDe("ofertas", "en", { detalle: oferta.slug })),
+        fr: urlAbsoluta(rutaDe("ofertas", "fr", { detalle: oferta.slug })),
+      },
+    });
   }
 
   const xml = [

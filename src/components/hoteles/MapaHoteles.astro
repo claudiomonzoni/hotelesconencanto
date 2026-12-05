@@ -1,0 +1,318 @@
+---
+/**
+ * Mapa de hoteles (OpenStreetMap + Leaflet)
+ * -----------------------------------------------------------------------------
+ * Pines con el diseño del prototipo de Open Design: pastilla azul marino con
+ * icono de ubicación y el nombre del hotel; el pin elegido se pinta en menta.
+ * En celular los pines muestran solo el icono, salvo el elegido.
+ *
+ * Dos modos:
+ *   - "listado" (/hoteles, vista de mapa): un pin por hotel, conectado con las
+ *     filas de la lista. Pasar el ratón por una fila resalta su pin y
+ *     viceversa. Al filtrar, el listado emite "hoteles:filtrados" y el mapa
+ *     oculta los pines que no coinciden y se reencuadra.
+ *     Clic en un pin: lleva a la ficha del hotel. En pantallas táctiles el
+ *     primer toque elige el pin (muestra el nombre y resalta su fila) y el
+ *     segundo abre la ficha, para no navegar a ciegas.
+ *   - "ficha" (página de un hotel): un solo pin, ya elegido.
+ *
+ * Leaflet se descarga solo cuando el mapa entra en pantalla.
+ * Capas: OpenStreetMap estándar. Para producción con mucho tráfico conviene
+ * un proveedor de teselas con plan propio (ver docs/seo-geo.md › pendientes).
+ */
+import type { Hotel, PinMapa } from "../../datos/hoteles";
+import { destino } from "../../datos/seo";
+import { idiomaDePagina } from "../../i18n/idiomas";
+import { rutaDe } from "../../i18n/rutas";
+import { traductor } from "../../i18n/traducir";
+
+interface Props {
+  hoteles: Hotel[];
+  modo?: "listado" | "ficha";
+  class?: string;
+}
+
+const { hoteles, modo = "listado", class: claseExtra } = Astro.props;
+const idioma = idiomaDePagina(Astro.currentLocale);
+const t = traductor(idioma);
+
+const pines: PinMapa[] = hoteles
+  .filter((hotel) => hotel.latitud !== null && hotel.longitud !== null)
+  .map((hotel) => ({
+    slug: hotel.slug,
+    nombre: hotel.nombre,
+    latitud: hotel.latitud as number,
+    longitud: hotel.longitud as number,
+    url: rutaDe("hoteles", idioma, { detalle: hotel.slug }),
+  }));
+
+const configuracion = { centro: [destino.latitud, destino.longitud], pines, modo };
+---
+
+<div class:list={["mapa-hoteles", `mapa-hoteles--${modo}`, claseExtra]} role="region" aria-label={t("hoteles.mapa")}>
+  <div class="mapa-hoteles__lienzo" data-mapa-hoteles data-configuracion={JSON.stringify(configuracion)}></div>
+</div>
+
+<script>
+  import type { Map as MapaLeaflet, Marker } from "leaflet";
+  import type { PinMapa } from "../../datos/hoteles";
+
+  interface Configuracion {
+    centro: [number, number];
+    pines: PinMapa[];
+    modo: "listado" | "ficha";
+  }
+
+  /** Escapa texto para meterlo en el HTML de los pines. */
+  const escapar = (texto: string) => texto.replace(/[&<>"']/g, (caracter) => `&#${caracter.charCodeAt(0)};`);
+
+  const iconoUbicacion =
+    '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+
+  async function iniciarMapa(lienzo: HTMLElement) {
+    const configuracion = JSON.parse(lienzo.dataset.configuracion ?? "{}") as Configuracion;
+    const [{ default: L }] = await Promise.all([import("leaflet"), import("leaflet/dist/leaflet.css")]);
+    const esFicha = configuracion.modo === "ficha";
+    /** ¿Ratón o trackpad? (en táctil el primer toque solo elige el pin). */
+    const conPuntero = matchMedia("(hover: hover) and (pointer: fine)");
+
+    const mapa: MapaLeaflet = L.map(lienzo, {
+      center: configuracion.centro,
+      zoom: 15,
+      zoomSnap: 0.5,
+      scrollWheelZoom: false, // No secuestrar el scroll de la página
+      zoomControl: false,
+    });
+    L.control.zoom({ position: "bottomright" }).addTo(mapa);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    }).addTo(mapa);
+
+    // La rueda del ratón hace zoom solo después de hacer clic en el mapa.
+    mapa.on("click", () => mapa.scrollWheelZoom.enable());
+    lienzo.addEventListener("mouseleave", () => mapa.scrollWheelZoom.disable());
+
+    /** Pines por slug, para conectarlos con las filas de la lista. */
+    const marcadores = new Map<string, Marker>();
+    let elegido: string | null = esFicha ? (configuracion.pines[0]?.slug ?? null) : null;
+
+    const marcarPin = (slug: string, clase: string, activo: boolean) => {
+      const marcador = marcadores.get(slug);
+      marcador?.getElement()?.classList.toggle(clase, activo);
+      marcador?.setZIndexOffset(activo ? 1000 : 0);
+    };
+
+    for (const pin of configuracion.pines) {
+      const icono = L.divIcon({
+        className: "pin-hotel",
+        html: `<span class="pin-hotel__pastilla">${iconoUbicacion}<span class="pin-hotel__nombre">${escapar(pin.nombre)}</span></span>`,
+        iconSize: undefined,
+        iconAnchor: [0, 0],
+      });
+      const marcador = L.marker([pin.latitud, pin.longitud], {
+        icon: icono,
+        title: pin.nombre,
+        alt: pin.nombre,
+        keyboard: !esFicha,
+        interactive: !esFicha,
+      }).addTo(mapa);
+      marcadores.set(pin.slug, marcador);
+
+      if (esFicha) continue;
+      marcador.on("click", () => {
+        // Con ratón (o ya elegido en pantalla táctil) el clic abre la ficha.
+        if (conPuntero.matches || elegido === pin.slug) {
+          location.href = pin.url;
+          return;
+        }
+        if (elegido) marcarPin(elegido, "pin-hotel--elegido", false);
+        elegido = pin.slug;
+        marcarPin(pin.slug, "pin-hotel--elegido", true);
+        document.dispatchEvent(new CustomEvent("hoteles:pin-elegido", { detail: pin.slug }));
+      });
+      // Pasar el ratón por un pin resalta su fila (sin moverla).
+      marcador.on("mouseover", () => {
+        marcarPin(pin.slug, "pin-hotel--resaltado", true);
+        document.dispatchEvent(new CustomEvent("hoteles:pin-resaltado", { detail: pin.slug }));
+      });
+      marcador.on("mouseout", () => {
+        marcarPin(pin.slug, "pin-hotel--resaltado", false);
+        document.dispatchEvent(new CustomEvent("hoteles:pin-resaltado", { detail: null }));
+      });
+    }
+    if (elegido) marcarPin(elegido, "pin-hotel--elegido", true);
+
+    /** Encuadra el mapa para que se vean los pines indicados. */
+    const encuadrar = (slugs: Iterable<string>) => {
+      const puntos = [...slugs].flatMap((slug) => {
+        const marcador = marcadores.get(slug);
+        return marcador ? [marcador.getLatLng()] : [];
+      });
+      // Sin animación: varios encuadres seguidos (filtros + cambio de tamaño)
+      // pueden interrumpir la animación de zoom y dejar el mapa a medias.
+      if (puntos.length === 1) mapa.setView(puntos[0], 16, { animate: false });
+      else if (puntos.length > 1) {
+        // Margen para que los pines no queden en el borde (menor en mapas angostos).
+        const margen = lienzo.clientWidth < 500 ? 28 : 56;
+        mapa.fitBounds(L.latLngBounds(puntos), { padding: [margen, margen], maxZoom: 16, animate: false });
+      }
+    };
+
+    /** Hoteles visibles según los filtros (al inicio, todos). */
+    let visiblesActuales = new Set(marcadores.keys());
+    encuadrar(visiblesActuales);
+
+    if (!esFicha) {
+      // Filtros del listado: mostrar solo los pines de los hoteles visibles.
+      document.addEventListener("hoteles:filtrados", (evento) => {
+        visiblesActuales = new Set((evento as CustomEvent<string[]>).detail);
+        marcadores.forEach((marcador, slug) => {
+          if (visiblesActuales.has(slug)) marcador.addTo(mapa);
+          else marcador.remove();
+        });
+        encuadrar(visiblesActuales);
+      });
+
+      // Pasar el ratón por una fila resalta su pin.
+      document.querySelectorAll<HTMLElement>("[data-fila-mapa]").forEach((fila) => {
+        const slug = fila.dataset.filaMapa ?? "";
+        fila.addEventListener("mouseenter", () => marcarPin(slug, "pin-hotel--resaltado", true));
+        fila.addEventListener("mouseleave", () => marcarPin(slug, "pin-hotel--resaltado", false));
+      });
+    }
+
+    // Si el contenedor cambia de tamaño (p. ej. al pasar de lista a mapa),
+    // Leaflet debe recalcular sus medidas y volver a encuadrar.
+    new ResizeObserver(() => {
+      mapa.invalidateSize();
+      encuadrar(visiblesActuales);
+    }).observe(lienzo);
+    lienzo.dispatchEvent(new CustomEvent("mapa:listo", { bubbles: true }));
+  }
+
+  // Inicia cada mapa cuando su contenedor entra en pantalla (y es visible).
+  document.querySelectorAll<HTMLElement>("[data-mapa-hoteles]").forEach((lienzo) => {
+    const observador = new IntersectionObserver((entradas) => {
+      if (entradas.some((entrada) => entrada.isIntersecting)) {
+        observador.disconnect();
+        iniciarMapa(lienzo);
+      }
+    });
+    observador.observe(lienzo);
+  });
+</script>
+
+<style lang="scss">
+  .mapa-hoteles {
+    position: relative;
+    height: 100%;
+    min-height: 320px;
+    overflow: hidden;
+    border-radius: radio("grande");
+    background: #ddeff5; // Color del agua mientras cargan las teselas
+  }
+
+  .mapa-hoteles__lienzo {
+    position: absolute;
+    inset: 0;
+    font-family: $fuente-texto;
+  }
+</style>
+
+<style lang="scss" is:global>
+  // Estilos de los elementos que crea Leaflet (fuera del alcance de Astro).
+
+  .pin-hotel {
+    border: 0;
+    background: none;
+  }
+
+  // Pastilla del pin, anclada por su punta inferior a la coordenada.
+  .pin-hotel__pastilla {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 32px;
+    padding: 0 10px;
+    border-radius: radio("pastilla");
+    background: color("marino");
+    color: color("superficie");
+    font-family: $fuente-texto;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(10, 30, 70, 0.3);
+    translate: -50% -100%;
+    width: max-content;
+    cursor: pointer;
+    @include transicion(background-color, color, scale);
+
+    // El marcador de Leaflet mide 0 px: sin esto el icono se encoge a nada.
+    svg {
+      flex: none;
+    }
+  }
+
+  .pin-hotel--resaltado .pin-hotel__pastilla {
+    background: color("primario");
+    scale: 1.06;
+  }
+
+  .pin-hotel--elegido .pin-hotel__pastilla {
+    background: color("menta");
+    color: color("marino");
+  }
+
+  .mapa-hoteles--ficha .pin-hotel__pastilla {
+    cursor: default;
+  }
+
+  // Celular: pin redondo con solo el icono, salvo el elegido, que muestra
+  // el nombre (un toque lo elige; otro abre la ficha).
+  @include hasta("tableta") {
+    .pin-hotel__pastilla {
+      min-height: 30px;
+      padding: 0 8px;
+      font-size: 12px;
+      box-shadow:
+        0 0 0 2px color("superficie"),
+        0 2px 6px rgba(10, 30, 70, 0.35);
+    }
+
+    .pin-hotel:not(.pin-hotel--elegido) .pin-hotel__pastilla {
+      justify-content: center;
+      width: 30px;
+      padding: 0;
+    }
+
+    .pin-hotel:not(.pin-hotel--elegido) .pin-hotel__nombre {
+      display: none;
+    }
+  }
+
+  // Con escalas de pantalla fraccionarias (p. ej. Windows al 125 %) Leaflet
+  // deja líneas finas entre teselas; medio píxel de traslape las oculta.
+  .mapa-hoteles .leaflet-tile-container img.leaflet-tile {
+    width: 256.5px !important;
+    height: 256.5px !important;
+  }
+
+  // Atribución de OpenStreetMap discreta pero legible (obligatoria).
+  .mapa-hoteles .leaflet-control-attribution {
+    border-radius: radio("pequeno") 0 0 0;
+    background: rgba(255, 255, 255, 0.8);
+    font-size: 11px;
+  }
+
+  .mapa-hoteles .leaflet-bar {
+    border: 0;
+    box-shadow: 0 2px 8px rgba(10, 30, 70, 0.2);
+
+    a {
+      border: 0;
+      color: color("texto");
+    }
+  }
+</style>

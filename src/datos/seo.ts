@@ -20,10 +20,10 @@ export const urlSitio = "https://hotelesconencanto.com.mx";
  *
  * Al terminar una sección (p. ej. /hoteles), agrégala a esta lista.
  */
-export const seccionesPublicadas: SeccionSitio[] = ["inicio", "conoceZihuatanejo"];
+export const seccionesPublicadas: SeccionSitio[] = ["inicio", "hoteles", "ofertas", "conoceZihuatanejo"];
 
 /** ¿Ya están publicadas las fichas individuales de hotel (/hoteles/<slug>/)? */
-export const fichasHotelPublicadas = false;
+export const fichasHotelPublicadas = true;
 
 /** Datos de la organización que publica el sitio. */
 export const organizacion = {

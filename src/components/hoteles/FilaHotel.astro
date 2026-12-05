@@ -1,0 +1,159 @@
+---
+/**
+ * Fila de hotel (listado /hoteles, vista de mapa)
+ * -----------------------------------------------------------------------------
+ * Versión compacta de la tarjeta que acompaña al mapa: miniatura cuadrada,
+ * zona y playa, nombre y resumen. Toda la fila lleva a la ficha.
+ *
+ * Al pasar el ratón resalta su pin en el mapa, y se resalta ella misma
+ * (`data-activa`) cuando se elige su pin (ver MapaHoteles).
+ */
+import Icono from "../ui/Icono.astro";
+import ImagenAdaptable from "../ui/ImagenAdaptable.astro";
+import type { Hotel } from "../../datos/hoteles";
+import { textoPlaya } from "../../datos/presentacion-hotel";
+import { idiomaDePagina } from "../../i18n/idiomas";
+import { rutaDe } from "../../i18n/rutas";
+import { traductor } from "../../i18n/traducir";
+
+interface Props {
+  hotel: Hotel;
+}
+
+const { hotel } = Astro.props;
+const idioma = idiomaDePagina(Astro.currentLocale);
+const t = traductor(idioma);
+const playa = textoPlaya(hotel, t);
+const portada = hotel.fotos[0];
+---
+
+<article
+  class="fila-hotel"
+  id={`fila-${hotel.slug}`}
+  data-hotel-item={hotel.slug}
+  data-fila-mapa={hotel.slug}
+  data-zona={hotel.zona}
+  data-playa={hotel.cercaniaPlaya}
+  data-servicios={hotel.servicios.join(" ")}
+>
+  <div class="fila-hotel__miniatura">
+    {
+      portada ? (
+        <ImagenAdaptable imagen={portada.imagen} alt="" tamanos="120px" class="fila-hotel__imagen" />
+      ) : (
+        <Icono nombre="foto" tamano={24} />
+      )
+    }
+  </div>
+  <div class="fila-hotel__textos">
+    <p class="antetitulo-hotel">
+      <span class="antetitulo-hotel__zona">{t(`zona.${hotel.zona}`)}</span>
+      {
+        playa && (
+          <>
+            <span aria-hidden="true">·</span>
+            <span>{playa}</span>
+          </>
+        )
+      }
+    </p>
+    <h3 class="fila-hotel__nombre"><a href={rutaDe("hoteles", idioma, { detalle: hotel.slug })}>{hotel.nombre}</a></h3>
+    {hotel.resumen && <p class="fila-hotel__resumen">{hotel.resumen}</p>}
+  </div>
+</article>
+
+<style lang="scss">
+  .fila-hotel {
+    position: relative;
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: espacio(4);
+    padding: espacio(3);
+    border-radius: radio("grande");
+    background: rgba(255, 255, 255, 0.6);
+    scroll-margin-top: calc(var(--alto-cabecera) + 120px);
+    @include transicion(box-shadow, background-color);
+
+    &[hidden] {
+      display: none;
+    }
+
+    // Su pin tiene el ratón encima.
+    &[data-resaltada] {
+      background: color("superficie");
+    }
+
+    &[data-activa] {
+      background: color("superficie");
+      box-shadow: 0 0 0 2px color("menta");
+    }
+
+    &:has(a:focus-visible) {
+      outline: 3px solid color("acento");
+      outline-offset: 3px;
+    }
+
+    @include con-puntero {
+      &:hover {
+        box-shadow: var(--sombra-tarjeta);
+      }
+    }
+
+    @include hasta("tableta") {
+      grid-template-columns: 96px minmax(0, 1fr);
+    }
+  }
+
+  .fila-hotel__miniatura {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: radio("mediano");
+    background: color("arena");
+    color: color("texto-secundario");
+  }
+
+  .fila-hotel__miniatura :global(.fila-hotel__imagen) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .fila-hotel__textos {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .fila-hotel__nombre {
+    margin: 0;
+    font-size: texto("grande");
+
+    a {
+      color: inherit;
+      text-decoration: none;
+
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+      }
+
+      &:focus-visible {
+        outline: none;
+      }
+    }
+  }
+
+  .fila-hotel__resumen {
+    display: -webkit-box;
+    margin: 0;
+    overflow: hidden;
+    color: color("texto-secundario");
+    font-size: texto("pequeno");
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+</style>

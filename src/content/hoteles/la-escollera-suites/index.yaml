@@ -39,7 +39,21 @@ servicios:
 - estacionamiento
 - computadora
 - admite-mascotas
-fotos: []
+fotos:
+  - imagen: ../../../assets/hoteles/la-escollera-suites/las-escolleras1.jpg
+    textoAlternativo: "La Escollera Suites, hotel en Zihuatanejo (foto 1 de 7)"
+  - imagen: ../../../assets/hoteles/la-escollera-suites/las-escolleras2.jpg
+    textoAlternativo: "La Escollera Suites, hotel en Zihuatanejo (foto 2 de 7)"
+  - imagen: ../../../assets/hoteles/la-escollera-suites/las-escolleras3.jpg
+    textoAlternativo: "La Escollera Suites, hotel en Zihuatanejo (foto 3 de 7)"
+  - imagen: ../../../assets/hoteles/la-escollera-suites/las-escolleras4.jpg
+    textoAlternativo: "La Escollera Suites, hotel en Zihuatanejo (foto 4 de 7)"
+  - imagen: ../../../assets/hoteles/la-escollera-suites/las-escolleras5.jpg
+    textoAlternativo: "La Escollera Suites, hotel en Zihuatanejo (foto 5 de 7)"
+  - imagen: ../../../assets/hoteles/la-escollera-suites/las-escolleras6.jpg
+    textoAlternativo: "La Escollera Suites, hotel en Zihuatanejo (foto 6 de 7)"
+  - imagen: ../../../assets/hoteles/la-escollera-suites/las-escolleras7.jpg
+    textoAlternativo: "La Escollera Suites, hotel en Zihuatanejo (foto 7 de 7)"
 es:
   resumen: Suites solo para adultos, pensadas para la tranquilidad y la privacidad.
 en:

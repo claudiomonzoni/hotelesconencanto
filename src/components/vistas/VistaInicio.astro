@@ -2,14 +2,34 @@
 /**
  * Vista: inicio
  * -----------------------------------------------------------------------------
- * Contenido de la portada, compartido por /, /en/ y /fr/. Las páginas de
- * src/pages solo eligen el layout y renderizan esta vista; así cada idioma
- * muestra exactamente lo mismo con sus textos.
- *
- * Secciones ya maquetadas: hero (titular, foto, buscador y franja de confianza).
- * Pendientes: hoteles destacados, cómo funciona, guía, ofertas y eventos.
+ * Contenido de la portada, compartido por /, /en/ y /fr/, con el diseño del
+ * prototipo de Open Design:
+ *   1. Hero: titular, foto, buscador y franja de confianza.
+ *   2. Hoteles destacados (fondo arena).
+ *   3. Así funciona (#como-funciona).
+ *   4. Zihuatanejo, antes de llegar: invitación a la guía (fondo arena).
+ *   5. Ofertas de temporada (#ofertas): carrusel; no aparece si no hay
+ *      ofertas vigentes en Keystatic.
+ *   6. Lo que pasa en el destino: próximos eventos (#eventos).
  */
+import ComoFunciona from "../inicio/ComoFunciona.astro";
+import EventosDestino from "../inicio/EventosDestino.astro";
+import GuiaDestino from "../inicio/GuiaDestino.astro";
 import HeroInicio from "../inicio/HeroInicio.astro";
+import HotelesDestacados from "../inicio/HotelesDestacados.astro";
+import CarruselOfertas from "../ofertas/CarruselOfertas.astro";
+import { leerEventos } from "../../datos/eventos";
+import { leerHoteles } from "../../datos/hoteles";
+import { hotelesConOferta, leerOfertas } from "../../datos/ofertas";
+import { idiomaDePagina } from "../../i18n/idiomas";
+
+const idioma = idiomaDePagina(Astro.currentLocale);
+const [hoteles, eventos, ofertas] = await Promise.all([leerHoteles(idioma), leerEventos(idioma), leerOfertas(idioma)]);
 ---
 
 <HeroInicio />
+<HotelesDestacados hoteles={hoteles} conOferta={hotelesConOferta(ofertas)} />
+<ComoFunciona />
+<GuiaDestino />
+<CarruselOfertas ofertas={ofertas} />
+<EventosDestino eventos={eventos} />

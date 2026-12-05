@@ -29,7 +29,15 @@ servicios:
 - wifi-areas-comunes
 - alberca
 - estacionamiento
-fotos: []
+fotos:
+  - imagen: ../../../assets/hoteles/posada-riscal/1008914_348438168619115_27735772_o2-1024x768-1.jpg
+    textoAlternativo: "Posada Riscal, hotel en Zihuatanejo (foto 1 de 4)"
+  - imagen: ../../../assets/hoteles/posada-riscal/foto-1-copy-1024x683-1.jpg
+    textoAlternativo: "Posada Riscal, hotel en Zihuatanejo (foto 2 de 4)"
+  - imagen: ../../../assets/hoteles/posada-riscal/foto-11-copy-1024x683-1.jpg
+    textoAlternativo: "Posada Riscal, hotel en Zihuatanejo (foto 3 de 4)"
+  - imagen: ../../../assets/hoteles/posada-riscal/Posada-El-Riscal-copy-1024x764-1.jpg
+    textoAlternativo: "Posada Riscal, hotel en Zihuatanejo (foto 4 de 4)"
 es:
   resumen: Posada de 35 habitaciones en el centro, con alberca y estacionamiento.
 en:

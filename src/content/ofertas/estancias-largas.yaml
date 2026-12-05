@@ -1,0 +1,36 @@
+nombre: "Estancias largas"
+desde: 2027-09-01
+hasta: 2027-12-15
+todosLosHoteles: false
+hoteles:
+  - manglar-zihuatanejo
+  - villas-el-morro
+  - zihuatanejo-centro
+titulo:
+  es: "Estancias largas"
+  en: "Long stays"
+  fr: "Longs séjours"
+resumen:
+  es: "Tarifa preferente a partir de 7 noches."
+  en: "Preferred rate from 7 nights."
+  fr: "Tarif préférentiel à partir de 7 nuits."
+descripcion:
+  es: "A partir de 7 noches el hotel aplica una tarifa preferente por noche. Para quienes trabajan a distancia o pasan el invierno en el puerto."
+  en: "From 7 nights the hotel applies a preferred nightly rate. For remote workers and winter stays in town."
+  fr: "À partir de 7 nuits, l’hôtel applique un tarif préférentiel par nuit. Pour le télétravail ou l’hiver au port."
+condiciones:
+  - es: "Mínimo 7 noches consecutivas"
+    en: "Minimum 7 consecutive nights"
+    fr: "Minimum 7 nuits consécutives"
+  - es: "Tarifa por noche según el hotel"
+    en: "Nightly rate set by each hotel"
+    fr: "Tarif par nuit selon l’hôtel"
+  - es: "Pago y condiciones directo con el hotel"
+    en: "Payment and terms directly with the hotel"
+    fr: "Paiement et conditions directement avec l’hôtel"
+  - es: "Sujeto a disponibilidad"
+    en: "Subject to availability"
+    fr: "Selon disponibilité"
+imagenes:
+  - imagen: ../../assets/ofertas/estancias-largas/hotel-arco.jpg
+    textoAlternativo: "Entrada de hotel con arco y bugambilias"

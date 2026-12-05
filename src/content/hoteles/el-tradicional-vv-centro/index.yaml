@@ -36,7 +36,25 @@ servicios:
 - estacionamiento
 - lavanderia
 - servicio-medico
-fotos: []
+fotos:
+  - imagen: ../../../assets/hoteles/el-tradicional-vv-centro/el_tradicional.jpg
+    textoAlternativo: "El Tradicional VV Centro, hotel en Zihuatanejo (foto 1 de 9)"
+  - imagen: ../../../assets/hoteles/el-tradicional-vv-centro/thumbnail_IMG_0834-768x1024.jpg
+    textoAlternativo: "El Tradicional VV Centro, hotel en Zihuatanejo (foto 2 de 9)"
+  - imagen: ../../../assets/hoteles/el-tradicional-vv-centro/thumbnail_IMG_0919-1024x768.jpg
+    textoAlternativo: "El Tradicional VV Centro, hotel en Zihuatanejo (foto 3 de 9)"
+  - imagen: ../../../assets/hoteles/el-tradicional-vv-centro/thumbnail_IMG_0993-1024x768.jpg
+    textoAlternativo: "El Tradicional VV Centro, hotel en Zihuatanejo (foto 4 de 9)"
+  - imagen: ../../../assets/hoteles/el-tradicional-vv-centro/thumbnail_IMG_0994-1024x768.jpg
+    textoAlternativo: "El Tradicional VV Centro, hotel en Zihuatanejo (foto 5 de 9)"
+  - imagen: ../../../assets/hoteles/el-tradicional-vv-centro/thumbnail_IMG_0996-1024x768.jpg
+    textoAlternativo: "El Tradicional VV Centro, hotel en Zihuatanejo (foto 6 de 9)"
+  - imagen: ../../../assets/hoteles/el-tradicional-vv-centro/thumbnail_IMG_4825-768x1024.jpg
+    textoAlternativo: "El Tradicional VV Centro, hotel en Zihuatanejo (foto 7 de 9)"
+  - imagen: ../../../assets/hoteles/el-tradicional-vv-centro/thumbnail_IMG_4866-1024x768.jpg
+    textoAlternativo: "El Tradicional VV Centro, hotel en Zihuatanejo (foto 8 de 9)"
+  - imagen: ../../../assets/hoteles/el-tradicional-vv-centro/thumbnail_IMG_4867-768x1024.jpg
+    textoAlternativo: "El Tradicional VV Centro, hotel en Zihuatanejo (foto 9 de 9)"
 es:
   resumen: Hotel de 44 habitaciones y 5 suites en el centro, con alberca y estacionamiento.
 en:

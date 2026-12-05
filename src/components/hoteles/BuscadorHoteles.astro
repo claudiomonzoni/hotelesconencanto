@@ -10,6 +10,9 @@
  * envían para mantener la URL limpia.
  *
  * Variante `flotante`: panel blanco que se monta sobre la foto del hero.
+ *
+ * Con `enVivo` (en el propio listado /hoteles) el formulario no navega: el
+ * listado escucha sus cambios y filtra al momento (ver VistaHoteles).
  */
 import Boton from "../ui/Boton.astro";
 import { opcionesZonas, serviciosFiltrables } from "../../datos/catalogos";
@@ -20,11 +23,13 @@ import { traductor } from "../../i18n/traducir";
 interface Props {
   /** Estilo del panel. */
   variante?: "flotante" | "simple";
+  /** Filtra el listado al momento en lugar de navegar. */
+  enVivo?: boolean;
   /** Clase extra para posicionarlo desde el componente padre. */
   class?: string;
 }
 
-const { variante = "simple", class: claseExtra } = Astro.props;
+const { variante = "simple", enVivo = false, class: claseExtra } = Astro.props;
 const idioma = idiomaDePagina(Astro.currentLocale);
 const t = traductor(idioma);
 
@@ -65,6 +70,7 @@ const campos = [
   action={rutaDe("hoteles", idioma)}
   method="get"
   data-buscador-hoteles
+  data-filtros-en-vivo={enVivo ? "" : undefined}
 >
   {
     campos.map((campo) => (

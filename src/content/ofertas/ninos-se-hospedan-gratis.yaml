@@ -1,0 +1,41 @@
+nombre: "Niños se hospedan gratis"
+desde: 2027-07-01
+hasta: 2027-08-31
+todosLosHoteles: false
+hoteles:
+  - casa-nancy
+  - el-tradicional-vv-centro
+  - solimar-inn-suites
+  - villas-amarillas
+titulo:
+  es: "Niños se hospedan gratis"
+  en: "Kids stay free"
+  fr: "Enfants hébergés gratuitement"
+resumen:
+  es: "Menores de 12 años sin costo compartiendo habitación."
+  en: "Children under 12 stay free when sharing a room."
+  fr: "Moins de 12 ans gratuits dans la chambre des parents."
+descripcion:
+  es: "En verano los menores de 12 años se hospedan sin costo compartiendo habitación con dos adultos. Pensada para familias que buscan playa tranquila y alberca."
+  en: "In summer, children under 12 stay free when sharing a room with two adults. Made for families looking for a quiet beach and a pool."
+  fr: "En été, les moins de 12 ans sont hébergés gratuitement dans la chambre de deux adultes. Pensée pour les familles en quête de plage calme et de piscine."
+condiciones:
+  - es: "Hasta 2 menores de 12 años por habitación"
+    en: "Up to 2 children under 12 per room"
+    fr: "Jusqu’à 2 enfants de moins de 12 ans par chambre"
+  - es: "Compartiendo habitación con 2 adultos"
+    en: "Sharing a room with 2 adults"
+    fr: "Dans la chambre de 2 adultes"
+  - es: "Alimentos de menores no incluidos"
+    en: "Children’s meals not included"
+    fr: "Repas des enfants non inclus"
+  - es: "Sujeto a disponibilidad"
+    en: "Subject to availability"
+    fr: "Selon disponibilité"
+imagenes:
+  - imagen: ../../assets/ofertas/ninos-se-hospedan-gratis/bahia-atardecer.jpg
+    textoAlternativo: "Bahía de Zihuatanejo al atardecer"
+  - imagen: ../../assets/ofertas/ninos-se-hospedan-gratis/hotel-alberca.jpg
+    textoAlternativo: "Alberca de hotel con palapa"
+  - imagen: ../../assets/ofertas/ninos-se-hospedan-gratis/hotel-terraza.jpg
+    textoAlternativo: "Terraza de hotel con vista a la bahía"

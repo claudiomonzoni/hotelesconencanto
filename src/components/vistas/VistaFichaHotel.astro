@@ -1,0 +1,447 @@
+---
+/**
+ * Vista: ficha de un hotel (/hoteles/<slug>/)
+ * -----------------------------------------------------------------------------
+ * Diseño del prototipo de Open Design:
+ *   1. Migas: botón "Volver" y ruta Inicio / Hoteles / Hotel.
+ *   2. Cabecera: etiquetas (playa y categoría), nombre y ubicación.
+ *   3. Galería en mosaico con visor de fotos.
+ *   4. Dos columnas: a la izquierda "Conoce el hotel", servicios, ofertas en
+ *      las que participa, contacto y mapa; a la derecha el panel fijo "Planea tu estancia" (WhatsApp).
+ *      En celular y tableta el panel se vuelve barra inferior + hoja.
+ *
+ * La descripción larga es MDX de Keystatic (campo `descripcion`); mientras
+ * esté vacía se muestra el resumen corto.
+ */
+import { createMarkdownProcessor } from "@astrojs/markdown-remark";
+import Contenedor from "../ui/Contenedor.astro";
+import Etiqueta from "../ui/Etiqueta.astro";
+import Icono, { type NombreIcono } from "../ui/Icono.astro";
+import Migas from "../ui/Migas.astro";
+import OfertasHotel from "../ofertas/OfertasHotel.astro";
+import ConsultaHotel from "../hoteles/ConsultaHotel.astro";
+import GaleriaFicha from "../hoteles/GaleriaFicha.astro";
+import MapaHoteles from "../hoteles/MapaHoteles.astro";
+import { iconoServicio } from "../../datos/catalogos";
+import type { Hotel } from "../../datos/hoteles";
+import type { Oferta } from "../../datos/ofertas";
+import { enlaceTelefono, textoPlaya } from "../../datos/presentacion-hotel";
+import { idiomaDePagina } from "../../i18n/idiomas";
+import { rutaDe } from "../../i18n/rutas";
+import { traductor } from "../../i18n/traducir";
+
+interface Props {
+  hotel: Hotel;
+  /** Ofertas vigentes o próximas en las que participa el hotel. */
+  ofertas: Oferta[];
+}
+
+const { hotel, ofertas } = Astro.props;
+const idioma = idiomaDePagina(Astro.currentLocale);
+const t = traductor(idioma);
+const playa = textoPlaya(hotel, t);
+const rutaListado = rutaDe("hoteles", idioma);
+
+const textoEstrellas =
+  hotel.estrellas === 1 ? t("hoteles.estrella") : t("hoteles.estrellas").replace("{cantidad}", String(hotel.estrellas));
+
+const ubicacion = [
+  hotel.direccion || t(`zona.${hotel.zona}`),
+  [hotel.codigoPostal, "Zihuatanejo"].filter(Boolean).join(" "),
+  "Guerrero",
+].join(", ");
+
+// Descripción larga (Markdown de Keystatic) convertida a HTML en compilación.
+let descripcionHtml = "";
+if (hotel.descripcion) {
+  const procesador = await createMarkdownProcessor({ syntaxHighlight: false });
+  descripcionHtml = (await procesador.render(hotel.descripcion)).code;
+}
+
+/** Normaliza un sitio web o red social para enlazarlo (o null si es texto libre). */
+const enlaceExterno = (valor: string) => {
+  if (/^https?:\/\//i.test(valor)) return valor;
+  if (/^(www\.)?[\w-]+(\.[\w-]+)+(\/\S*)?$/i.test(valor)) return `https://${valor}`;
+  return null;
+};
+const sinProtocolo = (url: string) => url.replace(/^https?:\/\/(www\.)?/i, "").replace(/\/$/, "");
+
+interface DatoContacto {
+  icono: NombreIcono;
+  etiqueta: string;
+  valor: string;
+  enlace?: string | null;
+}
+
+const contacto: DatoContacto[] = [
+  ...hotel.telefonos.map((telefono) => ({
+    icono: "telefono" as const,
+    etiqueta: t("ficha.telefono"),
+    valor: telefono,
+    enlace: enlaceTelefono(telefono),
+  })),
+  ...(hotel.correo
+    ? [{ icono: "correo" as const, etiqueta: t("ficha.correo"), valor: hotel.correo, enlace: `mailto:${hotel.correo}` }]
+    : []),
+  ...(hotel.sitioWeb
+    ? [{ icono: "web" as const, etiqueta: t("ficha.web"), valor: sinProtocolo(hotel.sitioWeb), enlace: enlaceExterno(hotel.sitioWeb) }]
+    : []),
+  { icono: "ubicacion" as const, etiqueta: t("ficha.direccion"), valor: ubicacion },
+  ...(hotel.redes
+    ? [
+        {
+          icono: "globo" as const,
+          etiqueta: t("ficha.redes"),
+          valor: enlaceExterno(hotel.redes) ? sinProtocolo(hotel.redes) : hotel.redes,
+          enlace: enlaceExterno(hotel.redes),
+        },
+      ]
+    : []),
+];
+
+const tieneUbicacion = hotel.latitud !== null && hotel.longitud !== null;
+// "Cómo llegar" abre Google Maps (lo que más se usa en México) con la ruta
+// desde la ubicación actual del usuario hasta el hotel; en el celular abre
+// la app de Google Maps si está instalada. El mapa de la ficha sigue siendo
+// OpenStreetMap.
+// El destino va como texto (nombre + dirección), no como coordenadas: con
+// coordenadas Google pone de destino el negocio registrado más cercano a ese
+// punto, que puede ser otro hotel.
+const destinoGoogle = [hotel.nombre, hotel.direccion, `${hotel.codigoPostal} Zihuatanejo, Gro.`]
+  .filter(Boolean)
+  .join(", ");
+const enlaceComoLlegar = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destinoGoogle)}`;
+---
+
+<Contenedor class="ficha">
+  <Migas
+    volver={{ ruta: rutaListado, texto: t("ficha.volver") }}
+    migas={[
+      { nombre: t("navegacion.inicio"), ruta: rutaDe("inicio", idioma) },
+      { nombre: t("navegacion.hoteles"), ruta: rutaListado },
+      { nombre: hotel.nombre },
+    ]}
+  />
+
+  <header class="ficha__cabeza">
+    <div class="ficha__etiquetas">
+      {playa && <Etiqueta icono="olas">{playa}</Etiqueta>}
+      <Etiqueta icono="estrella">{textoEstrellas}</Etiqueta>
+      {
+        ofertas[0] && (
+          <Etiqueta icono="etiqueta" tono="oferta">
+            {ofertas.length === 1 ? ofertas[0].titulo : `${ofertas.length} ${t("navegacion.ofertas").toLowerCase()}`}
+          </Etiqueta>
+        )
+      }
+    </div>
+    <h1 class="ficha__nombre">{hotel.nombre}</h1>
+    <p class="ficha__ubicacion">
+      <Icono nombre="ubicacion" tamano={20} />
+      {ubicacion}
+    </p>
+  </header>
+
+  <GaleriaFicha nombreHotel={hotel.nombre} fotos={hotel.fotos} />
+
+  <div class="ficha__rejilla">
+    <div class="ficha__principal">
+      <section aria-labelledby="ficha-conoce">
+        <h2 class="ficha__subtitulo" id="ficha-conoce">{t("ficha.conoce")}</h2>
+        {
+          descripcionHtml ? (
+            <div class="ficha__descripcion" set:html={descripcionHtml} />
+          ) : (
+            <p class="ficha__descripcion">{hotel.resumen}</p>
+          )
+        }
+      </section>
+
+      {
+        hotel.servicios.length > 0 && (
+          <section aria-labelledby="ficha-servicios">
+            <h2 class="ficha__subtitulo" id="ficha-servicios">
+              {t("ficha.servicios")}
+            </h2>
+            <ul class="ficha__servicios">
+              {hotel.servicios.map((servicio) => (
+                <li>
+                  <Icono nombre={iconoServicio[servicio] as NombreIcono} tamano={22} />
+                  <span>{t(`servicio.${servicio}`)}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      }
+
+      {ofertas.length > 0 && <OfertasHotel ofertas={ofertas} />}
+
+      <section aria-labelledby="ficha-contacto">
+        <h2 class="ficha__subtitulo" id="ficha-contacto">{t("ficha.contacto")}</h2>
+        <ul class="ficha__contacto">
+          {
+            contacto.map((dato) => (
+              <li>
+                <span class="ficha__contacto-icono">
+                  <Icono nombre={dato.icono} tamano={20} />
+                </span>
+                <span class="ficha__contacto-dato">
+                  <small>{dato.etiqueta}</small>
+                  {dato.enlace ? (
+                    <a
+                      href={dato.enlace}
+                      {...(dato.enlace.startsWith("http") && { target: "_blank", rel: "noopener" })}
+                    >
+                      {dato.valor}
+                    </a>
+                  ) : (
+                    <span>{dato.valor}</span>
+                  )}
+                </span>
+              </li>
+            ))
+          }
+        </ul>
+
+        {
+          tieneUbicacion && (
+            <div class="ficha__mapa">
+              <MapaHoteles hoteles={[hotel]} modo="ficha" />
+              <a class="ficha__como-llegar" href={enlaceComoLlegar} target="_blank" rel="noopener">
+                <Icono nombre="ubicacion" tamano={18} />
+                {t("ficha.comoLlegar")}
+              </a>
+            </div>
+          )
+        }
+      </section>
+    </div>
+
+    <ConsultaHotel hotel={hotel} ofertas={ofertas} />
+  </div>
+</Contenedor>
+
+<style lang="scss">
+  :global(.ficha) {
+    padding-bottom: espacio(9);
+
+    @include hasta("escritorio") {
+      padding-bottom: calc(#{espacio(9)} + 72px); // Espacio para la barra de consulta
+    }
+  }
+
+  // Cabecera -------------------------------------------------------------------
+  // Escritorio y tableta: nombre y ubicación a la izquierda, etiquetas
+  // (playa, estrellas) a la derecha en la misma franja.
+  // Celular: las etiquetas arriba del nombre.
+  .ficha__cabeza {
+    display: grid;
+    grid-template-areas:
+      "nombre etiquetas"
+      "ubicacion etiquetas";
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: espacio(5);
+    row-gap: espacio(3);
+    padding-block: espacio(5);
+
+    @include hasta("tableta") {
+      grid-template-areas:
+        "etiquetas"
+        "nombre"
+        "ubicacion";
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .ficha__etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    grid-area: etiquetas;
+    align-self: center;
+    justify-content: flex-end;
+    gap: espacio(2);
+
+    @include hasta("tableta") {
+      justify-content: flex-start;
+    }
+  }
+
+  .ficha__nombre {
+    grid-area: nombre;
+    font-size: texto("titulo-1");
+  }
+
+  .ficha__ubicacion {
+    display: flex;
+    grid-area: ubicacion;
+    align-items: center;
+    gap: espacio(2);
+    color: color("texto-secundario");
+
+    :global(svg) {
+      color: color("primario");
+    }
+  }
+
+  // Cuerpo ---------------------------------------------------------------------
+  .ficha__rejilla {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 400px;
+    align-items: start;
+    gap: espacio(8);
+    padding-top: espacio(7);
+
+    @include hasta("escritorio") {
+      grid-template-columns: minmax(0, 1fr);
+      gap: espacio(7);
+    }
+  }
+
+  .ficha__principal {
+    display: grid;
+    gap: espacio(8);
+    min-width: 0;
+
+    @include hasta("tableta") {
+      gap: espacio(7);
+    }
+  }
+
+  .ficha__subtitulo {
+    margin-bottom: espacio(4);
+    font-size: texto("titulo-3");
+  }
+
+  .ficha__descripcion {
+    max-width: 65ch;
+    font-size: texto("grande");
+
+    :global(p + p) {
+      margin-top: espacio(4);
+    }
+  }
+
+  .ficha__servicios {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: espacio(3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: espacio(3);
+      min-height: 52px;
+      padding: espacio(2) espacio(4);
+      border-radius: radio("mediano");
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    :global(svg) {
+      color: color("primario");
+    }
+
+    @include hasta("escritorio") {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include hasta("tableta") {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .ficha__contacto {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: espacio(4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      align-items: center;
+      gap: espacio(3);
+    }
+
+    @include hasta("tableta") {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .ficha__contacto-icono {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: radio("pastilla");
+    background: color("superficie");
+    color: color("primario");
+  }
+
+  .ficha__contacto-dato {
+    display: grid;
+    min-width: 0;
+
+    small {
+      color: color("texto-secundario");
+      font-size: 12px;
+    }
+
+    a,
+    span {
+      color: color("texto");
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+
+    a {
+      text-decoration: none;
+      @include foco-visible;
+
+      @include con-puntero {
+        &:hover {
+          color: color("primario");
+          text-decoration: underline;
+          text-underline-offset: 3px;
+        }
+      }
+    }
+  }
+
+  .ficha__mapa {
+    position: relative;
+    height: 320px;
+    margin-top: espacio(5);
+
+    @include hasta("tableta") {
+      height: 260px;
+    }
+  }
+
+  // Enlace "Cómo llegar" flotando sobre el mapa.
+  .ficha__como-llegar {
+    position: absolute;
+    z-index: 500;
+    top: espacio(3);
+    left: espacio(3);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 0 espacio(4);
+    border-radius: radio("pastilla");
+    background: color("superficie");
+    color: color("primario");
+    font-size: texto("pequeno");
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 2px 8px rgba(10, 30, 70, 0.18);
+    @include foco-visible;
+  }
+</style>

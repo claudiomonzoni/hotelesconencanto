@@ -14,7 +14,7 @@ destino.
 | `sitemap.xml` | `src/pages/sitemap.xml.ts` | Sitemap multilingüe con `hreflang` (es-MX, en-US, fr-CA y x-default). El `lastmod` de la guía sale de Keystatic. |
 | `llms.txt` | `src/pages/llms.txt.ts` | Resumen en Markdown para modelos de lenguaje, generado desde Keystatic: hoteles, datos del destino, cómo llegar, temporadas, clima, comida, lugares, experiencias y FAQ. |
 | Etiquetas `<head>` | `src/layouts/LayoutBase.astro` | Título, descripción, canonical, hreflang, robots (index/noindex), Open Graph, Twitter Card con imagen JPG de 1200×630 y un grafo JSON-LD. |
-| JSON-LD | `LayoutBase` + `src/datos/guia.ts` | Organization, WebSite, City/TouristDestination (con atracciones), WebPage (con `dateModified`), BreadcrumbList y FAQPage. |
+| JSON-LD | `LayoutBase` + `src/datos/guia.ts` + `src/datos/hoteles.ts` | Organization, WebSite, City/TouristDestination (con atracciones), WebPage/CollectionPage (con `dateModified`), BreadcrumbList, FAQPage e ItemList de hoteles (cada uno como `Hotel` con categoría, coordenadas, foto y servicios clave). |
 | Frescura | Keystatic › Guía › «Última revisión de la guía» | Alimenta `dateModified`, el `lastmod` del sitemap, llms.txt y el texto visible «Información revisada el…». |
 | Redirecciones 301 | `src/datos/redirecciones.ts` | Las 153 URLs del sitio anterior apuntan a sus equivalentes nuevas. Netlify las recibe como `_redirects`, así no se pierde el posicionamiento ganado. |
 
@@ -36,9 +36,10 @@ destino.
 - [ ] Pasar a `LayoutBase` `titulo` y `descripcion` propios en los tres idiomas (título de unos 60 caracteres y descripción de unos 155).
 - [ ] Pasar `migas` y, si aplica, `imagen` y `altImagen` para redes sociales.
 - [ ] Añadir `datosEstructurados` si la página lo amerita, por ejemplo:
-  - `/hoteles`: `ItemList` de hoteles.
+  - `/hoteles`: ya publicado con `ItemList` de hoteles.
   - Fichas de hotel: `Hotel` / `LodgingBusiness` con dirección, geo, estrellas y servicios.
-- [ ] Fichas de hotel: crear las páginas y luego poner `fichasHotelPublicadas = true`. Las redirecciones del sitio anterior ya apuntan a ellas.
+- [x] Fichas de hotel publicadas (`/hoteles/<slug>/` en los tres idiomas, `fichasHotelPublicadas = true`): nodo `Hotel` con dirección, teléfono, correo, fotos, geo, estrellas y todos sus servicios; el ItemList del listado enlaza a cada ficha. Las redirecciones del sitio anterior ya apuntan a ellas.
+- [x] Ofertas publicadas (`/ofertas/`, `/en/offers/`, `/fr/offres/` y `/ofertas/<slug>/`): `ItemList` de nodos `Offer` en el listado y un `Offer` por página (vigencia `validFrom`/`validThrough` y `offeredBy` apuntando al nodo `Hotel` de cada ficha). Las vigentes entran al sitemap y a llms.txt; las vencidas dejan de generarse al publicar de nuevo.
 - [ ] Validar en <https://search.google.com/test/rich-results> y <https://validator.schema.org>.
 
 ## Al editar contenido
@@ -50,7 +51,7 @@ destino.
 
 - [ ] **Favicon** e icono cuadrado (512×512) de la marca.
 - [ ] **Perfiles sociales** de la asociación (Facebook, Instagram, etc.) en `organizacion.perfiles`, que se publican como `sameAs`.
-- [ ] **Fichas de hotel**. Sin ellas, las redirecciones de las fichas antiguas llevan a un 404.
+- [x] **Fichas de hotel**: publicadas; las redirecciones de las fichas antiguas ya llevan a páginas reales.
 - [ ] Confirmar la equivalencia `hotel-riscal → posada-riscal` en `redirecciones.ts`.
 - [ ] Dar de alta el sitio en **Google Search Console** y **Bing Webmaster Tools**, y enviar `sitemap.xml`. Bing también alimenta a Copilot y a ChatGPT Search.
 - [ ] Revisar que `urlSitio` sea el dominio definitivo.

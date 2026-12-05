@@ -48,7 +48,15 @@ servicios:
 - lavanderia
 - servicio-medico
 - boutiques
-fotos: []
+fotos:
+  - imagen: ../../../assets/hoteles/zihuatanejo-centro/Alberca-1024x768-1.jpg
+    textoAlternativo: "Zihuatanejo Centro, hotel en Zihuatanejo (foto 1 de 4)"
+  - imagen: ../../../assets/hoteles/zihuatanejo-centro/HZC-Penthouse-Vista-2014-1024x705-1.jpg
+    textoAlternativo: "Zihuatanejo Centro, hotel en Zihuatanejo (foto 2 de 4)"
+  - imagen: ../../../assets/hoteles/zihuatanejo-centro/HZC-Premium-King-Room-Edit-1024x703-1.jpg
+    textoAlternativo: "Zihuatanejo Centro, hotel en Zihuatanejo (foto 3 de 4)"
+  - imagen: ../../../assets/hoteles/zihuatanejo-centro/Standard-Kingsize-1024x768-1.jpg
+    textoAlternativo: "Zihuatanejo Centro, hotel en Zihuatanejo (foto 4 de 4)"
 es:
   resumen: Hotel emblemático en el corazón del centro, con todo a tu alcance.
 en:

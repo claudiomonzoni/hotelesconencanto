@@ -123,3 +123,75 @@ export const mesesDelAnio = [
 ] as const;
 
 export type Mes = (typeof mesesDelAnio)[number];
+
+// -----------------------------------------------------------------------------
+// Iconos y orden de los servicios (tarjetas y ficha de hotel)
+// -----------------------------------------------------------------------------
+
+/**
+ * Icono de cada servicio (nombre de un icono de src/components/ui/Icono.astro).
+ * Los que no tienen un dibujo propio usan una palomita.
+ */
+export const iconoServicio: Record<Servicio, string> = {
+  "aire-acondicionado": "servicio-aire",
+  ventilador: "servicio-ventilador",
+  "tv-habitacion": "servicio-tv",
+  "tv-cable": "servicio-tv",
+  "tv-lobby": "servicio-tv",
+  "telefono-habitacion": "telefono",
+  "telefono-lobby": "telefono",
+  "caja-seguridad-habitacion": "servicio-caja-fuerte",
+  "caja-seguridad-recepcion": "servicio-caja-fuerte",
+  cocineta: "servicio-cocineta",
+  frigobar: "servicio-frigobar",
+  jacuzzi: "servicio-jacuzzi",
+  "agua-caliente": "servicio-agua",
+  "wifi-habitaciones": "servicio-wifi",
+  "wifi-areas-comunes": "servicio-wifi",
+  restaurante: "servicio-restaurante",
+  "snack-bar": "servicio-restaurante",
+  bar: "servicio-bar",
+  "servicio-cuartos": "servicio-restaurante",
+  alberca: "servicio-alberca",
+  estacionamiento: "servicio-estacionamiento",
+  computadora: "servicio-general",
+  "admite-mascotas": "servicio-mascotas",
+  tours: "brujula",
+  lavanderia: "servicio-general",
+  "servicio-medico": "servicio-general",
+  boutiques: "servicio-general",
+};
+
+/**
+ * Orden en que se muestran los servicios: primero los que más pesan al elegir
+ * hotel. Las tarjetas muestran los tres primeros que tenga cada hotel.
+ */
+export const ordenServicios: Servicio[] = [
+  "aire-acondicionado",
+  "alberca",
+  "wifi-habitaciones",
+  "cocineta",
+  "estacionamiento",
+  "restaurante",
+  "admite-mascotas",
+  "wifi-areas-comunes",
+  "jacuzzi",
+  "bar",
+  "snack-bar",
+  "servicio-cuartos",
+  "frigobar",
+  "tv-habitacion",
+  "tv-cable",
+  "caja-seguridad-habitacion",
+  "agua-caliente",
+  "ventilador",
+  "telefono-habitacion",
+  "caja-seguridad-recepcion",
+  "tv-lobby",
+  "telefono-lobby",
+  "tours",
+  "lavanderia",
+  "computadora",
+  "servicio-medico",
+  "boutiques",
+];

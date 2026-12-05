@@ -1,0 +1,69 @@
+---
+/**
+ * Hoteles destacados de la portada
+ * -----------------------------------------------------------------------------
+ * Cuatro tarjetas de hotel (las mismas del listado) y el botón "Ver los N
+ * hoteles". Se muestran los marcados como "Destacar en el inicio" en
+ * Keystatic; si no hay suficientes, se completa con hoteles con más fotos.
+ */
+import Boton from "../ui/Boton.astro";
+import EncabezadoSeccion from "../ui/EncabezadoSeccion.astro";
+import Seccion from "../ui/Seccion.astro";
+import TarjetaHotel from "../hoteles/TarjetaHotel.astro";
+import { hotelesDestacados, type Hotel } from "../../datos/hoteles";
+import { idiomaDePagina } from "../../i18n/idiomas";
+import { rutaDe } from "../../i18n/rutas";
+import { traductor } from "../../i18n/traducir";
+
+interface Props {
+  hoteles: Hotel[];
+  /** Slugs de hoteles con ofertas (insignia "Oferta"). */
+  conOferta: Set<string>;
+}
+
+const { hoteles, conOferta } = Astro.props;
+const idioma = idiomaDePagina(Astro.currentLocale);
+const t = traductor(idioma);
+const destacados = hotelesDestacados(hoteles);
+---
+
+<Seccion tono="arena" titulo="titulo-destacados">
+  <EncabezadoSeccion id="titulo-destacados" titulo={t("inicio.destacadosTitulo")} subtitulo={t("inicio.destacadosSubtitulo")}>
+    <Boton slot="accion" variante="contorno" enlace={rutaDe("hoteles", idioma)} icono="flecha-derecha">
+      {t("inicio.verTodos").replace("{cantidad}", String(hoteles.length))}
+    </Boton>
+  </EncabezadoSeccion>
+
+  <div class="destacados">
+    {destacados.map((hotel) => <TarjetaHotel hotel={hotel} conOferta={conOferta.has(hotel.slug)} />)}
+  </div>
+</Seccion>
+
+<style lang="scss">
+  .destacados {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: espacio(5);
+
+    @include hasta("escritorio-amplio") {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+
+      // Con tres columnas, la cuarta tarjeta quedaría sola en otra fila.
+      > :global(:nth-child(4)) {
+        display: none;
+      }
+    }
+
+    @include hasta("escritorio") {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+
+      > :global(:nth-child(4)) {
+        display: revert;
+      }
+    }
+
+    @include hasta("tableta") {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

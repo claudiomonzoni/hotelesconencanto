@@ -1,0 +1,145 @@
+---
+/**
+ * "Zihuatanejo, antes de llegar" (portada)
+ * -----------------------------------------------------------------------------
+ * Ilustración del destino junto a una invitación a la guía Conoce
+ * Zihuatanejo: lista de enlaces a sus capítulos útiles y dos botones (la
+ * guía y el mapa de hoteles).
+ */
+import { Image } from "astro:assets";
+import Boton from "../ui/Boton.astro";
+import Icono from "../ui/Icono.astro";
+import Seccion from "../ui/Seccion.astro";
+import ilustracion from "../../assets/home/ilustracion-zihuatanejo.png";
+import { idiomaDePagina } from "../../i18n/idiomas";
+import { rutaDe } from "../../i18n/rutas";
+import { traductor } from "../../i18n/traducir";
+
+const idioma = idiomaDePagina(Astro.currentLocale);
+const t = traductor(idioma);
+const mapaHoteles = `${rutaDe("hoteles", idioma)}?vista=mapa`;
+
+const enlaces = [
+  { texto: t("inicio.guiaEnlaceLlegar"), url: rutaDe("conoceZihuatanejo", idioma, { ancla: "como-llegar" }) },
+  { texto: t("inicio.guiaEnlaceZonas"), url: mapaHoteles },
+  { texto: t("inicio.guiaEnlacePreguntas"), url: rutaDe("conoceZihuatanejo", idioma, { ancla: "preguntas-frecuentes" }) },
+];
+---
+
+<Seccion id="guia" tono="arena" titulo="titulo-guia-inicio">
+  <div class="guia-destino">
+    <figure class="guia-destino__ilustracion" data-revelar>
+      <Image src={ilustracion} alt="" widths={[400, 640, 800]} sizes="(max-width: 1023px) 420px, 50vw" loading="lazy" />
+    </figure>
+
+    <div class="guia-destino__texto" data-revelar>
+      <h2 class="guia-destino__titulo" id="titulo-guia-inicio">{t("inicio.guiaTitulo")}</h2>
+      <p class="guia-destino__entrada">{t("inicio.guiaTexto")}</p>
+
+      <ul class="guia-destino__enlaces">
+        {
+          enlaces.map((enlace) => (
+            <li>
+              <a href={enlace.url}>
+                {enlace.texto}
+                <Icono nombre="flecha-derecha" tamano={20} />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="guia-destino__acciones">
+        <Boton enlace={rutaDe("conoceZihuatanejo", idioma)} icono="flecha-derecha">{t("inicio.guiaBoton")}</Boton>
+        <Boton variante="contorno" enlace={mapaHoteles} icono="mapa" posicionIcono="inicio">
+          {t("inicio.guiaBotonMapa")}
+        </Boton>
+      </div>
+    </div>
+  </div>
+</Seccion>
+
+<style lang="scss">
+  .guia-destino {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: espacio(8);
+
+    @include hasta("escritorio") {
+      grid-template-columns: minmax(0, 1fr);
+      gap: espacio(6);
+    }
+  }
+
+  .guia-destino__ilustracion {
+    margin: 0;
+
+    :global(img) {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    @include hasta("escritorio") {
+      max-width: 420px;
+    }
+  }
+
+  .guia-destino__titulo {
+    margin-bottom: espacio(3);
+    font-size: texto("titulo-2");
+  }
+
+  .guia-destino__entrada {
+    color: color("texto-secundario");
+    font-size: texto("grande");
+  }
+
+  // Lista de enlaces: filas separadas por relleno alterno, sin líneas.
+  .guia-destino__enlaces {
+    display: grid;
+    gap: espacio(1);
+    margin: espacio(5) 0;
+    padding: 0;
+    list-style: none;
+
+    a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: espacio(3);
+      min-height: 56px;
+      padding: 0 espacio(4);
+      border-radius: radio("mediano");
+      background: rgba(255, 255, 255, 0.6);
+      color: color("texto");
+      font-weight: 600;
+      text-decoration: none;
+      @include transicion(background-color, color);
+      @include foco-visible;
+
+      :global(svg) {
+        color: color("primario");
+        @include transicion(transform);
+      }
+
+      @include con-puntero {
+        &:hover {
+          background: color("superficie");
+          color: color("primario");
+
+          :global(svg) {
+            transform: translateX(4px);
+          }
+        }
+      }
+    }
+  }
+
+  .guia-destino__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: espacio(3);
+  }
+</style>

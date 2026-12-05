@@ -1,0 +1,497 @@
+---
+/**
+ * Vista: Hoteles (listado con filtros y mapa)
+ * -----------------------------------------------------------------------------
+ * Compartida por /hoteles/, /en/hotels/ y /fr/hotels/. Sigue el diseño del
+ * prototipo de Open Design:
+ *
+ *   Encabezado: "Hoteles en Zihuatanejo" + entrada.
+ *   Barra de filtros fija: zona, playa, servicios (varios) e interruptor
+ *   Lista / Mapa.
+ *   Resultados: número de hoteles, filtros activos como fichas que se pueden
+ *   quitar y "Limpiar filtros".
+ *   - Lista: cuadrícula de tarjetas (4 columnas en escritorio).
+ *   - Mapa: filas compactas a la izquierda y mapa del alto de la ventana a la
+ *     derecha (en celular, el mapa va arriba y las filas debajo).
+ *
+ * Filtros y vista viajan en la URL (?zona=…&playa=…&servicio=…&vista=mapa):
+ * el buscador del inicio llega con ellos y el enlace se puede compartir.
+ * Sin JavaScript se ven todos los hoteles en lista.
+ */
+import BarraFiltros from "../hoteles/BarraFiltros.astro";
+import FilaHotel from "../hoteles/FilaHotel.astro";
+import MapaHoteles from "../hoteles/MapaHoteles.astro";
+import TarjetaHotel from "../hoteles/TarjetaHotel.astro";
+import Contenedor from "../ui/Contenedor.astro";
+import Icono from "../ui/Icono.astro";
+import type { Hotel } from "../../datos/hoteles";
+import { hotelesConOferta, leerOfertas } from "../../datos/ofertas";
+import { idiomaDePagina } from "../../i18n/idiomas";
+import { traductor } from "../../i18n/traducir";
+
+interface Props {
+  hoteles: Hotel[];
+}
+
+const { hoteles } = Astro.props;
+const idioma = idiomaDePagina(Astro.currentLocale);
+const t = traductor(idioma);
+// Hoteles con alguna oferta vigente o próxima: llevan la insignia "Oferta".
+const conOferta = hotelesConOferta(await leerOfertas(idioma));
+
+// Primero los hoteles con fotos, para que el listado luzca desde arriba; entre
+// ellos, orden alfabético.
+const hotelesOrdenados = [...hoteles].sort((a, b) => Number(b.fotos.length > 0) - Number(a.fotos.length > 0));
+const textoVarios = t("hoteles.resultadosVarios");
+---
+
+<div class="hoteles" data-vista-hoteles data-modo="lista">
+  <!-- Vista inicial antes de pintar (evita el parpadeo lista → mapa):
+       la de la URL o, si no hay, mapa en escritorio y lista en celular. -->
+  <script is:inline>
+    (function () {
+      var raiz = document.currentScript.parentElement;
+      var pedida = new URLSearchParams(location.search).get("vista");
+      raiz.dataset.modo =
+        pedida === "mapa" || pedida === "lista" ? pedida : matchMedia("(min-width: 1024px)").matches ? "mapa" : "lista";
+    })();
+  </script>
+  <Contenedor etiqueta="header" class="hoteles__encabezado">
+    <h1 class="hoteles__titulo">
+      <span class="hoteles__titulo-acento">{t("hoteles.tituloA")}</span>{` ${t("hoteles.tituloB")}`}
+    </h1>
+    <p class="hoteles__entrada">{t("hoteles.subtitulo")}</p>
+  </Contenedor>
+
+  <BarraFiltros />
+
+  <Contenedor class="hoteles__resultados">
+    <div class="hoteles__barra">
+      <p
+        class="hoteles__cantidad"
+        aria-live="polite"
+        data-cantidad
+        data-texto-uno={t("hoteles.resultadoUno")}
+        data-texto-varios={textoVarios}
+      >
+        {textoVarios.replace("{cantidad}", String(hoteles.length))}
+      </p>
+      <ul class="hoteles__fichas" aria-label={t("hoteles.filtrosActivos")} data-fichas-filtros hidden></ul>
+      <button type="button" class="hoteles__limpiar" data-limpiar-filtros hidden>{t("hoteles.limpiarFiltros")}</button>
+    </div>
+
+    <!-- Lista: cuadrícula de tarjetas -->
+    <div class="hoteles__cuadricula" data-solo-vista="lista">
+      {hotelesOrdenados.map((hotel, indice) => <TarjetaHotel hotel={hotel} prioridad={indice === 0} conOferta={conOferta.has(hotel.slug)} />)}
+    </div>
+
+    <!-- Mapa: filas compactas + mapa del alto de la ventana -->
+    <div class="hoteles__con-mapa" data-solo-vista="mapa">
+      <div class="hoteles__filas">
+        {hotelesOrdenados.map((hotel) => <FilaHotel hotel={hotel} />)}
+      </div>
+      <div class="hoteles__mapa">
+        <MapaHoteles hoteles={hoteles} />
+      </div>
+    </div>
+
+    <div class="hoteles__vacio" data-sin-resultados hidden>
+      <h2>{t("hoteles.vacioTitulo")}</h2>
+      <p>{t("hoteles.vacioTexto")}</p>
+      <button type="button" class="hoteles__boton-limpiar" data-limpiar-filtros>{t("hoteles.limpiarFiltros")}</button>
+    </div>
+  </Contenedor>
+
+  <!-- Plantilla de la ficha de un filtro activo (se clona desde el script) -->
+  <template data-plantilla-ficha>
+    <li>
+      <button type="button" class="hoteles__ficha" aria-label="">
+        <span></span>
+        <Icono nombre="cerrar" tamano={14} />
+      </button>
+    </li>
+  </template>
+</div>
+
+<script>
+  const vista = document.querySelector<HTMLElement>("[data-vista-hoteles]");
+  const barra = document.querySelector<HTMLElement>("[data-barra-filtros]");
+
+  if (vista && barra) {
+    const zona = barra.querySelector<HTMLSelectElement>('[data-filtro="zona"]')!;
+    const playa = barra.querySelector<HTMLSelectElement>('[data-filtro="playa"]')!;
+    const casillas = [...barra.querySelectorAll<HTMLInputElement>('[data-filtro="servicio"]')];
+    const emergente = barra.querySelector<HTMLDetailsElement>("[data-filtro-servicios]")!;
+    const resumenServicios = barra.querySelector<HTMLElement>("[data-resumen-servicios]")!;
+    const botonesVista = [...barra.querySelectorAll<HTMLButtonElement>("[data-cambiar-vista]")];
+
+    const elementos = [...vista.querySelectorAll<HTMLElement>("[data-hotel-item]")];
+    const cantidad = vista.querySelector<HTMLElement>("[data-cantidad]")!;
+    const fichas = vista.querySelector<HTMLUListElement>("[data-fichas-filtros]")!;
+    const plantillaFicha = vista.querySelector<HTMLTemplateElement>("[data-plantilla-ficha]")!;
+    const limpiar = [...vista.querySelectorAll<HTMLButtonElement>("[data-limpiar-filtros]")];
+    const sinResultados = vista.querySelector<HTMLElement>("[data-sin-resultados]")!;
+
+    /** Filtros elegidos ahora mismo. */
+    const leerFiltros = () => ({
+      zona: zona.value,
+      playa: playa.value,
+      servicios: casillas.filter((casilla) => casilla.checked).map((casilla) => casilla.value),
+    });
+
+    /** ¿El hotel (tarjeta o fila) cumple los filtros? */
+    function cumple(elemento: HTMLElement, filtros: ReturnType<typeof leerFiltros>): boolean {
+      const { zona: zonaHotel = "", playa: playaHotel = "", servicios = "" } = elemento.dataset;
+      if (filtros.zona && zonaHotel !== filtros.zona) return false;
+      // "Cerca de la playa" incluye también a los que están frente a ella.
+      if (filtros.playa === "frente" && playaHotel !== "frente") return false;
+      if (filtros.playa === "cerca" && playaHotel !== "frente" && playaHotel !== "cerca") return false;
+      const serviciosHotel = servicios.split(" ");
+      return filtros.servicios.every((servicio) => serviciosHotel.includes(servicio));
+    }
+
+    /** Ficha de un filtro activo que al pulsarla quita ese filtro. */
+    function crearFicha(texto: string, quitar: () => void) {
+      const nodo = plantillaFicha.content.firstElementChild!.cloneNode(true) as HTMLLIElement;
+      const boton = nodo.querySelector("button")!;
+      boton.querySelector("span")!.textContent = texto;
+      boton.setAttribute("aria-label", `${limpiar[0].textContent?.trim()}: ${texto}`);
+      boton.addEventListener("click", () => {
+        quitar();
+        aplicar();
+      });
+      return nodo;
+    }
+
+    function aplicar() {
+      const filtros = leerFiltros();
+
+      // Mostrar u ocultar tarjetas y filas.
+      const visibles = new Set<string>();
+      for (const elemento of elementos) {
+        const visible = cumple(elemento, filtros);
+        elemento.hidden = !visible;
+        if (visible) visibles.add(elemento.dataset.hotelItem!);
+      }
+
+      const total = visibles.size;
+      cantidad.textContent =
+        total === 1 ? cantidad.dataset.textoUno! : cantidad.dataset.textoVarios!.replace("{cantidad}", String(total));
+      sinResultados.hidden = total > 0;
+      vista!.toggleAttribute("data-sin-resultados-activo", total === 0);
+
+      // Resumen del control de servicios.
+      resumenServicios.textContent =
+        filtros.servicios.length === 0
+          ? resumenServicios.dataset.textoNinguno!
+          : filtros.servicios.length === 1
+            ? casillas.find((casilla) => casilla.checked)!.dataset.nombre!
+            : resumenServicios.dataset.textoVarios!.replace("{cantidad}", String(filtros.servicios.length));
+
+      // Fichas de filtros activos.
+      fichas.replaceChildren();
+      if (filtros.zona) fichas.append(crearFicha(zona.selectedOptions[0].text, () => (zona.value = "")));
+      if (filtros.playa) fichas.append(crearFicha(playa.selectedOptions[0].text, () => (playa.value = "")));
+      casillas
+        .filter((casilla) => casilla.checked)
+        .forEach((casilla) => fichas.append(crearFicha(casilla.dataset.nombre!, () => (casilla.checked = false))));
+      const hayFiltros = fichas.childElementCount > 0;
+      fichas.hidden = !hayFiltros;
+      limpiar[0].hidden = !hayFiltros;
+
+      guardarEnUrl();
+      document.dispatchEvent(new CustomEvent("hoteles:filtrados", { detail: [...visibles] }));
+    }
+
+    /** Refleja filtros y vista en la URL sin recargar. */
+    function guardarEnUrl() {
+      const filtros = leerFiltros();
+      const url = new URL(location.href);
+      ["zona", "playa", "servicio", "vista"].forEach((clave) => url.searchParams.delete(clave));
+      if (filtros.zona) url.searchParams.set("zona", filtros.zona);
+      if (filtros.playa) url.searchParams.set("playa", filtros.playa);
+      filtros.servicios.forEach((servicio) => url.searchParams.append("servicio", servicio));
+      // La vista solo va en la URL si no es la de este tipo de pantalla.
+      if (vista!.dataset.modo !== vistaPorDefecto()) url.searchParams.set("vista", vista!.dataset.modo ?? "lista");
+      history.replaceState(null, "", url);
+    }
+
+    /** Vista por defecto: mapa en escritorio, lista en celular y tableta. */
+    const vistaPorDefecto = () => (matchMedia("(min-width: 1024px)").matches ? "mapa" : "lista");
+
+    function cambiarVista(modo: "lista" | "mapa") {
+      vista!.dataset.modo = modo;
+      botonesVista.forEach((boton) => boton.setAttribute("aria-pressed", String(boton.dataset.cambiarVista === modo)));
+      guardarEnUrl();
+    }
+
+    // Estado inicial desde la URL (p. ej. desde el buscador del inicio).
+    const parametros = new URLSearchParams(location.search);
+    const elegirSiExiste = (select: HTMLSelectElement, valor: string | null) => {
+      if (valor && [...select.options].some((opcion) => opcion.value === valor)) select.value = valor;
+    };
+    elegirSiExiste(zona, parametros.get("zona"));
+    elegirSiExiste(playa, parametros.get("playa"));
+    const serviciosUrl = parametros.getAll("servicio");
+    casillas.forEach((casilla) => (casilla.checked = serviciosUrl.includes(casilla.value)));
+    // La vista inicial ya la puso el script en línea; aquí se sincronizan los botones.
+    cambiarVista(vista.dataset.modo === "mapa" ? "mapa" : "lista");
+
+    // Eventos.
+    [zona, playa, ...casillas].forEach((control) => control.addEventListener("change", aplicar));
+    botonesVista.forEach((boton) =>
+      boton.addEventListener("click", () => cambiarVista(boton.dataset.cambiarVista as "lista" | "mapa")),
+    );
+    limpiar.forEach((boton) =>
+      boton.addEventListener("click", () => {
+        zona.value = "";
+        playa.value = "";
+        casillas.forEach((casilla) => (casilla.checked = false));
+        aplicar();
+      }),
+    );
+
+    // El panel de servicios se cierra al hacer clic fuera o con Escape.
+    document.addEventListener("click", (evento) => {
+      if (emergente.open && !emergente.contains(evento.target as Node)) emergente.open = false;
+    });
+    emergente.addEventListener("keydown", (evento) => {
+      if (evento.key === "Escape" && emergente.open) {
+        emergente.open = false;
+        emergente.querySelector("summary")?.focus();
+      }
+    });
+
+    // Elegir un pin en el mapa resalta su fila y la trae a la vista.
+    document.addEventListener("hoteles:pin-elegido", (evento) => {
+      const slug = (evento as CustomEvent<string>).detail;
+      vista.querySelectorAll<HTMLElement>("[data-fila-mapa]").forEach((fila) => {
+        const activa = fila.dataset.filaMapa === slug;
+        fila.toggleAttribute("data-activa", activa);
+        // En escritorio la lista está al lado del mapa: se trae la fila a la vista.
+        // En celular está debajo, y moverse haría perder el mapa de vista.
+        if (activa && vistaPorDefecto() === "mapa") fila.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    });
+
+    // Pasar el ratón por un pin resalta su fila.
+    document.addEventListener("hoteles:pin-resaltado", (evento) => {
+      const slug = (evento as CustomEvent<string | null>).detail;
+      vista.querySelectorAll<HTMLElement>("[data-fila-mapa]").forEach((fila) => {
+        fila.toggleAttribute("data-resaltada", fila.dataset.filaMapa === slug);
+      });
+    });
+
+    // Cuando el mapa termina de cargar, recibe los filtros actuales.
+    vista.addEventListener("mapa:listo", aplicar);
+    aplicar();
+  }
+</script>
+
+<style lang="scss">
+  .hoteles :global(.hoteles__encabezado) {
+    padding-block: espacio(7) espacio(5);
+  }
+
+  .hoteles__titulo {
+    margin: 0;
+    font-size: texto("titulo-1");
+  }
+
+  .hoteles__titulo-acento {
+    color: color("acento");
+  }
+
+  .hoteles__entrada {
+    margin: espacio(3) 0 0;
+    color: color("texto-secundario");
+    font-size: texto("grande");
+  }
+
+  .hoteles :global(.hoteles__resultados) {
+    padding-bottom: espacio(9);
+  }
+
+  // Número de resultados y filtros activos.
+  .hoteles__barra {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: espacio(2) espacio(4);
+    padding-block: espacio(5) espacio(4);
+  }
+
+  .hoteles__cantidad {
+    margin: 0;
+    color: color("primario");
+    font-family: $fuente-titulos;
+    font-size: texto("grande");
+    font-weight: 700;
+  }
+
+  .hoteles__fichas {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: espacio(2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .hoteles__fichas :global(.hoteles__ficha) {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 0 10px 0 12px;
+    border: 0;
+    border-radius: radio("pastilla");
+    background: color("primario");
+    color: color("superficie");
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    @include transicion(background-color);
+
+    @include con-puntero {
+      &:hover {
+        background: color("primario-hover");
+      }
+    }
+  }
+
+  .hoteles__limpiar {
+    padding: 6px 4px;
+    border: 0;
+    background: none;
+    color: color("primario");
+    font: inherit;
+    font-size: 13px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Vista de lista: cuadrícula de tarjetas
+  // ---------------------------------------------------------------------------
+  .hoteles__cuadricula {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: espacio(5);
+
+    @include hasta("escritorio-amplio") {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    @include hasta("escritorio") {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include hasta("tableta") {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Vista de mapa: filas a la izquierda, mapa del alto de la ventana a la derecha
+  // ---------------------------------------------------------------------------
+  .hoteles__con-mapa {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+    gap: espacio(5);
+
+    @include hasta("escritorio") {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .hoteles__filas {
+    display: grid;
+    gap: espacio(3);
+  }
+
+  // Alto de la barra de filtros (56 px de controles + 12 px arriba y abajo).
+  $alto-filtros: 80px;
+
+  .hoteles__mapa {
+    position: sticky;
+    top: calc(var(--alto-cabecera) + #{$alto-filtros} + #{espacio(4)});
+    height: calc(100vh - var(--alto-cabecera) - #{$alto-filtros} - 2 * #{espacio(4)});
+    height: calc(100dvh - var(--alto-cabecera) - #{$alto-filtros} - 2 * #{espacio(4)});
+
+    @include hasta("escritorio") {
+      position: relative;
+      top: 0;
+      order: -1;
+      height: min(70dvh, 560px);
+    }
+
+    // Celular: mapa más bajo para que se vea la lista debajo.
+    @include hasta("tableta") {
+      height: min(56svh, 420px);
+    }
+  }
+
+  // Solo se ve el bloque de la vista elegida.
+  .hoteles[data-modo="lista"] [data-solo-vista="mapa"],
+  .hoteles[data-modo="mapa"] [data-solo-vista="lista"],
+  .hoteles[data-sin-resultados-activo] [data-solo-vista] {
+    display: none;
+  }
+
+  // Sin resultados.
+  .hoteles__vacio {
+    display: grid;
+    justify-items: start;
+    gap: espacio(3);
+    padding: espacio(7);
+    border-radius: radio("grande");
+    background: rgba(255, 255, 255, 0.6);
+
+    h2 {
+      margin: 0;
+      font-size: texto("titulo-3");
+    }
+
+    p {
+      margin: 0;
+      color: color("texto-secundario");
+    }
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .hoteles__boton-limpiar {
+    display: inline-flex;
+    align-items: center;
+    min-height: $area-tactil-minima;
+    padding: 0 espacio(5);
+    border: 0;
+    border-radius: radio("pastilla");
+    background: color("primario");
+    color: color("superficie");
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    @include transicion(background-color);
+
+    @include con-puntero {
+      &:hover {
+        background: color("primario-hover");
+      }
+    }
+  }
+</style>

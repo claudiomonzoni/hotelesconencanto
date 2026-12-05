@@ -1,0 +1,480 @@
+---
+/**
+ * Galería de la ficha de hotel
+ * -----------------------------------------------------------------------------
+ * Diseño del prototipo de Open Design:
+ *   - Mosaico: foto principal grande y hasta cuatro más a la derecha
+ *     (2fr 1fr 1fr × 2 filas). Se adapta si el hotel tiene menos fotos; en
+ *     celular queda la principal arriba y dos abajo.
+ *   - Botón "Ver las N fotos" sobre la principal.
+ *   - Visor a pantalla completa (<dialog>): carril horizontal con todas las
+ *     fotos, botones anterior/siguiente, contador y teclas ← →.
+ *
+ * Sin fotos muestra un aviso de "Fotos próximamente".
+ */
+import Icono from "../ui/Icono.astro";
+import ImagenAdaptable from "../ui/ImagenAdaptable.astro";
+import type { FotoHotel } from "../../datos/hoteles";
+import { idiomaDePagina } from "../../i18n/idiomas";
+import { traductor } from "../../i18n/traducir";
+
+interface Props {
+  nombreHotel: string;
+  fotos: FotoHotel[];
+}
+
+const { nombreHotel, fotos } = Astro.props;
+const t = traductor(idiomaDePagina(Astro.currentLocale));
+const mosaico = fotos.slice(0, 5);
+const total = fotos.length;
+const tituloVisor = t("ficha.fotosDe").replace("{hotel}", nombreHotel);
+---
+
+{
+  total === 0 ? (
+    <div class="galeria-ficha galeria-ficha--vacia">
+      <Icono nombre="foto" tamano={32} />
+      <span>{t("ficha.sinFotos")}</span>
+    </div>
+  ) : (
+    <div class:list={["galeria-ficha", `galeria-ficha--${mosaico.length}`]} data-galeria>
+      {mosaico.map((foto, indice) => (
+        <button
+          type="button"
+          class:list={["galeria-ficha__foto", `galeria-ficha__foto--${indice + 1}`]}
+          data-abrir-foto={indice}
+          aria-label={t("ficha.fotoNumero")
+            .replace("{i}", String(indice + 1))
+            .replace("{total}", String(total))}
+          aria-haspopup="dialog"
+        >
+          <ImagenAdaptable
+            imagen={foto.imagen}
+            alt={foto.alt}
+            tamanos={indice === 0 ? "(max-width: 767px) 100vw, 50vw" : "(max-width: 767px) 50vw, 25vw"}
+            prioridad={indice === 0}
+          />
+          {indice === 0 && total > 1 && (
+            <span class="galeria-ficha__todas">
+              <Icono nombre="foto" tamano={18} />
+              {t("ficha.verFotos").replace("{cantidad}", String(total))}
+            </span>
+          )}
+        </button>
+      ))}
+    </div>
+  )
+}
+
+{
+  total > 0 && (
+    <dialog class="visor-fotos" aria-labelledby="visor-fotos-titulo" data-visor-fotos>
+      <div class="visor-fotos__cabeza">
+        <h2 class="visor-fotos__titulo" id="visor-fotos-titulo">
+          {tituloVisor}
+        </h2>
+        <span class="visor-fotos__contador" data-contador-fotos aria-live="polite">
+          1 / {total}
+        </span>
+        <button type="button" class="visor-fotos__boton" data-cerrar-visor aria-label={t("ficha.cerrar")}>
+          <Icono nombre="cerrar" tamano={22} />
+        </button>
+      </div>
+      <div class="visor-fotos__cuerpo">
+        <button
+          type="button"
+          class="visor-fotos__boton visor-fotos__boton--anterior"
+          data-mover-foto="-1"
+          aria-label={t("ficha.fotoAnterior")}
+        >
+          <Icono nombre="chevron-izquierda" tamano={24} />
+        </button>
+        <div class="visor-fotos__carril" data-carril-fotos tabindex="-1">
+          {fotos.map((foto) => (
+            <figure class="visor-fotos__diapositiva">
+              <ImagenAdaptable imagen={foto.imagen} alt={foto.alt} tamanos="(max-width: 767px) 82vw, 1040px" />
+            </figure>
+          ))}
+        </div>
+        <button
+          type="button"
+          class="visor-fotos__boton visor-fotos__boton--siguiente"
+          data-mover-foto="1"
+          aria-label={t("ficha.fotoSiguiente")}
+        >
+          <Icono nombre="chevron-derecha" tamano={24} />
+        </button>
+      </div>
+    </dialog>
+  )
+}
+
+<script>
+  const visor = document.querySelector<HTMLDialogElement>("[data-visor-fotos]");
+  const carril = visor?.querySelector<HTMLElement>("[data-carril-fotos]");
+  const contador = visor?.querySelector<HTMLElement>("[data-contador-fotos]");
+
+  if (visor && carril && contador) {
+    const diapositivas = [...carril.children] as HTMLElement[];
+    const anterior = visor.querySelector<HTMLButtonElement>('[data-mover-foto="-1"]');
+    const siguiente = visor.querySelector<HTMLButtonElement>('[data-mover-foto="1"]');
+    let origen: HTMLElement | null = null;
+
+    /** Índice de la foto que está centrada en el carril. */
+    const fotoActual = () => {
+      const centro = carril.scrollLeft + carril.clientWidth / 2;
+      let mejor = 0;
+      diapositivas.forEach((diapositiva, indice) => {
+        const medio = diapositiva.offsetLeft + diapositiva.offsetWidth / 2;
+        const mejorMedio = diapositivas[mejor].offsetLeft + diapositivas[mejor].offsetWidth / 2;
+        if (Math.abs(medio - centro) < Math.abs(mejorMedio - centro)) mejor = indice;
+      });
+      return mejor;
+    };
+
+    const actualizar = () => {
+      const indice = fotoActual();
+      contador.textContent = `${indice + 1} / ${diapositivas.length}`;
+      if (anterior) anterior.disabled = indice === 0;
+      if (siguiente) siguiente.disabled = indice === diapositivas.length - 1;
+    };
+
+    const irA = (indice: number, suave = true) => {
+      const destino = diapositivas[Math.max(0, Math.min(diapositivas.length - 1, indice))];
+      carril.scrollTo({
+        left: destino.offsetLeft - (carril.clientWidth - destino.offsetWidth) / 2,
+        behavior: suave ? "smooth" : "instant",
+      });
+    };
+
+    document.querySelectorAll<HTMLButtonElement>("[data-abrir-foto]").forEach((boton) => {
+      boton.addEventListener("click", () => {
+        origen = boton;
+        visor.showModal();
+        irA(Number(boton.dataset.abrirFoto), false);
+        actualizar();
+        carril.focus({ preventScroll: true });
+      });
+    });
+
+    visor.querySelectorAll<HTMLButtonElement>("[data-mover-foto]").forEach((boton) => {
+      boton.addEventListener("click", () => irA(fotoActual() + Number(boton.dataset.moverFoto)));
+    });
+
+    visor.querySelector("[data-cerrar-visor]")?.addEventListener("click", () => visor.close());
+    visor.addEventListener("close", () => origen?.focus());
+
+    // Clic en el fondo (fuera de la foto y los botones) cierra el visor.
+    visor.addEventListener("click", (evento) => {
+      const objetivo = evento.target as HTMLElement;
+      if (objetivo === visor || objetivo.classList.contains("visor-fotos__cuerpo") || objetivo === carril) {
+        visor.close();
+      }
+    });
+
+    visor.addEventListener("keydown", (evento) => {
+      if (evento.key !== "ArrowRight" && evento.key !== "ArrowLeft") return;
+      evento.preventDefault();
+      irA(fotoActual() + (evento.key === "ArrowRight" ? 1 : -1));
+    });
+
+    let pendiente = 0;
+    carril.addEventListener("scroll", () => {
+      cancelAnimationFrame(pendiente);
+      pendiente = requestAnimationFrame(actualizar);
+    });
+  }
+</script>
+
+<style lang="scss">
+  // ---------------------------------------------------------------------------
+  // Mosaico
+  // ---------------------------------------------------------------------------
+  .galeria-ficha {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: espacio(2);
+    height: clamp(280px, 38vw, 480px);
+    overflow: hidden;
+    border-radius: radio("grande");
+
+    @include hasta("tableta") {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 2fr 1fr;
+      height: clamp(300px, 90vw, 420px);
+    }
+  }
+
+  .galeria-ficha__foto {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    background: color("arena");
+    cursor: zoom-in;
+
+    :global(img) {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      @include transicion(scale);
+    }
+
+    @include con-puntero {
+      &:hover :global(img) {
+        scale: 1.03;
+      }
+    }
+
+    &:focus-visible {
+      outline: 3px solid color("acento");
+      outline-offset: -3px;
+    }
+  }
+
+  // Foto principal: columna izquierda completa (arriba en celular).
+  .galeria-ficha__foto--1 {
+    grid-row: 1 / 3;
+
+    @include hasta("tableta") {
+      grid-column: 1 / 3;
+      grid-row: 1;
+    }
+  }
+
+  // En celular solo caben la principal y dos más.
+  .galeria-ficha__foto--4,
+  .galeria-ficha__foto--5 {
+    @include hasta("tableta") {
+      display: none;
+    }
+  }
+
+  // Menos de cinco fotos: el mosaico se reparte para no dejar huecos.
+  .galeria-ficha--1 {
+    grid-template-columns: 1fr;
+
+    .galeria-ficha__foto--1 {
+      grid-column: 1;
+    }
+
+    @include hasta("tableta") {
+      grid-template-rows: 1fr;
+    }
+  }
+
+  .galeria-ficha--2 {
+    grid-template-columns: 2fr 1fr;
+
+    .galeria-ficha__foto--2 {
+      grid-row: 1 / 3;
+
+      @include hasta("tableta") {
+        grid-column: 1 / 3;
+        grid-row: 2;
+      }
+    }
+  }
+
+  .galeria-ficha--3 {
+    grid-template-columns: 2fr 1fr;
+  }
+
+  .galeria-ficha--4 .galeria-ficha__foto--4 {
+    grid-column: 2 / 4;
+  }
+
+  .galeria-ficha__todas {
+    position: absolute;
+    right: espacio(2);
+    bottom: espacio(2);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: espacio(2) 14px;
+    border-radius: radio("pastilla");
+    background: color("superficie");
+    color: color("texto");
+    font-size: texto("pequeno");
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(10, 30, 70, 0.18);
+
+    :global(svg) {
+      color: color("primario");
+    }
+  }
+
+  .galeria-ficha--vacia {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: espacio(2);
+    height: clamp(200px, 24vw, 280px);
+    background: color("arena");
+    color: color("texto-secundario");
+    font-weight: 600;
+
+    :global(svg) {
+      color: color("primario");
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Visor a pantalla completa
+  // ---------------------------------------------------------------------------
+  .visor-fotos {
+    --ancho-diapositiva: min(1040px, 100vw - 160px, (100dvh - 200px) * 1.5);
+
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    background: transparent;
+    color: color("superficie");
+
+    &[open] {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      animation: aparecer-visor 220ms $curva-salida;
+    }
+
+    &::backdrop {
+      background: rgba(10, 30, 70, 0.82);
+      backdrop-filter: blur(16px) saturate(1.1);
+    }
+
+    @include hasta("tableta") {
+      --ancho-diapositiva: 82vw;
+    }
+  }
+
+  @keyframes aparecer-visor {
+    from {
+      opacity: 0;
+    }
+  }
+
+  .visor-fotos__cabeza {
+    display: flex;
+    align-items: center;
+    gap: espacio(4);
+    padding: espacio(4) espacio(5);
+  }
+
+  .visor-fotos__titulo {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: inherit;
+    font-size: texto("grande");
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .visor-fotos__contador {
+    font-size: texto("pequeno");
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .visor-fotos__cuerpo {
+    position: relative;
+    display: grid;
+    align-items: center;
+    min-height: 0;
+  }
+
+  .visor-fotos__carril {
+    display: flex;
+    align-items: center;
+    gap: espacio(5);
+    height: 100%;
+    padding-inline: calc((100vw - var(--ancho-diapositiva)) / 2);
+    padding-bottom: espacio(6);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    &:focus-visible {
+      outline: none;
+    }
+
+    @include hasta("tableta") {
+      gap: espacio(3);
+    }
+  }
+
+  .visor-fotos__diapositiva {
+    flex: none;
+    width: var(--ancho-diapositiva);
+    margin: 0;
+    scroll-snap-align: center;
+
+    :global(img) {
+      display: block;
+      width: 100%;
+      max-height: calc(100dvh - 200px);
+      object-fit: contain;
+      border-radius: radio("mediano");
+    }
+  }
+
+  .visor-fotos__boton {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    border-radius: radio("pastilla");
+    background: rgba(255, 255, 255, 0.14);
+    color: inherit;
+    cursor: pointer;
+    @include transicion(background-color, opacity);
+
+    @include con-puntero {
+      &:hover:not(:disabled) {
+        background: rgba(255, 255, 255, 0.26);
+      }
+    }
+
+    &:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+  }
+
+  .visor-fotos__boton--anterior,
+  .visor-fotos__boton--siguiente {
+    position: absolute;
+    z-index: 1;
+    top: calc(50% - 24px - #{espacio(3)});
+
+    @include hasta("tableta") {
+      display: none;
+    }
+  }
+
+  .visor-fotos__boton--anterior {
+    left: espacio(5);
+  }
+
+  .visor-fotos__boton--siguiente {
+    right: espacio(5);
+  }
+</style>

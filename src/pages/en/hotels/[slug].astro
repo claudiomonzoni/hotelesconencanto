@@ -1,0 +1,51 @@
+---
+/**
+ * Ficha de un hotel en inglés (/en/hotels/<slug>/). Ruta registrada en
+ * src/i18n/rutas.ts como detalle de la sección "hoteles".
+ * Se genera una página por hotel de Keystatic. El contenido vive en
+ * VistaFichaHotel; aquí se arman el SEO y los datos estructurados (Hotel).
+ */
+import type { GetStaticPaths } from "astro";
+import { getImage } from "astro:assets";
+import LayoutBase from "../../../layouts/LayoutBase.astro";
+import VistaFichaHotel from "../../../components/vistas/VistaFichaHotel.astro";
+import { datosEstructuradosHotel, leerHoteles, type Hotel } from "../../../datos/hoteles";
+import { leerOfertas, ofertasDeHotel } from "../../../datos/ofertas";
+import { idiomaDePagina } from "../../../i18n/idiomas";
+import { rutaDe } from "../../../i18n/rutas";
+import { traductor } from "../../../i18n/traducir";
+
+export const getStaticPaths = (async () => {
+  const hoteles = await leerHoteles("en");
+  return hoteles.map((hotel) => ({ params: { slug: hotel.slug }, props: { hotel } }));
+}) satisfies GetStaticPaths;
+
+const { hotel } = Astro.props as { hotel: Hotel };
+const idioma = idiomaDePagina(Astro.currentLocale);
+const t = traductor(idioma);
+const urlFicha = new URL(rutaDe("hoteles", idioma, { detalle: hotel.slug }), Astro.site).href;
+const ofertas = ofertasDeHotel(await leerOfertas(idioma), hotel.slug);
+
+// Fotos en URL absoluta (1200 px, JPG) para el JSON-LD.
+const fotosAbsolutas = await Promise.all(
+  hotel.fotos.slice(0, 6).map(async (foto) => {
+    const imagen = await getImage({ src: foto.imagen, width: 1200, format: "jpg" });
+    return new URL(imagen.src, Astro.site).href;
+  }),
+);
+---
+
+<LayoutBase
+  titulo={t("ficha.tituloSeo").replace("{hotel}", hotel.nombre)}
+  descripcion={t("ficha.descripcionSeo").replace("{resumen}", hotel.resumen)}
+  imagen={hotel.fotos[0]?.imagen}
+  altImagen={hotel.fotos[0]?.alt}
+  tipoPagina="WebPage"
+  migas={[
+    { nombre: t("navegacion.hoteles"), ruta: rutaDe("hoteles", idioma) },
+    { nombre: hotel.nombre, ruta: rutaDe("hoteles", idioma, { detalle: hotel.slug }) },
+  ]}
+  datosEstructurados={datosEstructuradosHotel(hotel, urlFicha, fotosAbsolutas, (servicio) => t(`servicio.${servicio}`))}
+>
+  <VistaFichaHotel hotel={hotel} ofertas={ofertas} />
+</LayoutBase>

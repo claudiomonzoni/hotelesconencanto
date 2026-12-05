@@ -33,7 +33,15 @@ servicios:
 - wifi-habitaciones
 - wifi-areas-comunes
 - alberca
-fotos: []
+fotos:
+  - imagen: ../../../assets/hoteles/manglar-zihuatanejo/h-manglar-1.webp
+    textoAlternativo: "Manglar Zihuatanejo, hotel en Zihuatanejo (foto 1 de 4)"
+  - imagen: ../../../assets/hoteles/manglar-zihuatanejo/h-manglar-2.webp
+    textoAlternativo: "Manglar Zihuatanejo, hotel en Zihuatanejo (foto 2 de 4)"
+  - imagen: ../../../assets/hoteles/manglar-zihuatanejo/h-manglar-3.webp
+    textoAlternativo: "Manglar Zihuatanejo, hotel en Zihuatanejo (foto 3 de 4)"
+  - imagen: ../../../assets/hoteles/manglar-zihuatanejo/h-manglar.webp
+    textoAlternativo: "Manglar Zihuatanejo, hotel en Zihuatanejo (foto 4 de 4)"
 es:
   resumen: A cinco cuadras de Playa Principal, con alberca y habitaciones con cocineta.
 en:

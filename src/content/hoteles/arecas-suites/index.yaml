@@ -31,7 +31,21 @@ servicios:
 - alberca
 - estacionamiento
 - servicio-medico
-fotos: []
+fotos:
+  - imagen: ../../../assets/hoteles/arecas-suites/arecas-suites2.2946367d_2m4U8j.webp
+    textoAlternativo: "Arecas Suites, hotel en Zihuatanejo (foto 1 de 7)"
+  - imagen: ../../../assets/hoteles/arecas-suites/arecas-suites3.8365eba2_1fBy1g.webp
+    textoAlternativo: "Arecas Suites, hotel en Zihuatanejo (foto 2 de 7)"
+  - imagen: ../../../assets/hoteles/arecas-suites/arecas-suites4.6f4ae463_P163W.webp
+    textoAlternativo: "Arecas Suites, hotel en Zihuatanejo (foto 3 de 7)"
+  - imagen: ../../../assets/hoteles/arecas-suites/arecas-suites5.9fa874a2_ZlOF6p.webp
+    textoAlternativo: "Arecas Suites, hotel en Zihuatanejo (foto 4 de 7)"
+  - imagen: ../../../assets/hoteles/arecas-suites/arecas-suites6.54e63bb3_Z1NMEvu.webp
+    textoAlternativo: "Arecas Suites, hotel en Zihuatanejo (foto 5 de 7)"
+  - imagen: ../../../assets/hoteles/arecas-suites/arecas-suites8.82b29bb5_Z2tQqeT.webp
+    textoAlternativo: "Arecas Suites, hotel en Zihuatanejo (foto 6 de 7)"
+  - imagen: ../../../assets/hoteles/arecas-suites/arecas-suites9.6762f7cf_U9kDd.webp
+    textoAlternativo: "Arecas Suites, hotel en Zihuatanejo (foto 7 de 7)"
 es:
   resumen: Suites con cocineta y alberca, cerca de Playa La Ropa.
 en:

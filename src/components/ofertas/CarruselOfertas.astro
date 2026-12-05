@@ -1,0 +1,245 @@
+---
+/**
+ * Carrusel de ofertas de la portada (#ofertas)
+ * -----------------------------------------------------------------------------
+ * Diseño del prototipo: título "Ofertas de temporada", subtítulo, enlace "Ver
+ * todas las ofertas" y botones redondos anterior/siguiente; debajo, un carril
+ * horizontal que llega al borde de la pantalla y arranca alineado con el
+ * contenido. Se desliza con el dedo, la rueda o los botones.
+ *
+ * Si no hay ofertas vigentes, la sección se queda con un aviso en lugar del
+ * carril (no desaparece de la portada).
+ */
+import Contenedor from "../ui/Contenedor.astro";
+import Icono from "../ui/Icono.astro";
+import TarjetaOferta from "./TarjetaOferta.astro";
+import type { Oferta } from "../../datos/ofertas";
+import { idiomaDePagina } from "../../i18n/idiomas";
+import { rutaDe } from "../../i18n/rutas";
+import { traductor } from "../../i18n/traducir";
+
+interface Props {
+  ofertas: Oferta[];
+}
+
+const { ofertas } = Astro.props;
+const idioma = idiomaDePagina(Astro.currentLocale);
+const t = traductor(idioma);
+---
+
+{
+  (
+    <section id="ofertas" class="carrusel-ofertas" aria-labelledby="titulo-ofertas" aria-roledescription="carousel" data-carrusel>
+      <Contenedor class="carrusel-ofertas__cabeza">
+        <div class="carrusel-ofertas__texto" data-revelar>
+          <h2 id="titulo-ofertas">{t("ofertas.titulo")}</h2>
+          <p>{t("ofertas.subtitulo")}</p>
+          <a href={rutaDe("ofertas", idioma)}>
+            {t("ofertas.verTodas")}
+            <Icono nombre="flecha-derecha" tamano={16} />
+          </a>
+        </div>
+        <div class="carrusel-ofertas__botones" data-botones hidden>
+          <button type="button" data-direccion="-1" aria-controls="carril-ofertas" aria-label={t("ofertas.anteriores")}>
+            <Icono nombre="flecha-izquierda" tamano={22} />
+          </button>
+          <button type="button" data-direccion="1" aria-controls="carril-ofertas" aria-label={t("ofertas.siguientes")}>
+            <Icono nombre="flecha-derecha" tamano={22} />
+          </button>
+        </div>
+      </Contenedor>
+
+      {ofertas.length > 0 ? (
+        <div class="carrusel-ofertas__carril" id="carril-ofertas" data-carril>
+          {ofertas.map((oferta) => (
+            <TarjetaOferta oferta={oferta} class="carrusel-ofertas__tarjeta" tamanos="(min-width: 1024px) 380px, 300px" />
+          ))}
+        </div>
+      ) : (
+        <Contenedor>
+          <p class="carrusel-ofertas__vacio">
+            <Icono nombre="etiqueta" tamano={24} />
+            {t("ofertas.vacio")}
+          </p>
+        </Contenedor>
+      )}
+    </section>
+  )
+}
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-carrusel]").forEach((carrusel) => {
+    const carril = carrusel.querySelector<HTMLElement>("[data-carril]");
+    if (!carril) return; // Sin ofertas: no hay carril que mover.
+    const contenedorBotones = carrusel.querySelector<HTMLElement>("[data-botones]")!;
+    const botones = [...contenedorBotones.querySelectorAll<HTMLButtonElement>("[data-direccion]")];
+
+    // Activa o desactiva los botones según la posición; si todo cabe, se ocultan.
+    const actualizar = () => {
+      const maximo = carril.scrollWidth - carril.clientWidth;
+      contenedorBotones.hidden = maximo <= 4;
+      botones.forEach((boton) => {
+        boton.disabled = boton.dataset.direccion === "-1" ? carril.scrollLeft <= 4 : carril.scrollLeft >= maximo - 4;
+      });
+    };
+
+    // Avanza una tarjeta (ancho + separación) por clic.
+    botones.forEach((boton) =>
+      boton.addEventListener("click", () => {
+        const tarjeta = carril.firstElementChild as HTMLElement | null;
+        const paso = tarjeta ? tarjeta.offsetWidth + parseFloat(getComputedStyle(carril).columnGap || "24") : carril.clientWidth;
+        carril.scrollBy({ left: paso * Number(boton.dataset.direccion) });
+      }),
+    );
+
+    carril.addEventListener("scroll", actualizar, { passive: true });
+    new ResizeObserver(actualizar).observe(carril);
+    actualizar();
+  });
+</script>
+
+<style lang="scss">
+  .carrusel-ofertas {
+    padding-block: espacio(9);
+
+    @include hasta("escritorio") {
+      padding-block: espacio(8);
+    }
+  }
+
+  .carrusel-ofertas :global(.carrusel-ofertas__cabeza) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: espacio(5);
+    margin-bottom: espacio(6);
+  }
+
+  .carrusel-ofertas__texto {
+    display: grid;
+    gap: espacio(2);
+    max-width: 640px;
+
+    h2 {
+      font-size: texto("titulo-2");
+    }
+
+    p {
+      color: color("texto-secundario");
+      font-size: texto("grande");
+    }
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      justify-self: start;
+      color: color("primario");
+      font-weight: 600;
+      text-decoration: none;
+      @include foco-visible;
+
+      @include con-puntero {
+        &:hover {
+          text-decoration: underline;
+          text-underline-offset: 3px;
+        }
+      }
+    }
+  }
+
+  .carrusel-ofertas__botones {
+    display: flex;
+    gap: espacio(3);
+
+    &[hidden] {
+      display: none;
+    }
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      border: 0;
+      border-radius: radio("pastilla");
+      background: color("primario");
+      color: color("superficie");
+      cursor: pointer;
+      @include transicion(background-color, opacity);
+      @include foco-visible;
+
+      &:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+      }
+
+      @include con-puntero {
+        &:not(:disabled):hover {
+          background: color("primario-hover");
+        }
+      }
+    }
+
+    // En celular se desliza con el dedo: los botones sobran.
+    @include hasta("tableta") {
+      display: none !important;
+    }
+  }
+
+  .carrusel-ofertas__vacio {
+    display: flex;
+    align-items: center;
+    gap: espacio(3);
+    color: color("texto-secundario");
+    font-size: texto("grande");
+
+    :global(svg) {
+      flex: none;
+      color: color("acento-texto");
+    }
+  }
+
+  // Carril a todo el ancho de la pantalla; la primera tarjeta arranca alineada
+  // con el contenido (mismo margen que el Contenedor).
+  .carrusel-ofertas__carril {
+    --relleno-carril: max(#{espacio(4)}, calc((100% - var(--ancho-contenido)) / 2));
+
+    display: flex;
+    gap: espacio(5);
+    padding-inline: var(--relleno-carril);
+    padding-bottom: espacio(2);
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-padding-inline: var(--relleno-carril);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+
+    @include desde("tableta") {
+      --relleno-carril: max(#{espacio(5)}, calc((100% - var(--ancho-contenido)) / 2));
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      scroll-behavior: auto;
+    }
+  }
+
+  .carrusel-ofertas__carril :global(.carrusel-ofertas__tarjeta) {
+    flex: none;
+    width: clamp(272px, 27vw, 380px);
+    scroll-snap-align: start;
+  }
+
+  // Margen final para que la última tarjeta no quede pegada al borde.
+  .carrusel-ofertas__carril::after {
+    content: "";
+    flex: none;
+    width: 1px;
+  }
+</style>

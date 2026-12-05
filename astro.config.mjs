@@ -28,6 +28,10 @@ export default defineConfig({
   // posicionamiento ganado). Netlify las recibe en su archivo _redirects.
   redirects: redireccionesSitioAnterior(),
 
+  // Imágenes remotas que Astro puede optimizar: las del calendario oficial de
+  // eventos de Ixtapa Zihuatanejo (CDN de Elfsight).
+  image: { domains: ["files.elfsightcdn.com"] },
+
   // React solo lo usa el panel de Keystatic.
   integrations: [react(), mdx(), keystatic()],
 
@@ -79,6 +83,11 @@ export default defineConfig({
   },
 
   vite: {
+    // Leaflet se importa de forma diferida (solo cuando el mapa se ve); se
+    // preempaqueta para que el servidor de desarrollo no lo invalide al vuelo.
+    optimizeDeps: {
+      include: ["leaflet"],
+    },
     css: {
       preprocessorOptions: {
         scss: {

@@ -25,7 +25,29 @@ servicios:
 - tv-lobby
 - telefono-lobby
 - agua-caliente
-fotos: []
+fotos:
+  - imagen: ../../../assets/hoteles/rosimar/Rosimar-9.jpg
+    textoAlternativo: "Rosimar, hotel en Zihuatanejo (foto 1 de 11)"
+  - imagen: ../../../assets/hoteles/rosimar/Rosimar-19.jpg
+    textoAlternativo: "Rosimar, hotel en Zihuatanejo (foto 2 de 11)"
+  - imagen: ../../../assets/hoteles/rosimar/Rosimar-22.jpg
+    textoAlternativo: "Rosimar, hotel en Zihuatanejo (foto 3 de 11)"
+  - imagen: ../../../assets/hoteles/rosimar/Rosimar-25.jpg
+    textoAlternativo: "Rosimar, hotel en Zihuatanejo (foto 4 de 11)"
+  - imagen: ../../../assets/hoteles/rosimar/Rosimar-27.jpg
+    textoAlternativo: "Rosimar, hotel en Zihuatanejo (foto 5 de 11)"
+  - imagen: ../../../assets/hoteles/rosimar/Rosimar-28.jpg
+    textoAlternativo: "Rosimar, hotel en Zihuatanejo (foto 6 de 11)"
+  - imagen: ../../../assets/hoteles/rosimar/Rosimar-29.jpg
+    textoAlternativo: "Rosimar, hotel en Zihuatanejo (foto 7 de 11)"
+  - imagen: ../../../assets/hoteles/rosimar/Rosimar-30.jpg
+    textoAlternativo: "Rosimar, hotel en Zihuatanejo (foto 8 de 11)"
+  - imagen: ../../../assets/hoteles/rosimar/Rosimar-31.jpg
+    textoAlternativo: "Rosimar, hotel en Zihuatanejo (foto 9 de 11)"
+  - imagen: ../../../assets/hoteles/rosimar/Rosimar-32.jpg
+    textoAlternativo: "Rosimar, hotel en Zihuatanejo (foto 10 de 11)"
+  - imagen: ../../../assets/hoteles/rosimar/Rosimar-35.jpg
+    textoAlternativo: "Rosimar, hotel en Zihuatanejo (foto 11 de 11)"
 es:
   resumen: Hotel económico de 15 habitaciones en el centro, cerca de la playa.
 en:

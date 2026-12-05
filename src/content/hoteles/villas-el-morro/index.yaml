@@ -36,7 +36,15 @@ servicios:
 - wifi-areas-comunes
 - alberca
 - estacionamiento
-fotos: []
+fotos:
+  - imagen: ../../../assets/hoteles/villas-el-morro/villas-el-morro.jpg
+    textoAlternativo: "Villas El Morro, hotel en Zihuatanejo (foto 1 de 4)"
+  - imagen: ../../../assets/hoteles/villas-el-morro/villas-el-morro2.jpg
+    textoAlternativo: "Villas El Morro, hotel en Zihuatanejo (foto 2 de 4)"
+  - imagen: ../../../assets/hoteles/villas-el-morro/villas-el-morro3.jpg
+    textoAlternativo: "Villas El Morro, hotel en Zihuatanejo (foto 3 de 4)"
+  - imagen: ../../../assets/hoteles/villas-el-morro/villas-el-morro4.jpg
+    textoAlternativo: "Villas El Morro, hotel en Zihuatanejo (foto 4 de 4)"
 es:
   resumen: Habitaciones, suites y villas con vista panorámica a la bahía.
 en:

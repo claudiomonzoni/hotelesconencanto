@@ -1,0 +1,284 @@
+---
+/**
+ * "Lo que pasa en el destino" (portada, #eventos)
+ * -----------------------------------------------------------------------------
+ * Los 5 próximos eventos del calendario oficial de Ixtapa Zihuatanejo (ver
+ * src/datos/eventos.ts), en una sola lista por fecha: imagen pequeña, fecha
+ * grande en naranja con mes y año, título, descripción y lugar. Los eventos no
+ * enlazan a ninguna página; la fuente se cita bajo el subtítulo. Sin eventos
+ * próximos muestra un aviso. La navegación principal enlaza a esta sección.
+ */
+import { Image } from "astro:assets";
+import Icono from "../ui/Icono.astro";
+import Seccion from "../ui/Seccion.astro";
+import ilustracion from "../../assets/home/ilustracion-zihuatanejo.png";
+import { calendariosOficiales, type EventoDestino } from "../../datos/eventos";
+import { datosIdiomas, idiomaDePagina } from "../../i18n/idiomas";
+import { traductor } from "../../i18n/traducir";
+
+interface Props {
+  eventos: EventoDestino[];
+}
+
+const { eventos } = Astro.props;
+const idioma = idiomaDePagina(Astro.currentLocale);
+const t = traductor(idioma);
+const codigo = datosIdiomas[idioma].codigo;
+
+/** Fecha AAAA-MM-DD como Date local (sin desfase de zona horaria). */
+const comoFecha = (valor: string) => {
+  const [anio, mes, dia] = valor.split("-").map(Number);
+  return new Date(anio, mes - 1, dia);
+};
+const nombreMes = (fecha: Date) => new Intl.DateTimeFormat(codigo, { month: "long" }).format(fecha);
+
+/**
+ * Día grande y línea de mes con año de un evento:
+ *   - un día:            "13"     · "diciembre 2026"
+ *   - mismo mes:         "04–06"  · "diciembre 2026"
+ *   - cambia de mes:     "28"     · "febrero – 1 marzo 2027"
+ *   - cambia de año:     "15"     · "diciembre 2026 – 20 marzo 2027"
+ */
+function fechaVisible(evento: EventoDestino) {
+  const inicio = comoFecha(evento.fecha);
+  const fin = evento.fechaFin ? comoFecha(evento.fechaFin) : null;
+  const dosDigitos = (fecha: Date) => String(fecha.getDate()).padStart(2, "0");
+  const anioInicio = inicio.getFullYear();
+  if (!fin) return { dia: dosDigitos(inicio), mes: `${nombreMes(inicio)} ${anioInicio}` };
+
+  const anioFin = fin.getFullYear();
+  if (anioInicio === anioFin && inicio.getMonth() === fin.getMonth()) {
+    return { dia: `${dosDigitos(inicio)}–${dosDigitos(fin)}`, mes: `${nombreMes(inicio)} ${anioInicio}` };
+  }
+  const desde = anioInicio === anioFin ? nombreMes(inicio) : `${nombreMes(inicio)} ${anioInicio}`;
+  return { dia: dosDigitos(inicio), mes: `${desde} – ${fin.getDate()} ${nombreMes(fin)} ${anioFin}` };
+}
+
+/** Fondos decorativos para eventos sin imagen (se alternan). */
+const fondos = ["ilustracion", "olas", "menta"] as const;
+---
+
+<Seccion id="eventos" titulo="titulo-eventos">
+  <div class="eventos">
+    <div class="eventos__encabezado" data-revelar>
+      <h2 class="eventos__titulo" id="titulo-eventos">
+        <span class="eventos__acento">{t("inicio.eventosTituloA")}</span>{` ${t("inicio.eventosTituloB")}`}
+      </h2>
+      <p class="eventos__subtitulo">{t("inicio.eventosSubtitulo")}</p>
+      <a class="eventos__fuente" href={calendariosOficiales[idioma].pagina} target="_blank" rel="noopener">
+        {t("inicio.eventosFuente")}
+        <Icono nombre="flecha-diagonal" tamano={16} />
+      </a>
+    </div>
+
+    {
+      eventos.length > 0 ? (
+        <ul class="eventos__lista">
+          {eventos.map((evento, indice) => {
+            const { dia, mes } = fechaVisible(evento);
+            const fondo = fondos[indice % fondos.length];
+            return (
+              <li class="evento" data-revelar>
+                <span class:list={["evento__miniatura", `evento__miniatura--${fondo}`]} aria-hidden="true">
+                  {evento.imagen ? (
+                    <Image src={evento.imagen} alt="" width={176} height={176} fit="cover" loading="lazy" />
+                  ) : (
+                    fondo === "ilustracion" && <Image src={ilustracion} alt="" width={176} loading="lazy" />
+                  )}
+                </span>
+                <p class="evento__fecha">
+                  <time datetime={evento.fechaFin ? `${evento.fecha}/${evento.fechaFin}` : evento.fecha}>
+                    <b>{dia}</b>
+                    <span>{mes}</span>
+                  </time>
+                </p>
+                <div class="evento__cuerpo">
+                  <h3 class="evento__titulo">{evento.titulo}</h3>
+                  {evento.descripcion && <p>{evento.descripcion}</p>}
+                </div>
+                <p class="evento__lugar">{evento.lugar || t("inicio.eventosLugarPendiente")}</p>
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
+        <p class="eventos__vacio" data-revelar>
+          <Icono nombre="calendario" tamano={24} />
+          {t("inicio.eventosVacio")}
+        </p>
+      )
+    }
+  </div>
+</Seccion>
+
+<style lang="scss">
+  .eventos {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    align-items: start;
+    gap: espacio(8);
+
+    @include hasta("escritorio") {
+      grid-template-columns: minmax(0, 1fr);
+      gap: espacio(6);
+    }
+  }
+
+  .eventos__encabezado {
+    display: grid;
+    gap: espacio(5);
+  }
+
+  .eventos__titulo {
+    font-size: texto("titulo-2");
+  }
+
+  .eventos__acento {
+    color: #2fa582; // Menta con contraste suficiente para texto grande
+  }
+
+  .eventos__subtitulo {
+    font-size: texto("grande");
+  }
+
+  .eventos__fuente {
+    display: inline-flex;
+    align-items: center;
+    gap: espacio(1);
+    justify-self: start;
+    color: color("primario");
+    font-size: texto("pequeno");
+    font-weight: 600;
+    @include foco-visible;
+  }
+
+  // Lista sin fondos ni líneas: el espacio entre eventos los separa.
+  .eventos__lista {
+    display: grid;
+    gap: espacio(6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .evento {
+    display: grid;
+    grid-template-columns: 88px 120px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: espacio(5) espacio(6);
+
+    // Escritorio angosto: el lugar baja debajo del texto para no apretarlo.
+    @include hasta("escritorio-amplio") {
+      grid-template-columns: 88px auto minmax(0, 1fr);
+      row-gap: espacio(2);
+    }
+
+    @include hasta("tableta") {
+      grid-template-columns: 72px minmax(0, 1fr);
+      gap: espacio(3) espacio(4);
+    }
+  }
+
+  .evento__miniatura {
+    display: block;
+    width: 88px;
+    height: 88px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: color("menta");
+
+    :global(img) {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @include hasta("tableta") {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+    }
+  }
+
+  .evento__miniatura--ilustracion {
+    background: #1a1a1a;
+  }
+
+  .evento__miniatura--olas {
+    background:
+      radial-gradient(120% 70% at 0% 100%, #6e9f4e 0 38%, transparent 39%),
+      radial-gradient(130% 70% at 100% 100%, #a9c98f 0 44%, transparent 45%),
+      radial-gradient(140% 80% at 0% 60%, #f4ebd9 0 46%, transparent 47%),
+      linear-gradient(160deg, #ff4e00 0%, #f28a2e 55%, #f7b267 100%);
+  }
+
+  .evento__fecha {
+    margin: 0;
+
+    time {
+      display: grid;
+      gap: espacio(1);
+    }
+
+    b {
+      color: color("acento");
+      font-family: $fuente-titulos;
+      font-size: clamp(32px, 3.4vw, 48px);
+      font-weight: 700;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    span {
+      color: color("texto-secundario");
+    }
+  }
+
+  .evento__cuerpo {
+    display: grid;
+    gap: espacio(2);
+
+    @include hasta("tableta") {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .evento__titulo {
+    color: color("marino");
+    font-size: clamp(20px, 1.8vw, 26px);
+  }
+
+
+  // El lugar puede ser largo (p. ej. "Unidad Deportiva · Playa Principal"):
+  // se parte en líneas dentro de un ancho fijo para no apretar el título.
+  .evento__lugar {
+    max-width: 160px;
+    color: color("texto-secundario");
+    text-align: right;
+
+    @include hasta("escritorio-amplio") {
+      grid-column: 3;
+      max-width: none;
+      text-align: left;
+    }
+
+    @include hasta("tableta") {
+      grid-column: 1 / -1;
+      text-align: left;
+    }
+  }
+
+  .eventos__vacio {
+    display: flex;
+    align-items: center;
+    gap: espacio(3);
+    color: color("texto-secundario");
+    font-size: texto("grande");
+
+    :global(svg) {
+      flex: none;
+      color: color("primario");
+    }
+  }
+</style>

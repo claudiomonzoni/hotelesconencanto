@@ -32,7 +32,17 @@ servicios:
 - servicio-cuartos
 - alberca
 - estacionamiento
-fotos: []
+fotos:
+  - imagen: ../../../assets/hoteles/villas-amarillas/villas-amarillas-alberca.jpg
+    textoAlternativo: "Villas Amarillas, hotel en Zihuatanejo (foto 1 de 5)"
+  - imagen: ../../../assets/hoteles/villas-amarillas/villas-amarillas-alberca2.jpg
+    textoAlternativo: "Villas Amarillas, hotel en Zihuatanejo (foto 2 de 5)"
+  - imagen: ../../../assets/hoteles/villas-amarillas/villas-amarillas-escalera.jpg
+    textoAlternativo: "Villas Amarillas, hotel en Zihuatanejo (foto 3 de 5)"
+  - imagen: ../../../assets/hoteles/villas-amarillas/villas-amarillas-fachada.jpg
+    textoAlternativo: "Villas Amarillas, hotel en Zihuatanejo (foto 4 de 5)"
+  - imagen: ../../../assets/hoteles/villas-amarillas/villas-amarillas-grupos.jpg
+    textoAlternativo: "Villas Amarillas, hotel en Zihuatanejo (foto 5 de 5)"
 es:
   resumen: Habitaciones con cocineta y alberca en la colonia El Hujal.
 en:

@@ -35,7 +35,23 @@ servicios:
 - wifi-areas-comunes
 - alberca
 - servicio-medico
-fotos: []
+fotos:
+  - imagen: ../../../assets/hoteles/solimar-inn-suites/solimar-suites1.jpg
+    textoAlternativo: "Solimar Inn Suites, hotel en Zihuatanejo (foto 1 de 8)"
+  - imagen: ../../../assets/hoteles/solimar-inn-suites/solimar-suites2.jpg
+    textoAlternativo: "Solimar Inn Suites, hotel en Zihuatanejo (foto 2 de 8)"
+  - imagen: ../../../assets/hoteles/solimar-inn-suites/solimar-suites3.jpg
+    textoAlternativo: "Solimar Inn Suites, hotel en Zihuatanejo (foto 3 de 8)"
+  - imagen: ../../../assets/hoteles/solimar-inn-suites/solimar-suites4.jpg
+    textoAlternativo: "Solimar Inn Suites, hotel en Zihuatanejo (foto 4 de 8)"
+  - imagen: ../../../assets/hoteles/solimar-inn-suites/solimar-suites5.jpg
+    textoAlternativo: "Solimar Inn Suites, hotel en Zihuatanejo (foto 5 de 8)"
+  - imagen: ../../../assets/hoteles/solimar-inn-suites/solimar-suites6.jpg
+    textoAlternativo: "Solimar Inn Suites, hotel en Zihuatanejo (foto 6 de 8)"
+  - imagen: ../../../assets/hoteles/solimar-inn-suites/solimar-suites7.jpg
+    textoAlternativo: "Solimar Inn Suites, hotel en Zihuatanejo (foto 7 de 8)"
+  - imagen: ../../../assets/hoteles/solimar-inn-suites/solimar-suites8.jpg
+    textoAlternativo: "Solimar Inn Suites, hotel en Zihuatanejo (foto 8 de 8)"
 es:
   resumen: Suites con cocineta en el centro, cerca de la playa, con alberca.
 en:

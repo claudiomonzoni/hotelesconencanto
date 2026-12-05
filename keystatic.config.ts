@@ -137,6 +137,12 @@ export default config({
             description: "Se usa en /hoteles/<identificador>, /en/hotels/<identificador> y /fr/hotels/<identificador>.",
           },
         }),
+        destacado: fields.checkbox({
+          label: "Destacar en el inicio",
+          description:
+            "Aparece en \"Hoteles de Zihuatanejo\" de la portada (se muestran hasta 4). Si ninguno está marcado, se eligen hoteles con fotos.",
+          defaultValue: false,
+        }),
         categoria: fields.select({
           label: "Categoría (estrellas)",
           options: [
@@ -242,8 +248,8 @@ export default config({
           fields.object({
             imagen: fields.image({
               label: "Imagen",
-              directory: "src/assets/imagenes/hoteles",
-              publicPath: "../../../assets/imagenes/hoteles/",
+              directory: "src/assets/hoteles",
+              publicPath: "../../../assets/hoteles/",
               validation: { isRequired: true },
             }),
             textoAlternativo: fields.text({
@@ -264,6 +270,90 @@ export default config({
         es: textosHotel("Español (México)"),
         en: textosHotel("English (US)"),
         fr: textosHotel("Français (Canada)"),
+      },
+    }),
+
+    /**
+     * Ofertas de temporada (/ofertas, /en/offers, /fr/offres y carrusel del
+     * inicio). Cada oferta es un archivo src/content/ofertas/<slug>.yaml y se
+     * liga a uno, varios o todos los hoteles:
+     *   - "Participan todos los hoteles": aplica a todos, incluidos los que se
+     *     agreguen después.
+     *   - Si no, se eligen hoteles de la lista. La lista sale de la colección
+     *     "Hoteles": un hotel nuevo aparece solo y uno borrado deja de poder
+     *     elegirse (si quedó ligado, el sitio lo ignora).
+     * Las ofertas vencidas se ocultan solas al publicar de nuevo.
+     */
+    ofertas: collection({
+      label: "Ofertas",
+      slugField: "nombre",
+      path: "src/content/ofertas/*",
+      format: { data: "yaml" },
+      columns: ["nombre", "hasta"],
+      schema: {
+        nombre: fields.slug({
+          name: { label: "Nombre interno", description: "Solo para identificarla en el panel.", validation: { isRequired: true } },
+          slug: {
+            label: "Identificador en la URL",
+            description: "Se usa en /ofertas/<identificador>, /en/offers/<identificador> y /fr/offres/<identificador>.",
+          },
+        }),
+        desde: fields.date({ label: "Vigente desde", validation: { isRequired: true } }),
+        hasta: fields.date({
+          label: "Vigente hasta",
+          description: "Al pasar esta fecha la oferta deja de mostrarse.",
+          validation: { isRequired: true },
+        }),
+        todosLosHoteles: fields.checkbox({
+          label: "Participan todos los hoteles",
+          description: "Márcalo si aplica en todos los hoteles de la asociación. Así se ignora la lista de abajo.",
+          defaultValue: false,
+        }),
+        hoteles: fields.array(
+          fields.relationship({
+            label: "Hotel",
+            collection: "hoteles",
+            validation: { isRequired: true },
+          }),
+          {
+            label: "Hoteles que participan",
+            description: "Elige uno o varios. Solo se usa si no está marcado \"Participan todos los hoteles\".",
+            itemLabel: (hotel) => hotel.value ?? "Elige un hotel",
+          },
+        ),
+        titulo: textoTrilingue("Título", { descripcion: "Corto y claro. Ej.: 3×2 en temporada baja." }),
+        resumen: textoTrilingue("Resumen", {
+          largo: true,
+          descripcion: "Una o dos frases para la tarjeta de la oferta.",
+        }),
+        descripcion: textoTrilingue("Sobre la promoción", {
+          largo: true,
+          descripcion: "Texto de la página de la oferta. Separa párrafos con una línea en blanco.",
+        }),
+        condiciones: fields.array(textoTrilingue("Condición"), {
+          label: "Condiciones",
+          description: "Una condición por elemento. Ej.: Mínimo 3 noches.",
+          itemLabel: (condicion) => condicion.fields.es.value || "Condición",
+        }),
+        imagenes: fields.array(
+          fields.object({
+            imagen: fields.image({
+              label: "Imagen",
+              directory: "src/assets/ofertas",
+              publicPath: "../../assets/ofertas/",
+              validation: { isRequired: true },
+            }),
+            textoAlternativo: fields.text({
+              label: "Texto alternativo",
+              description: "Describe la foto para personas que no la ven.",
+            }),
+          }),
+          {
+            label: "Imágenes",
+            description: "La primera es la portada. Si no hay, se usa la foto de un hotel participante.",
+            itemLabel: (foto) => foto.fields.textoAlternativo.value || "Imagen",
+          },
+        ),
       },
     }),
   },

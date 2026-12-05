@@ -105,3 +105,23 @@ textarea {
 .solo-lectores {
   @include solo-lectores;
 }
+
+// -----------------------------------------------------------------------------
+// Antetítulo de hotel: "ZONA · 3 MIN A PIE DE LA PLAYA" (tarjeta, fila del
+// mapa). Global porque lo comparten varios componentes.
+// -----------------------------------------------------------------------------
+.antetitulo-hotel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 espacio(2);
+  margin: 0;
+  color: color("texto-secundario");
+  font-size: texto("diminuto");
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.antetitulo-hotel__zona {
+  color: color("primario");
+}
