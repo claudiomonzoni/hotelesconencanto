@@ -84,7 +84,8 @@ $radios: (
   "pequeno": 8px,
   "mediano": 12px,
   "grande": 24px,   // radio interior = radio exterior − margen (24 − 12 = 12)
-  "pastilla": 999px
+  "boton": 12px,    // Todos los botones y controles con texto (esquinas redondeadas)
+  "pastilla": 999px // Solo etiquetas, chips y botones circulares de icono
 );
 
 $sombra-tarjeta: 0 1px 2px rgba(10, 30, 70, 0.06), 0 8px 24px rgba(10, 30, 70, 0.08);

@@ -107,6 +107,7 @@ const portada = hotel.fotos[0];
   .fila-hotel__miniatura {
     display: grid;
     place-items: center;
+    position: relative;
     aspect-ratio: 1;
     overflow: hidden;
     border-radius: radio("mediano");
@@ -114,7 +115,16 @@ const portada = hotel.fotos[0];
     color: color("texto-secundario");
   }
 
+  // El <picture> que envuelve la foto debe llenar la caja cuadrada; si no,
+  // la foto conserva su alto natural y el recorte (cover) no tiene efecto.
+  .fila-hotel__miniatura :global(picture) {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+
   .fila-hotel__miniatura :global(.fila-hotel__imagen) {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
