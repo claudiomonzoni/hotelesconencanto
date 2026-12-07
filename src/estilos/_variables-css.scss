@@ -36,4 +36,13 @@
   @include desde("escritorio") {
     --alto-cabecera: #{$alto-cabecera};
   }
+
+  // Lo que ocupa la cabecera en pantalla: su alto, o 0 cuando se oculta al
+  // bajar. Los elementos fijos (sticky) se pegan debajo con este valor para no
+  // dejar un hueco cuando la cabecera desaparece.
+  --cabecera-visible: var(--alto-cabecera);
+}
+
+:root.cabecera-oculta {
+  --cabecera-visible: 0px;
 }

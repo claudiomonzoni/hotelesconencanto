@@ -444,4 +444,12 @@ const enlaceComoLlegar = `https://www.google.com/maps/dir/?api=1&destination=${e
     box-shadow: 0 2px 8px rgba(10, 30, 70, 0.18);
     @include foco-visible;
   }
+
+  // Celular: texto separado del borde (ver mixin aire-texto).
+  .ficha__cabeza,
+  .ficha__subtitulo,
+  .ficha__descripcion,
+  .ficha__contacto {
+    @include aire-texto;
+  }
 </style>

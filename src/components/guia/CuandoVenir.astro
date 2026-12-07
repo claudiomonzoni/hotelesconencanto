@@ -125,4 +125,11 @@ const t = traductor(idiomaDePagina(Astro.currentLocale));
     margin-top: espacio(3);
     font-size: texto("diminuto");
   }
+
+  // Celular: texto separado del borde (ver mixin aire-texto).
+  .cuando-venir__titulo,
+  .cuando-venir__texto,
+  .cuando-venir__nota {
+    @include aire-texto;
+  }
 </style>

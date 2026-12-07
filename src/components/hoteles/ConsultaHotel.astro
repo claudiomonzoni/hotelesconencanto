@@ -606,7 +606,8 @@ const garantias: ClaveTexto[] = ["consulta.garantia1", "consulta.garantia2", "co
 
   .consulta-hotel__panel {
     position: sticky;
-    top: calc(var(--alto-cabecera) + #{espacio(5)});
+    top: calc(var(--cabecera-visible) + #{espacio(5)});
+    transition: top 0.35s var(--curva-salida);
     // En pantallas bajas el panel no debe salirse de la ventana: si no cabe,
     // se desplaza por dentro y el botón de WhatsApp sigue alcanzable.
     max-height: calc(100dvh - var(--alto-cabecera) - 2 * #{espacio(5)});

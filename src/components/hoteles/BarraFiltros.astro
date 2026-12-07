@@ -13,11 +13,13 @@
  */
 import Icono, { type NombreIcono } from "../ui/Icono.astro";
 import Contenedor from "../ui/Contenedor.astro";
-import { iconoServicio, opcionesZonas, serviciosFiltrables } from "../../datos/catalogos";
+import { iconoServicio, serviciosFiltrables } from "../../datos/catalogos";
+import { zonasConHoteles } from "../../datos/hoteles";
 import { idiomaDePagina } from "../../i18n/idiomas";
 import { traductor } from "../../i18n/traducir";
 
 const t = traductor(idiomaDePagina(Astro.currentLocale));
+const zonas = await zonasConHoteles();
 ---
 
 <div class="barra-filtros" data-barra-filtros>
@@ -27,7 +29,7 @@ const t = traductor(idiomaDePagina(Astro.currentLocale));
         <span class="control-filtro__etiqueta">{t("buscador.zona")}</span>
         <select class="control-filtro__lista" data-filtro="zona">
           <option value="">{t("buscador.cualquierZona")}</option>
-          {opcionesZonas.map((zona) => <option value={zona.value}>{t(`zona.${zona.value}`)}</option>)}
+          {zonas.map((zona) => <option value={zona.value}>{t(`zona.${zona.value}`)}</option>)}
         </select>
       </label>
 
@@ -86,8 +88,10 @@ const t = traductor(idiomaDePagina(Astro.currentLocale));
   .barra-filtros {
     position: sticky;
     z-index: 800; // Por encima del mapa de Leaflet
-    top: var(--alto-cabecera);
+    // Sube junto con la cabecera cuando esta se oculta.
+    top: var(--cabecera-visible);
     padding-block: espacio(3);
+    transition: top 0.35s var(--curva-salida);
     background: rgba(255, 255, 255, 0.6);
     backdrop-filter: blur(12px) saturate(1.3);
 
@@ -202,6 +206,9 @@ const t = traductor(idiomaDePagina(Astro.currentLocale));
     &:focus-visible {
       outline: none;
     }
+
+    // Mismo panel de opciones que el buscador de la portada.
+    @include lista-desplegable;
   }
 
   // Servicios: panel emergente con casillas.

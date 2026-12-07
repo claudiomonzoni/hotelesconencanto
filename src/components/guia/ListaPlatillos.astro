@@ -80,4 +80,9 @@ const { platillos } = Astro.props;
     margin-top: 6px;
     color: color("texto-secundario");
   }
+
+  // Celular: texto separado del borde (ver mixin aire-texto).
+  .platillos {
+    @include aire-texto;
+  }
 </style>

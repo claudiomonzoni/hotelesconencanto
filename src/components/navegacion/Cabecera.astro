@@ -76,7 +76,10 @@ const enlaces = enlacesPrincipales(idioma);
       if (!cabecera) return;
       const posicion = window.scrollY;
       const bajando = posicion > posicionAnterior;
-      cabecera.classList.toggle("cabecera--oculta", bajando && posicion > umbralOcultar);
+      const oculta = bajando && posicion > umbralOcultar;
+      cabecera.classList.toggle("cabecera--oculta", oculta);
+      // Los elementos fijos usan --cabecera-visible (ver _variables-css.scss).
+      document.documentElement.classList.toggle("cabecera-oculta", oculta);
       cabecera.classList.toggle("cabecera--flotante", posicion > 8);
       posicionAnterior = posicion;
     },

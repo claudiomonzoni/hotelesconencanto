@@ -426,7 +426,8 @@ const textoVarios = t("hoteles.resultadosVarios");
 
   .hoteles__mapa {
     position: sticky;
-    top: calc(var(--alto-cabecera) + #{$alto-filtros} + #{espacio(4)});
+    top: calc(var(--cabecera-visible) + #{$alto-filtros} + #{espacio(4)});
+    transition: top 0.35s var(--curva-salida);
     height: calc(100vh - var(--alto-cabecera) - #{$alto-filtros} - 2 * #{espacio(4)});
     height: calc(100dvh - var(--alto-cabecera) - #{$alto-filtros} - 2 * #{espacio(4)});
 
@@ -493,5 +494,12 @@ const textoVarios = t("hoteles.resultadosVarios");
         background: color("primario-hover");
       }
     }
+  }
+
+  // Celular: texto separado del borde (ver mixin aire-texto).
+  .hoteles__titulo,
+  .hoteles__entrada,
+  .hoteles__cantidad {
+    @include aire-texto;
   }
 </style>

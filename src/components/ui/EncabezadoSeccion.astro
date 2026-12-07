@@ -52,4 +52,9 @@ const { id, titulo, subtitulo } = Astro.props;
   .encabezado-seccion__subtitulo {
     color: color("texto-secundario");
   }
+
+  // Celular: texto y botón separados del borde (ver mixin aire-texto).
+  .encabezado-seccion {
+    @include aire-texto;
+  }
 </style>

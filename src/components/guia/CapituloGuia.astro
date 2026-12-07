@@ -41,13 +41,15 @@ interface Props {
   fotoDetalle?: FotoCapitulo;
   /** Pone la foto a la izquierda en escritorio. */
   invertido?: boolean;
+  /** Fondo del capítulo: el del sitio (por omisión) o el "fondo óleo". */
+  fondo?: "normal" | "oleo";
 }
 
-const { id, numero, etiqueta, titulo, entrada, foto, fotoDetalle, invertido = false } = Astro.props;
+const { id, numero, etiqueta, titulo, entrada, foto, fotoDetalle, invertido = false, fondo = "normal" } = Astro.props;
 ---
 
 <section
-  class:list={["capitulo", { "capitulo--invertido": invertido }]}
+  class:list={["capitulo", { "capitulo--invertido": invertido, "capitulo--oleo": fondo === "oleo" }]}
   id={id}
   aria-labelledby={`titulo-${id}`}
   data-capitulo-guia
@@ -104,6 +106,16 @@ const { id, numero, etiqueta, titulo, entrada, foto, fotoDetalle, invertido = fa
 
     @include desde("tableta") {
       padding-top: espacio(9);
+    }
+  }
+
+  // Con fondo propio, el capítulo necesita aire también abajo.
+  .capitulo--oleo {
+    @include fondo-oleo;
+    padding-bottom: espacio(8);
+
+    @include desde("tableta") {
+      padding-bottom: espacio(9);
     }
   }
 
@@ -248,5 +260,11 @@ const { id, numero, etiqueta, titulo, entrada, foto, fotoDetalle, invertido = fa
     @include desde("tableta") {
       margin-top: espacio(8);
     }
+  }
+
+  // Celular: texto separado del borde (ver mixin aire-texto).
+  .capitulo__titulo,
+  .capitulo__entrada {
+    @include aire-texto;
   }
 </style>

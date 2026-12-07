@@ -281,4 +281,11 @@ const fondos = ["ilustracion", "olas", "menta"] as const;
       color: color("primario");
     }
   }
+
+  // Celular: texto separado del borde (ver mixin aire-texto).
+  .eventos__encabezado,
+  .eventos__lista,
+  .eventos__vacio {
+    @include aire-texto;
+  }
 </style>

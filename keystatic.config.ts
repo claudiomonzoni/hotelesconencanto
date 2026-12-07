@@ -140,7 +140,7 @@ export default config({
         destacado: fields.checkbox({
           label: "Destacar en el inicio",
           description:
-            "Aparece en \"Hoteles de Zihuatanejo\" de la portada (se muestran hasta 4). Si ninguno está marcado, se eligen hoteles con fotos.",
+            "Aparece siempre en \"Hoteles de Zihuatanejo\" de la portada (caben 4). Los lugares libres se reparten al azar en cada visita entre los demás hoteles con fotos.",
           defaultValue: false,
         }),
         categoria: fields.select({

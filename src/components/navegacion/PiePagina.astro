@@ -7,6 +7,7 @@
  */
 import Logo from "../marca/Logo.astro";
 import Contenedor from "../ui/Contenedor.astro";
+import ClimaEnVivo from "./ClimaEnVivo.astro";
 import { enlacesPrincipales } from "./enlacesNavegacion";
 import { idiomaDePagina } from "../../i18n/idiomas";
 import { rutaDe } from "../../i18n/rutas";
@@ -69,6 +70,7 @@ const enlacesAyuda = [
       <div>
         <h2 class="pie__titulo">{t("pie.zihuatanejoHoy")}</h2>
         <p class="pie__texto-pequeno">{t("pie.clima")}</p>
+        <ClimaEnVivo />
       </div>
     </div>
 
@@ -150,5 +152,11 @@ const enlacesAyuda = [
     margin-top: espacio(7);
     padding-top: espacio(5);
     font-size: texto("diminuto");
+  }
+
+  // Celular: texto separado del borde (ver mixin aire-texto).
+  .pie__columnas,
+  .pie__franja-inferior {
+    @include aire-texto;
   }
 </style>

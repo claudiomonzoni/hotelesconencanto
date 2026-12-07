@@ -57,8 +57,11 @@ const { lugares } = Astro.props;
     gap: espacio(2);
     padding: espacio(5);
     border-radius: radio("grande");
-    background: rgba(255, 255, 255, 0.6);
-    backdrop-filter: blur(8px);
+    // Vidrio esmerilado: relleno blanco tenue y desenfoque del fondo óleo, así
+    // se ven los trazos difuminados detrás de la tarjeta.
+    background: rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(4px) saturate(1.2);
+    box-shadow: var(--sombra-tarjeta);
   }
 
   .lugar__icono {

@@ -242,4 +242,10 @@ const t = traductor(idioma);
     flex: none;
     width: 1px;
   }
+
+  // Celular: texto separado del borde (ver mixin aire-texto).
+  .carrusel-ofertas__texto,
+  .carrusel-ofertas__vacio {
+    @include aire-texto;
+  }
 </style>

@@ -47,4 +47,9 @@ const { variante = "claro", class: claseExtra, ...atributos } = Astro.props;
   .antetitulo--sobre-oscuro {
     color: color("menta");
   }
+
+  // Celular: texto separado del borde (ver mixin aire-texto).
+  .antetitulo {
+    @include aire-texto;
+  }
 </style>

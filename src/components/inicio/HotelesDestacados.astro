@@ -3,14 +3,20 @@
  * Hoteles destacados de la portada
  * -----------------------------------------------------------------------------
  * Cuatro tarjetas de hotel (las mismas del listado) y el botón "Ver los N
- * hoteles". Se muestran los marcados como "Destacar en el inicio" en
- * Keystatic; si no hay suficientes, se completa con hoteles con más fotos.
+ * hoteles".
+ *
+ * Rotación: el sitio es estático, así que se generan las tarjetas de todos los
+ * hoteles con fotos y un script en línea, que corre antes de pintar la
+ * sección, baraja los no fijos en cada visita. El CSS solo deja ver las
+ * primeras cuatro (las demás no descargan su foto). Los marcados como
+ * "Destacar en el inicio" en Keystatic van primero y no se barajan. Sin
+ * JavaScript se ven las cuatro primeras del orden original.
  */
 import Boton from "../ui/Boton.astro";
 import EncabezadoSeccion from "../ui/EncabezadoSeccion.astro";
 import Seccion from "../ui/Seccion.astro";
 import TarjetaHotel from "../hoteles/TarjetaHotel.astro";
-import { hotelesDestacados, type Hotel } from "../../datos/hoteles";
+import { hotelesParaPortada, type Hotel } from "../../datos/hoteles";
 import { idiomaDePagina } from "../../i18n/idiomas";
 import { rutaDe } from "../../i18n/rutas";
 import { traductor } from "../../i18n/traducir";
@@ -24,7 +30,7 @@ interface Props {
 const { hoteles, conOferta } = Astro.props;
 const idioma = idiomaDePagina(Astro.currentLocale);
 const t = traductor(idioma);
-const destacados = hotelesDestacados(hoteles);
+const { fijos, rotativos } = hotelesParaPortada(hoteles);
 ---
 
 <Seccion tono="arena" titulo="titulo-destacados">
@@ -34,9 +40,22 @@ const destacados = hotelesDestacados(hoteles);
     </Boton>
   </EncabezadoSeccion>
 
-  <div class="destacados">
-    {destacados.map((hotel) => <TarjetaHotel hotel={hotel} conOferta={conOferta.has(hotel.slug)} />)}
+  <div class="destacados" data-destacados={fijos.length}>
+    {[...fijos, ...rotativos].map((hotel) => <TarjetaHotel hotel={hotel} conOferta={conOferta.has(hotel.slug)} />)}
   </div>
+  <script is:inline>
+    // Baraja (Fisher-Yates) las tarjetas que siguen a las fijas.
+    (() => {
+      const lista = document.currentScript.previousElementSibling;
+      const fijos = Number(lista.dataset.destacados) || 0;
+      const tarjetas = [...lista.children].slice(fijos);
+      for (let i = tarjetas.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [tarjetas[i], tarjetas[j]] = [tarjetas[j], tarjetas[i]];
+      }
+      lista.append(...tarjetas);
+    })();
+  </script>
 </Seccion>
 
 <style lang="scss">
@@ -44,6 +63,11 @@ const destacados = hotelesDestacados(hoteles);
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: espacio(5);
+
+    // Solo se ven cuatro; las demás esperan su turno en otra visita.
+    > :global(:nth-child(n + 5)) {
+      display: none;
+    }
 
     @include hasta("escritorio-amplio") {
       grid-template-columns: repeat(3, minmax(0, 1fr));

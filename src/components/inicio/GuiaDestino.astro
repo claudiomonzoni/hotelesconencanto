@@ -10,7 +10,8 @@ import { Image } from "astro:assets";
 import Boton from "../ui/Boton.astro";
 import Icono from "../ui/Icono.astro";
 import Seccion from "../ui/Seccion.astro";
-import ilustracion from "../../assets/home/ilustracion-zihuatanejo.png";
+// Ilustración de la sección (versión con fondo transparente).
+import ilustracion from "../../assets/home/conoce-zihuatanejo-home-sin-fondo.webp";
 import { idiomaDePagina } from "../../i18n/idiomas";
 import { rutaDe } from "../../i18n/rutas";
 import { traductor } from "../../i18n/traducir";
@@ -26,7 +27,7 @@ const enlaces = [
 ];
 ---
 
-<Seccion id="guia" tono="arena" titulo="titulo-guia-inicio">
+<Seccion id="guia" tono="arena" titulo="titulo-guia-inicio" class="guia-destino__seccion">
   <div class="guia-destino">
     <figure class="guia-destino__ilustracion" data-revelar>
       <Image src={ilustracion} alt="" widths={[400, 640, 800]} sizes="(max-width: 1023px) 420px, 50vw" loading="lazy" />
@@ -60,6 +61,11 @@ const enlaces = [
 </Seccion>
 
 <style lang="scss">
+  // "Fondo óleo" (ver mixin). Tres clases para ganarle al fondo arena de Seccion.
+  :global(.seccion.seccion--arena.guia-destino__seccion) {
+    @include fondo-oleo;
+  }
+
   .guia-destino {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -141,5 +147,13 @@ const enlaces = [
     display: flex;
     flex-wrap: wrap;
     gap: espacio(3);
+  }
+
+  // Celular: texto separado del borde (ver mixin aire-texto).
+  .guia-destino__titulo,
+  .guia-destino__entrada,
+  .guia-destino__enlaces,
+  .guia-destino__acciones {
+    @include aire-texto;
   }
 </style>

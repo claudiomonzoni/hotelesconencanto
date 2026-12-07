@@ -172,6 +172,128 @@ $puntos-de-corte: (
 }
 
 /// Solo en dispositivos con puntero fino (evita estados :hover pegados en móvil).
+/// "Fondo óleo": textura de óleo blanco (public/bg-olea-conoce-zihua.webp) en
+/// mosaico de 500 px, multiplicada sobre el lino del sitio con el velo arena,
+/// así el blanco toma el tono cálido y solo se notan los trazos. La textura
+/// queda fija al desplazar (Safari en iPhone ignora `fixed` y la mueve con la
+/// página). Uso: .mi-seccion { @include fondo-oleo; }
+@mixin fondo-oleo {
+  background-color: color("fondo");
+  background-image:
+    url("/bg-olea-conoce-zihua.webp"),
+    linear-gradient(rgba(120, 96, 56, 0.045), rgba(120, 96, 56, 0.045));
+  background-repeat: repeat, no-repeat;
+  background-position: center, 0 0;
+  background-size: 500px, 100% 100%;
+  background-blend-mode: multiply, normal;
+  background-attachment: fixed, scroll;
+}
+
+/// Lista desplegable personalizada para un <select>. Con
+/// `appearance: base-select` (Chrome y Edge recientes) el panel de opciones se
+/// puede estilizar: translúcido con blur, esquinas redondeadas, sombra y
+/// opciones con relleno. Los navegadores sin soporte muestran la lista nativa
+/// y el formulario funciona igual. Se usa en todos los filtros de hoteles.
+@mixin lista-desplegable {
+  @supports (appearance: base-select) {
+    &,
+    &::picker(select) {
+      appearance: base-select;
+    }
+
+    & {
+      align-items: center;
+      border: 0;
+    }
+
+    // Cada componente dibuja su propia flecha.
+    &::picker-icon {
+      display: none;
+    }
+
+    // Panel de opciones: al menos tan ancho como el campo; crece si una
+    // opción es más larga.
+    &::picker(select) {
+      width: max-content;
+      min-width: max(anchor-size(width), 220px);
+      margin-block: espacio(2);
+      padding: espacio(2);
+      border: 0;
+      border-radius: radio("mediano");
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(16px) saturate(1.3);
+      box-shadow: 0 16px 40px rgba(10, 30, 70, 0.18);
+    }
+
+    // Aparece deslizándose suavemente (sin movimiento si se pidió reducirlo).
+    @media (prefers-reduced-motion: no-preference) {
+      &::picker(select) {
+        opacity: 0;
+        translate: 0 -4px;
+        transition:
+          opacity 0.18s $curva-salida,
+          translate 0.18s $curva-salida,
+          display 0.18s allow-discrete,
+          overlay 0.18s allow-discrete;
+      }
+
+      &:open::picker(select) {
+        opacity: 1;
+        translate: 0 0;
+      }
+
+      @starting-style {
+        &:open::picker(select) {
+          opacity: 0;
+          translate: 0 -4px;
+        }
+      }
+    }
+
+    // Cada opción: área táctil cómoda y esquinas redondeadas.
+    & option {
+      display: flex;
+      align-items: center;
+      gap: espacio(2);
+      min-height: $area-tactil-minima;
+      padding: espacio(2) espacio(3);
+      border-radius: radio("pequeno");
+      color: color("texto");
+      font-size: texto("normal");
+      font-weight: 400;
+      cursor: pointer;
+      @include transicion(background-color, color);
+
+      &:hover,
+      &:focus-visible {
+        background: color("menta-suave");
+        outline: none;
+      }
+
+      // Opción elegida: azul, en negritas y con palomita al final.
+      &:checked {
+        color: color("primario");
+        font-weight: 700;
+      }
+
+      &::checkmark {
+        order: 1;
+        margin-left: auto;
+        color: color("menta-hover");
+      }
+    }
+  }
+}
+
+/// En celular, los textos sueltos (títulos, entradas, listas) se separan del
+/// borde de la pantalla y quedan alineados con el texto de dentro de las
+/// tarjetas. Fotos, tarjetas y botones conservan el margen del Contenedor.
+@mixin aire-texto {
+  @include hasta("tableta") {
+    padding-inline: espacio(5);
+  }
+}
+
 @mixin con-puntero {
   @media (hover: hover) and (pointer: fine) {
     @content;

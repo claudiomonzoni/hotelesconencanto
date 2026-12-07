@@ -223,7 +223,8 @@ const hotelesVisibles = oferta.todosLosHoteles ? oferta.hoteles.slice(0, 4) : of
 
   .ficha-oferta__condiciones {
     position: sticky;
-    top: calc(var(--alto-cabecera) + #{espacio(5)});
+    top: calc(var(--cabecera-visible) + #{espacio(5)});
+    transition: top 0.35s var(--curva-salida);
     grid-area: condiciones;
 
     @include hasta("escritorio") {
@@ -340,5 +341,12 @@ const hotelesVisibles = oferta.todosLosHoteles ? oferta.hoteles.slice(0, 4) : of
     @include hasta("tableta") {
       grid-template-columns: minmax(0, 1fr);
     }
+  }
+
+  // Celular: texto separado del borde (ver mixin aire-texto).
+  .ficha-oferta__cabeza,
+  .ficha-oferta__sobre,
+  .ficha-oferta__hoteles-cabeza {
+    @include aire-texto;
   }
 </style>

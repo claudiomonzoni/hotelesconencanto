@@ -15,7 +15,7 @@ import { createReader } from "@keystatic/core/reader";
 import configuracionKeystatic from "../../keystatic.config";
 import type { ImageMetadata } from "astro";
 import type { Idioma } from "../i18n/idiomas";
-import { ordenServicios, serviciosFiltrables, type CercaniaPlaya, type Servicio, type Zona } from "./catalogos";
+import { opcionesZonas, ordenServicios, serviciosFiltrables, type CercaniaPlaya, type Servicio, type Zona } from "./catalogos";
 
 /** Lector del contenido local del repositorio ("." = raíz del proyecto). */
 const lector = createReader(".", configuracionKeystatic);
@@ -213,13 +213,26 @@ export function datosEstructuradosHotel(
 }
 
 /**
- * Hoteles de la portada: los marcados como destacados en Keystatic (hasta
- * `cantidad`); si faltan, se completa con hoteles que tengan más fotos.
+ * Hoteles candidatos para la portada. Los marcados como "Destacar en el
+ * inicio" en Keystatic van primero y se muestran siempre; los demás (todos los
+ * que tienen fotos) se reparten al azar los lugares que queden en cada visita
+ * (ver HotelesDestacados), para que ningún hotel se quede fuera.
  */
-export function hotelesDestacados(hoteles: Hotel[], cantidad = 4): Hotel[] {
-  const marcados = hoteles.filter((hotel) => hotel.destacado && hotel.fotos.length > 0);
-  const resto = hoteles
-    .filter((hotel) => !marcados.includes(hotel) && hotel.fotos.length > 0)
-    .sort((a, b) => b.fotos.length - a.fotos.length);
-  return [...marcados, ...resto].slice(0, cantidad);
+export function hotelesParaPortada(hoteles: Hotel[]): { fijos: Hotel[]; rotativos: Hotel[] } {
+  const conFotos = hoteles.filter((hotel) => hotel.fotos.length > 0);
+  return {
+    fijos: conFotos.filter((hotel) => hotel.destacado),
+    rotativos: conFotos.filter((hotel) => !hotel.destacado),
+  };
+}
+
+/**
+ * Zonas que tienen al menos un hotel, en el orden del catálogo. Los filtros
+ * solo ofrecen estas: una zona sin hoteles (p. ej. Playa Las Gatas) no aparece
+ * hasta que se le asigne uno en Keystatic.
+ */
+export async function zonasConHoteles(): Promise<(typeof opcionesZonas)[number][]> {
+  const entradas = await lector.collections.hoteles.all();
+  const usadas = new Set(entradas.map(({ entry }) => entry.zona));
+  return opcionesZonas.filter((zona) => usadas.has(zona.value));
 }

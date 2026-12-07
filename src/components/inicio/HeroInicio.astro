@@ -28,7 +28,7 @@ const t = traductor(idiomaDePagina(Astro.currentLocale));
         <span class="hero__titulo-destacado">{t("inicio.tituloDestacado")}</span>{" "}
         {t("inicio.tituloResto")}
       </h1>
-      <p class="hero__entrada">{t("inicio.entrada")}</p>
+      <p class="hero__entrada"><strong>{t("inicio.entradaDestacada")}</strong> {t("inicio.entrada")}</p>
     </div>
 
     <figure class="hero__foto" data-revelar data-zoom-entrada>
@@ -78,6 +78,11 @@ const t = traductor(idiomaDePagina(Astro.currentLocale));
     max-width: 42ch;
     color: color("texto-secundario");
     font-size: texto("grande");
+
+    strong {
+      color: color("texto");
+      font-weight: 700;
+    }
   }
 
   .hero__foto {
@@ -127,5 +132,11 @@ const t = traductor(idiomaDePagina(Astro.currentLocale));
     @include desde("escritorio") {
       margin: calc(-1 * clamp(40px, 5vw, 64px)) clamp(24px, 6.5%, 72px) 0;
     }
+  }
+
+  // Celular: texto separado del borde (ver mixin aire-texto).
+  .hero__titulo,
+  .hero__entrada {
+    @include aire-texto;
   }
 </style>
