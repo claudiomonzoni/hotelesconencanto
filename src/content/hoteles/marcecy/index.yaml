@@ -6,8 +6,8 @@ distanciaPlaya: null
 direccion: 'Paseo El Riscal #8 Col. Vicente Guerrero'
 codigoPostal: '40880'
 ubicacion:
-  latitud: 17.646422
-  longitud: -101.557664
+  latitud: 17.646365
+  longitud: -101.556975
 contacto:
   whatsapp: '527551048778'
   telefonos:

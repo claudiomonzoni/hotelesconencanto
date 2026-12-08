@@ -6,8 +6,8 @@ distanciaPlaya: null
 direccion: 'Agustín Ramírez # 2, Col. Centro'
 codigoPostal: '40890'
 ubicacion:
-  latitud: 17.639904
-  longitud: -101.557108
+  latitud: 17.639493
+  longitud: -101.557116
 contacto:
   whatsapp: '527551019549'
   telefonos:

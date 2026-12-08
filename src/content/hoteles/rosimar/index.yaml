@@ -6,8 +6,8 @@ cercaniaPlaya: cerca
 direccion: 'Ejido # 35, Col. Centro'
 codigoPostal: '40880'
 ubicacion:
-  latitud: 17.64
-  longitud: -101.56
+  latitud: 17.640248
+  longitud: -101.557847
 contacto:
   telefonos:
     - 755 554 2139

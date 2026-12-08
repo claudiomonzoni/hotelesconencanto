@@ -6,8 +6,8 @@ distanciaPlaya: null
 direccion: 'Av. Morelos # 165, Col. Centro'
 codigoPostal: '40890'
 ubicacion:
-  latitud: 17.641577
-  longitud: -101.564099
+  latitud: 17.644325
+  longitud: -101.555763
 contacto:
   whatsapp: ''
   telefonos:

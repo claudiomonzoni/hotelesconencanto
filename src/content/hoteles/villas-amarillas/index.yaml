@@ -6,8 +6,8 @@ distanciaPlaya: null
 direccion: 'Paseo de los Hujes # 109, Col. El Hujal'
 codigoPostal: '40880'
 ubicacion:
-  latitud: 17.650911
-  longitud: -101.535489
+  latitud: 17.652531
+  longitud: -101.541046
 contacto:
   whatsapp: '527551366062'
   telefonos:
