@@ -1,0 +1,400 @@
+---
+/**
+ * Transiciones entre páginas
+ * -----------------------------------------------------------------------------
+ * Transiciones nativas del navegador entre documentos (cross-document view
+ * transitions, @view-transition). El sitio sigue siendo multipágina: no hay
+ * enrutador en el cliente ni scripts que reiniciar, solo animaciones.
+ * Chrome, Edge y Safari 18.2+ las muestran; los demás navegan normal.
+ *
+ * Tres animaciones, según el enlace que se pulsó:
+ *
+ *   - "tarjeta": tarjeta de hotel o de promoción → su ficha. La foto y el
+ *     título de la tarjeta viajan hasta la foto principal y el h1 de la ficha
+ *     (y de regreso al volver). Se marcan con data-vt-tarjeta, data-vt-foto y
+ *     data-vt-titulo; la ficha se identifica con data-vt-pagina.
+ *   - "cortina": menú principal, menú móvil, selector de idioma y pie
+ *     (zonas con data-vt-cortina). La página baja un poco y se desvanece
+ *     sobre el fondo lino con el logo al centro; la siguiente aparece
+ *     subiendo a su lugar. La cabecera se queda en su sitio, como en una app.
+ *   - "pila": cualquier otro enlace interno. La página nueva sube como una
+ *     hoja sobre la anterior, que se hunde un poco (al revés al volver).
+ *
+ * Cómo se decide: al hacer clic se guarda el tipo en sessionStorage; en
+ * `pageswap` (página que se va) se completa y se nombran los elementos que
+ * viajan; en `pagereveal` (página que llega) se leen, se nombran los
+ * elementos de destino y se marca <html data-transicion="…"> para el CSS.
+ * Los nombres se asignan solo durante la transición: así no hay cientos de
+ * elementos con view-transition-name en cada página.
+ *
+ * Carga: si la página siguiente tarda más de 250 ms, aparece una barra fina
+ * de progreso arriba. Con la precarga (ver LayoutBase) casi nunca se ve.
+ *
+ * "Reducir movimiento" del sistema desactiva todo.
+ */
+---
+
+<script is:inline>
+  (() => {
+    const CLAVE = "hce-transicion";
+    const NOMBRES = { foto: "vt-foto", titulo: "vt-titulo" };
+    const raiz = document.documentElement;
+
+    const leer = () => {
+      try {
+        return JSON.parse(sessionStorage.getItem(CLAVE) || "null");
+      } catch {
+        return null;
+      }
+    };
+    const guardar = (datos) => {
+      try {
+        sessionStorage.setItem(CLAVE, JSON.stringify({ ...datos, momento: Date.now() }));
+      } catch {
+        /* sin sessionStorage: transición por omisión */
+      }
+    };
+    const olvidar = () => {
+      try {
+        sessionStorage.removeItem(CLAVE);
+      } catch {
+        /* nada que borrar */
+      }
+    };
+
+    /**
+     * Elementos que viajan para una clave ("hotel:slug", "promocion:slug").
+     * Un hotel puede estar dos veces (tarjeta y fila del mapa): se toma el que
+     * se ve en la vista actual.
+     */
+    const elementos = (clave) =>
+      clave
+        ? Object.entries(NOMBRES).map(([parte, nombre]) => [
+            nombre,
+            [...document.querySelectorAll(`[data-vt-${parte}="${CSS.escape(clave)}"]`)].find(
+              (elemento) => elemento.getClientRects().length > 0,
+            ),
+          ])
+        : [];
+
+    /** Da nombre de transición a la foto y el título; `soloVisibles` descarta los que están fuera de pantalla. */
+    const nombrar = (clave, soloVisibles) => {
+      let alguno = false;
+      for (const [nombre, elemento] of elementos(clave)) {
+        if (!elemento) continue;
+        if (soloVisibles) {
+          const caja = elemento.getBoundingClientRect();
+          if (caja.bottom < 0 || caja.top > innerHeight || caja.width === 0) continue;
+        }
+        elemento.style.viewTransitionName = nombre;
+        // Si estaba esperando su animación de "revelado", se muestra ya.
+        elemento.closest("[data-revelar]")?.setAttribute("data-revelado", "");
+        alguno = true;
+      }
+      return alguno;
+    };
+
+    const limpiar = () => {
+      document
+        .querySelectorAll("[data-vt-foto], [data-vt-titulo], [data-cabecera]")
+        .forEach((elemento) => elemento.style.removeProperty("view-transition-name"));
+      delete raiz.dataset.transicion;
+      raiz.classList.remove("navegando");
+    };
+
+    // 1. Clic en un enlace interno: se anota qué transición corresponde.
+    addEventListener("click", (evento) => {
+      if (evento.defaultPrevented || evento.button !== 0) return;
+      if (evento.metaKey || evento.ctrlKey || evento.shiftKey || evento.altKey) return;
+      const enlace = evento.target instanceof Element ? evento.target.closest("a[href]") : null;
+      if (!enlace || (enlace.target && enlace.target !== "_self") || enlace.hasAttribute("download")) return;
+      const url = new URL(enlace.href, location.href);
+      if (url.origin !== location.origin) return;
+      // Anclas dentro de la misma página: no hay navegación.
+      if (url.pathname === location.pathname && url.search === location.search) return;
+
+      const tarjeta = enlace.closest("[data-vt-tarjeta]");
+      const pagina = document.querySelector("[data-vt-pagina]");
+      let datos = { tipo: "pila" };
+      if (tarjeta) datos = { tipo: "tarjeta", clave: tarjeta.dataset.vtTarjeta };
+      else if (enlace.closest("[data-vt-cortina]")) datos = { tipo: "cortina" };
+      // Desde una ficha, cualquier otro enlace devuelve la foto a su tarjeta.
+      else if (pagina) datos = { tipo: "tarjeta", clave: pagina.dataset.vtPagina };
+      guardar({ ...datos, destino: url.pathname });
+
+      // Barra de carga solo si la página siguiente tarda.
+      setTimeout(() => {
+        if (!evento.defaultPrevented) raiz.classList.add("navegando");
+      }, 250);
+    });
+
+    // 2. La página se va: se decide la transición y se nombra lo que viaja.
+    addEventListener("pageswap", (evento) => {
+      const transicion = evento.viewTransition;
+      if (!transicion) return;
+      const activacion = evento.activation;
+      const destino = activacion?.entry?.url ? new URL(activacion.entry.url).pathname : null;
+      const recorrido = activacion?.navigationType === "traverse";
+      const atras = Boolean(recorrido && activacion.from && activacion.entry.index < activacion.from.index);
+
+      let datos = leer();
+      const valido = datos && Date.now() - datos.momento < 10000 && (!destino || datos.destino === destino);
+      if (!valido || recorrido) {
+        // Atrás/adelante o navegación sin clic: desde una ficha, la foto vuelve a su tarjeta.
+        const pagina = document.querySelector("[data-vt-pagina]")?.dataset.vtPagina;
+        datos = pagina ? { tipo: "tarjeta", clave: pagina } : { tipo: "pila" };
+      }
+      guardar({ ...datos, atras, destino: destino ?? datos.destino });
+
+      // Con el menú móvil abierto, la cabecera no viaja (quedaría encima del menú).
+      if (document.querySelector("dialog[open]")) {
+        document.querySelector("[data-cabecera]")?.style.setProperty("view-transition-name", "none");
+      }
+      if (datos.tipo === "tarjeta") nombrar(datos.clave, false);
+    });
+
+    // 3. La página llega: se nombra el destino y se marca el tipo para el CSS.
+    addEventListener("pagereveal", (evento) => {
+      const datos = leer();
+      olvidar();
+      limpiar();
+      const transicion = evento.viewTransition;
+      if (!transicion) return;
+
+      const valido =
+        datos && Date.now() - datos.momento < 30000 && (!datos.destino || datos.destino === location.pathname);
+      const tipo = valido ? datos.tipo : "pila";
+      if (tipo === "tarjeta") nombrar(datos.clave, true);
+      raiz.dataset.transicion = tipo;
+      if (valido && datos.atras) raiz.dataset.transicion += " atras";
+      transicion.finished.finally(limpiar);
+    });
+
+    // Vuelta desde la caché del navegador (atrás): sin restos de la barra.
+    addEventListener("pageshow", (evento) => {
+      if (evento.persisted) raiz.classList.remove("navegando");
+    });
+  })();
+</script>
+
+<style lang="scss" is:global>
+  // Activación: las dos páginas deben declararla (todas usan LayoutBase).
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+      navigation: auto;
+    }
+  }
+
+  $vt-curva: cubic-bezier(0.76, 0, 0.24, 1); // entrada y salida marcadas (cortina)
+  $vt-curva-salida: cubic-bezier(0.22, 1, 0.36, 1); // frenado largo (fotos, hojas)
+
+  // La cabecera viaja aparte y queda por encima de todo.
+  ::view-transition-group(cabecera) {
+    z-index: 10;
+    animation-duration: 500ms;
+    animation-timing-function: $vt-curva-salida;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Cortina (menú principal y pie)
+  // ---------------------------------------------------------------------------
+  // Fondo de la cortina: el mismo lino del sitio con el logo de la cabecera
+  // al centro. Aparece con un fundido mientras la página actual se va.
+  html[data-transicion~="cortina"]::view-transition {
+    background:
+      url("/imagenes/marca/logo-hce.svg") center / min(220px, 50vw) auto no-repeat,
+      color("fondo") url("/imagenes/textura-lino.jpg") repeat 0 0 / 560px auto;
+  }
+
+  html[data-transicion~="cortina"]::view-transition-old(root) {
+    animation: vt-cortina-sale 440ms $vt-curva both;
+  }
+
+  html[data-transicion~="cortina"]::view-transition-new(root) {
+    animation: vt-cortina-entra 560ms $vt-curva-salida 500ms both;
+  }
+
+  // La página actual baja un poco y se desvanece (deja ver el fondo con el logo)…
+  @keyframes vt-cortina-sale {
+    to {
+      opacity: 0;
+      transform: translateY(8vh);
+    }
+  }
+
+  // …y la nueva aparece subiendo a su lugar, cubriendo el logo.
+  @keyframes vt-cortina-entra {
+    from {
+      opacity: 0;
+      transform: translateY(8vh);
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Tarjeta → ficha (foto y título compartidos)
+  // ---------------------------------------------------------------------------
+  // La página anterior se hunde rápido; la ficha emerge cuando ya no estorba.
+  html[data-transicion~="tarjeta"]::view-transition-old(root) {
+    animation: vt-hundir 260ms ease-in both;
+  }
+
+  html[data-transicion~="tarjeta"]::view-transition-new(root) {
+    animation: vt-emerger 520ms $vt-curva-salida 200ms both;
+  }
+
+  ::view-transition-group(vt-foto),
+  ::view-transition-group(vt-titulo) {
+    z-index: 5;
+    animation-duration: 680ms;
+    animation-timing-function: $vt-curva-salida;
+  }
+
+  // La foto conserva esquinas redondeadas y se recorta (sin deformarse)
+  // mientras pasa del 3:2 de la tarjeta al formato de la ficha.
+  ::view-transition-group(vt-foto) {
+    overflow: clip;
+    border-radius: radio("grande");
+  }
+
+  ::view-transition-old(vt-foto),
+  ::view-transition-new(vt-foto) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  // El título crece o se encoge escalado (sin deformarse): el texto pequeño de
+  // la tarjeta se desvanece pronto y el grande de la ficha toma su lugar.
+  ::view-transition-old(vt-titulo) {
+    animation: vt-desvanecer 240ms ease-out both;
+  }
+
+  ::view-transition-new(vt-titulo) {
+    animation: vt-aparecer 320ms ease-in 80ms both;
+  }
+
+  @keyframes vt-desvanecer {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes vt-aparecer {
+    from {
+      opacity: 0;
+    }
+  }
+
+  // Sin pareja (la tarjeta no está en la página de destino): se aparta suave.
+  ::view-transition-old(vt-foto):only-child,
+  ::view-transition-old(vt-titulo):only-child {
+    animation: vt-hundir 360ms $vt-curva-salida both;
+  }
+
+  ::view-transition-new(vt-foto):only-child,
+  ::view-transition-new(vt-titulo):only-child {
+    animation: vt-emerger 520ms $vt-curva-salida 160ms both;
+  }
+
+  @keyframes vt-hundir {
+    to {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+
+  @keyframes vt-emerger {
+    from {
+      opacity: 0;
+      transform: translateY(32px);
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Pila (otros enlaces): la página nueva sube como una hoja
+  // ---------------------------------------------------------------------------
+  html[data-transicion~="pila"]::view-transition {
+    background: color("texto");
+  }
+
+  html[data-transicion~="pila"]::view-transition-old(root) {
+    animation: vt-al-fondo 620ms $vt-curva-salida both;
+  }
+
+  html[data-transicion~="pila"]::view-transition-new(root) {
+    animation: vt-hoja-sube 620ms $vt-curva-salida both;
+  }
+
+  // Al volver, la hoja actual baja y la anterior sale del fondo.
+  html[data-transicion~="pila"][data-transicion~="atras"]::view-transition-old(root) {
+    z-index: 1;
+    animation-name: vt-hoja-baja;
+  }
+
+  html[data-transicion~="pila"][data-transicion~="atras"]::view-transition-new(root) {
+    animation-name: vt-del-fondo;
+  }
+
+  @keyframes vt-al-fondo {
+    to {
+      transform: scale(0.94);
+      filter: brightness(0.7);
+      border-radius: 28px;
+    }
+  }
+
+  @keyframes vt-del-fondo {
+    from {
+      transform: scale(0.94);
+      filter: brightness(0.7);
+    }
+  }
+
+  @keyframes vt-hoja-sube {
+    from {
+      clip-path: inset(100% 0 0 0 round 28px 28px 0 0);
+      transform: translateY(12vh);
+    }
+    to {
+      clip-path: inset(0 round 0);
+    }
+  }
+
+  @keyframes vt-hoja-baja {
+    to {
+      clip-path: inset(100% 0 0 0 round 28px 28px 0 0);
+      transform: translateY(12vh);
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Barra de carga (solo si la página siguiente tarda)
+  // ---------------------------------------------------------------------------
+  html.navegando body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 60;
+    height: 3px;
+    background: color("acento");
+    transform-origin: left;
+    animation: vt-barra-carga 8s cubic-bezier(0.1, 0.8, 0.2, 1) both;
+    pointer-events: none;
+  }
+
+  @keyframes vt-barra-carga {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(0.92);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html.navegando body::before {
+      animation: none;
+      transform: scaleX(0.6);
+    }
+  }
+</style>

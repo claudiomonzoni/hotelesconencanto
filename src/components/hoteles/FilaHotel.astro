@@ -25,6 +25,8 @@ const idioma = idiomaDePagina(Astro.currentLocale);
 const t = traductor(idioma);
 const playa = textoPlaya(hotel, t);
 const portada = hotel.fotos[0];
+// Miniatura y nombre viajan a la ficha al abrirla (ver TransicionesPagina).
+const claveTransicion = `hotel:${hotel.slug}`;
 ---
 
 <article
@@ -32,11 +34,12 @@ const portada = hotel.fotos[0];
   id={`fila-${hotel.slug}`}
   data-hotel-item={hotel.slug}
   data-fila-mapa={hotel.slug}
+  data-vt-tarjeta={claveTransicion}
   data-zona={hotel.zona}
   data-playa={hotel.cercaniaPlaya}
   data-servicios={hotel.servicios.join(" ")}
 >
-  <div class="fila-hotel__miniatura">
+  <div class="fila-hotel__miniatura" data-vt-foto={claveTransicion}>
     {
       portada ? (
         <ImagenAdaptable imagen={portada.imagen} alt="" tamanos="120px" class="fila-hotel__imagen" />
@@ -57,7 +60,7 @@ const portada = hotel.fotos[0];
         )
       }
     </p>
-    <h3 class="fila-hotel__nombre"><a href={rutaDe("hoteles", idioma, { detalle: hotel.slug })}>{hotel.nombre}</a></h3>
+    <h3 class="fila-hotel__nombre" data-vt-titulo={claveTransicion}><a href={rutaDe("hoteles", idioma, { detalle: hotel.slug })}>{hotel.nombre}</a></h3>
     {hotel.resumen && <p class="fila-hotel__resumen">{hotel.resumen}</p>}
   </div>
 </article>

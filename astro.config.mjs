@@ -32,6 +32,11 @@ export default defineConfig({
   // eventos de Ixtapa Zihuatanejo (CDN de Elfsight).
   image: { domains: ["files.elfsightcdn.com"] },
 
+  // Precarga de páginas: al pasar el cursor (o tocar) un enlace interno, la
+  // página siguiente se descarga antes del clic. En Chrome y Edge, además, se
+  // prepara completa con Speculation Rules (ver LayoutBase.astro).
+  prefetch: { prefetchAll: true, defaultStrategy: "hover" },
+
   // React solo lo usa el panel de Keystatic.
   integrations: [react(), mdx(), keystatic()],
 

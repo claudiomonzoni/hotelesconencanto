@@ -41,16 +41,19 @@ const enlaceFicha =
 const playa = textoPlaya(hotel, t);
 const portada = hotel.fotos[0];
 const serviciosTarjeta = hotel.servicios.slice(0, 3);
+// Foto y nombre viajan a la ficha al abrirla (ver TransicionesPagina).
+const claveTransicion = `hotel:${hotel.slug}`;
 ---
 
 <article
   class="tarjeta-hotel"
+  data-vt-tarjeta={claveTransicion}
   data-hotel-item={hotel.slug}
   data-zona={hotel.zona}
   data-playa={hotel.cercaniaPlaya}
   data-servicios={hotel.servicios.join(" ")}
 >
-  <div class="tarjeta-hotel__media">
+  <div class="tarjeta-hotel__media" data-vt-foto={claveTransicion}>
     {
       portada ? (
         <ImagenAdaptable
@@ -91,7 +94,7 @@ const serviciosTarjeta = hotel.servicios.slice(0, 3);
           )
         }
       </p>
-      <h3 class="tarjeta-hotel__nombre"><a href={enlaceFicha}>{hotel.nombre}</a></h3>
+      <h3 class="tarjeta-hotel__nombre" data-vt-titulo={claveTransicion}><a href={enlaceFicha}>{hotel.nombre}</a></h3>
     </div>
     {hotel.resumen && <p class="tarjeta-hotel__resumen">{hotel.resumen}</p>}
     {

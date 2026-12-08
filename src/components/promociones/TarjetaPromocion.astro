@@ -51,10 +51,16 @@ const quienes = promocion.todosLosHoteles
       ? t("promociones.hotelesParticipan").replace("{cantidad}", String(promocion.hoteles.length))
       : promocion.publico || t("promociones.verPromocion");
 const mostrarTipo = !promocion.todosLosHoteles && promocion.tipo !== "hotel";
+// Foto y título viajan a la página de la promoción (ver TransicionesPagina).
+const claveTransicion = `promocion:${promocion.slug}`;
 ---
 
-<a class:list={["tarjeta-promocion", claseExtra]} href={rutaDe("promociones", idioma, { detalle: promocion.slug })}>
-  <div class="tarjeta-promocion__media">
+<a
+  class:list={["tarjeta-promocion", claseExtra]}
+  href={rutaDe("promociones", idioma, { detalle: promocion.slug })}
+  data-vt-tarjeta={claveTransicion}
+>
+  <div class="tarjeta-promocion__media" data-vt-foto={claveTransicion}>
     {portada && <ImagenAdaptable imagen={portada.imagen} alt="" tamanos={tamanos} prioridad={prioridad} class="tarjeta-promocion__imagen" />}
     <span class="tarjeta-promocion__sombra" aria-hidden="true"></span>
     {
@@ -76,7 +82,7 @@ const mostrarTipo = !promocion.todosLosHoteles && promocion.tipo !== "hotel";
     <span class="tarjeta-promocion__ir" aria-hidden="true"><Icono nombre="flecha-diagonal" tamano={18} /></span>
     <div class="tarjeta-promocion__texto">
       <small>{textoVigencia(promocion, idioma, t("promociones.rango"))}</small>
-      <Titulo class="tarjeta-promocion__titulo">{promocion.titulo}</Titulo>
+      <Titulo class="tarjeta-promocion__titulo" data-vt-titulo={claveTransicion}>{promocion.titulo}</Titulo>
     </div>
   </div>
   <div class="tarjeta-promocion__pie">

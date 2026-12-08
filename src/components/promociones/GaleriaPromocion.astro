@@ -14,9 +14,11 @@ import { traductor } from "../../i18n/traducir";
 interface Props {
   titulo: string;
   imagenes: FotoHotel[];
+  /** Clave de transición: la foto grande recibe la de la tarjeta (ver TransicionesPagina). */
+  claveTransicion?: string;
 }
 
-const { titulo, imagenes } = Astro.props;
+const { titulo, imagenes, claveTransicion } = Astro.props;
 const t = traductor(idiomaDePagina(Astro.currentLocale));
 const total = imagenes.length;
 const textoFoto = (indice: number) =>
@@ -35,6 +37,7 @@ const proporcion = portadaCompleta ? `${portada.imagen.width} / ${portada.imagen
       <figure
         class:list={["galeria-promocion__principal", { "galeria-promocion__principal--completa": portadaCompleta }]}
         style={proporcion ? `--proporcion: ${proporcion}` : undefined}
+        data-vt-foto={claveTransicion}
       >
         {imagenes.map((foto, indice) => (
           <ImagenAdaptable

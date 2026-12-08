@@ -112,8 +112,11 @@ function iniciarRevelado() {
     return;
   }
 
-  // Si un bloque está dentro de otro, solo se anima el exterior.
-  const bloques = todos.filter((elemento) => !todos.some((otro) => otro !== elemento && otro.contains(elemento)));
+  // Si un bloque está dentro de otro, solo se anima el exterior. Los que ya
+  // llegan revelados (la tarjeta que viaja en una transición) no se animan.
+  const bloques = todos.filter(
+    (elemento) => !todos.some((otro) => otro !== elemento && otro.contains(elemento)) && !("revelado" in elemento.dataset),
+  );
 
   // La foto pequeña de cada capítulo espera oculta su propia animación.
   document

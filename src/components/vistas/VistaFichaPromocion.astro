@@ -64,7 +64,7 @@ const conHoteles = cantidadHoteles > 0;
     ]}
   />
 
-  <header class="ficha-promocion__cabeza">
+  <header class="ficha-promocion__cabeza" data-vt-pagina={`promocion:${promocion.slug}`}>
     <div class="ficha-promocion__etiquetas">
       <Etiqueta icono="calendario" tono="promocion">{vigencia}</Etiqueta>
       {
@@ -80,11 +80,11 @@ const conHoteles = cantidadHoteles > 0;
         )
       }
     </div>
-    <h1>{promocion.titulo}</h1>
+    <h1 data-vt-titulo={`promocion:${promocion.slug}`}>{promocion.titulo}</h1>
     {promocion.publico && <p class="ficha-promocion__publico">{promocion.publico}</p>}
   </header>
 
-  <GaleriaPromocion titulo={promocion.titulo} imagenes={promocion.imagenes} />
+  <GaleriaPromocion titulo={promocion.titulo} imagenes={promocion.imagenes} claveTransicion={`promocion:${promocion.slug}`} />
 
   <div class="ficha-promocion__rejilla">
     <section class="ficha-promocion__sobre" aria-labelledby="promocion-sobre">

@@ -21,6 +21,7 @@ import { Font, getImage } from "astro:assets";
 import "../estilos/global.scss";
 import Cabecera from "../components/navegacion/Cabecera.astro";
 import PiePagina from "../components/navegacion/PiePagina.astro";
+import TransicionesPagina from "../components/navegacion/TransicionesPagina.astro";
 import imagenSocialPorDefecto from "../assets/home/cover-hoteles-con-encanto-home.webp";
 import {
   schemaDestino,
@@ -188,19 +189,58 @@ const grafo = { "@context": "https://schema.org", "@graph": nodos };
         document.documentElement.classList.add("con-movimiento");
       }
     </script>
+
+    <!--
+      Transiciones entre páginas (cortina, tarjeta → ficha, hoja). La página no
+      se pinta hasta tener el contenido principal, para que la transición
+      encuentre la foto y el título de destino.
+    -->
+    <TransicionesPagina />
+    <link rel="expect" href="#fin-contenido" blocking="render" />
+
+    <!--
+      Navegación casi instantánea: Chrome y Edge preparan la página completa al
+      pasar el cursor (o al tocar) un enlace interno. Los demás navegadores
+      usan la precarga de Astro (prefetch en astro.config.mjs).
+    -->
+    <script type="speculationrules" is:inline>
+      {
+        "prerender": [
+          {
+            "source": "document",
+            "where": {
+              "and": [
+                { "href_matches": "/*" },
+                { "not": { "href_matches": "/keystatic*" } },
+                { "not": { "href_matches": "/api/*" } },
+                { "not": { "selector_matches": "[target=_blank], [download], [rel~=nofollow]" } }
+              ]
+            },
+            "eagerness": "moderate"
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <a class="saltar-contenido" href="#contenido">{t("accesibilidad.saltarAlContenido")}</a>
     <Cabecera />
     <main id="contenido">
       <slot />
+      <span id="fin-contenido" hidden></span>
     </main>
     <PiePagina />
 
     <script>
       // Revelados al hacer scroll, zoom de portada y demás movimientos.
+      // Si la página se preparó por adelantado (prerender), se espera a que
+      // la persona llegue a ella para que las animaciones se vean.
       import { iniciarMovimiento } from "../scripts/movimiento";
-      iniciarMovimiento();
+      if (document.prerendering) {
+        document.addEventListener("prerenderingchange", () => iniciarMovimiento(), { once: true });
+      } else {
+        iniciarMovimiento();
+      }
     </script>
   </body>
 </html>

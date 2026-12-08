@@ -25,7 +25,8 @@ const t = traductor(idioma);
 const enlaces = enlacesPrincipales(idioma);
 ---
 
-<header class="cabecera" data-cabecera>
+<!-- data-vt-cortina: sus enlaces cambian de página con la cortina (TransicionesPagina). -->
+<header class="cabecera" data-cabecera data-vt-cortina>
   <Contenedor class="cabecera__barra">
     <Logo />
 
@@ -94,6 +95,8 @@ const enlaces = enlacesPrincipales(idioma);
     z-index: 20;
     background: rgba(246, 242, 234, 0.94);
     backdrop-filter: saturate(1.4) blur(8px);
+    // Entre páginas la cabecera se queda en su sitio (ver TransicionesPagina).
+    view-transition-name: cabecera;
     transition:
       transform 0.35s var(--curva-salida),
       box-shadow 0.35s var(--curva-salida);

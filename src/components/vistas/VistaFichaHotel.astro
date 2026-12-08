@@ -123,7 +123,7 @@ const enlaceComoLlegar = `https://www.google.com/maps/dir/?api=1&destination=${e
     ]}
   />
 
-  <header class="ficha__cabeza">
+  <header class="ficha__cabeza" data-vt-pagina={`hotel:${hotel.slug}`}>
     <div class="ficha__etiquetas">
       {playa && <Etiqueta icono="olas">{playa}</Etiqueta>}
       <Etiqueta icono="estrella">{textoEstrellas}</Etiqueta>
@@ -135,14 +135,14 @@ const enlaceComoLlegar = `https://www.google.com/maps/dir/?api=1&destination=${e
         )
       }
     </div>
-    <h1 class="ficha__nombre">{hotel.nombre}</h1>
+    <h1 class="ficha__nombre" data-vt-titulo={`hotel:${hotel.slug}`}>{hotel.nombre}</h1>
     <p class="ficha__ubicacion">
       <Icono nombre="ubicacion" tamano={20} />
       {ubicacion}
     </p>
   </header>
 
-  <GaleriaFicha nombreHotel={hotel.nombre} fotos={hotel.fotos} />
+  <GaleriaFicha nombreHotel={hotel.nombre} fotos={hotel.fotos} claveTransicion={`hotel:${hotel.slug}`} />
 
   <div class="ficha__rejilla">
     <div class="ficha__principal">

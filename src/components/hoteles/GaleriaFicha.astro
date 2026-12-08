@@ -21,9 +21,11 @@ import { traductor } from "../../i18n/traducir";
 interface Props {
   nombreHotel: string;
   fotos: FotoHotel[];
+  /** Clave de transición: la foto principal recibe la de la tarjeta (ver TransicionesPagina). */
+  claveTransicion?: string;
 }
 
-const { nombreHotel, fotos } = Astro.props;
+const { nombreHotel, fotos, claveTransicion } = Astro.props;
 const t = traductor(idiomaDePagina(Astro.currentLocale));
 const mosaico = fotos.slice(0, 5);
 const total = fotos.length;
@@ -32,7 +34,7 @@ const tituloVisor = t("ficha.fotosDe").replace("{hotel}", nombreHotel);
 
 {
   total === 0 ? (
-    <div class="galeria-ficha galeria-ficha--vacia">
+    <div class="galeria-ficha galeria-ficha--vacia" data-vt-foto={claveTransicion}>
       <Icono nombre="foto" tamano={32} />
       <span>{t("ficha.sinFotos")}</span>
     </div>
@@ -43,6 +45,7 @@ const tituloVisor = t("ficha.fotosDe").replace("{hotel}", nombreHotel);
           type="button"
           class:list={["galeria-ficha__foto", `galeria-ficha__foto--${indice + 1}`]}
           data-abrir-foto={indice}
+          data-vt-foto={indice === 0 ? claveTransicion : undefined}
           aria-label={t("ficha.fotoNumero")
             .replace("{i}", String(indice + 1))
             .replace("{total}", String(total))}
