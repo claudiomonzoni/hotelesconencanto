@@ -1,8 +1,8 @@
 nombre: Posada Sánchez
+destacado: false
 categoria: '1'
 zona: centro
 cercaniaPlaya: no-indicado
-distanciaPlaya: null
 direccion: Palma de la India s/n Col, El Hujal
 codigoPostal: '40880'
 ubicacion:
@@ -11,26 +11,26 @@ ubicacion:
 contacto:
   whatsapp: '527551414426'
   telefonos:
-  - 755 544 6268
+    - 755 544 6268
   correo: hotelposadasanchez@gmail.com
-  sitioWeb: null
   redes: www.facebook.hotel posada sanchez
 unidades:
   habitaciones: 18
-  suites: null
-  bungalows: null
-  villas: null
 servicios:
-- aire-acondicionado
-- ventilador
-- tv-habitacion
-- tv-cable
-- telefono-lobby
-- caja-seguridad-recepcion
-- wifi-habitaciones
-- wifi-areas-comunes
-- estacionamiento
-fotos: []
+  - aire-acondicionado
+  - ventilador
+  - tv-habitacion
+  - tv-cable
+  - telefono-lobby
+  - caja-seguridad-recepcion
+  - wifi-habitaciones
+  - wifi-areas-comunes
+  - estacionamiento
+fotos:
+  - imagen: ../../../assets/hoteles/posada-sanchez/fotos/0/imagen.webp
+  - imagen: ../../../assets/hoteles/posada-sanchez/fotos/1/imagen.jpg
+  - imagen: ../../../assets/hoteles/posada-sanchez/fotos/2/imagen.webp
+  - imagen: ../../../assets/hoteles/posada-sanchez/fotos/3/imagen.webp
 es:
   resumen: Hotel familiar, limpio y cómodo, a precios accesibles.
 en:
