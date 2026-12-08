@@ -3,18 +3,18 @@
  * Etiqueta (pastilla de dato corto)
  * -----------------------------------------------------------------------------
  * Píldora con icono para datos de cabecera: playa, estrellas, vigencia de una
- * oferta… Tonos del prototipo:
+ * promoción… Tonos del prototipo:
  *   - normal: blanca con icono azul.
- *   - oferta: naranja suave con texto naranja (ofertas y vigencias).
+ *   - promoción: naranja suave con texto naranja (promociones y vigencias).
  *   - todos:  menta con texto marino ("Participan todos los hoteles").
  *
- * @example <Etiqueta icono="etiqueta" tono="oferta">3×2 en temporada baja</Etiqueta>
+ * @example <Etiqueta icono="etiqueta" tono="promoción">3×2 en temporada baja</Etiqueta>
  */
 import Icono, { type NombreIcono } from "./Icono.astro";
 
 interface Props {
   icono?: NombreIcono;
-  tono?: "normal" | "oferta" | "todos";
+  tono?: "normal" | "promocion" | "todos";
   class?: string;
 }
 
@@ -44,7 +44,7 @@ const { icono, tono = "normal", class: claseExtra } = Astro.props;
     }
   }
 
-  .etiqueta--oferta {
+  .etiqueta--promocion {
     background: color("acento-suave");
     color: color("acento-texto");
 

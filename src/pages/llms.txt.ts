@@ -13,7 +13,7 @@ import type { APIRoute } from "astro";
 import { opcionesServicios } from "../datos/catalogos";
 import { leerGuia } from "../datos/guia";
 import { leerHoteles, type Hotel } from "../datos/hoteles";
-import { leerOfertas, textoVigencia } from "../datos/ofertas";
+import { leerPromociones, textoVigencia } from "../datos/promociones";
 import { fichasHotelPublicadas, organizacion, seccionesPublicadas, urlAbsoluta, versionesDeSeccion } from "../datos/seo";
 import { rutaDe, type SeccionSitio } from "../i18n/rutas";
 import { traductor } from "../i18n/traducir";
@@ -22,7 +22,7 @@ import { traductor } from "../i18n/traducir";
 const nombresSeccion: Record<SeccionSitio, string> = {
   inicio: "Inicio: buscador de hoteles",
   hoteles: "Todos los hoteles y mapa",
-  ofertas: "Ofertas vigentes",
+  promociones: "Promociones vigentes",
   conoceZihuatanejo: "Guía de Zihuatanejo: cómo llegar, clima, qué comer, qué ver y qué hacer",
 };
 
@@ -46,24 +46,30 @@ function lineaHotel(hotel: Hotel, t: ReturnType<typeof traductor>): string {
 
 export const GET: APIRoute = async () => {
   const t = traductor("es");
-  const [guia, hoteles, ofertas] = await Promise.all([leerGuia("es"), leerHoteles("es"), leerOfertas("es")]);
+  const [guia, hoteles, promociones] = await Promise.all([leerGuia("es"), leerHoteles("es"), leerPromociones("es")]);
 
-  // Ofertas vigentes o próximas (sección opcional: solo si hay).
-  const bloqueOfertas =
-    ofertas.length === 0
+  // Promociones vigentes o próximas (sección opcional: solo si hay).
+  const bloquePromociones =
+    promociones.length === 0
       ? ""
       : `
-## Ofertas vigentes (${ofertas.length})
+## Promociones vigentes (${promociones.length})
 
-Cada hotel confirma disponibilidad y condiciones al consultar.
+Ofertas de hoteles, vuelos y eventos del destino. En las ofertas de hotel, cada hotel confirma disponibilidad y condiciones al consultar.
 
-${ofertas
-  .map((oferta) => {
-    const quienes = oferta.todosLosHoteles
+${promociones
+  .map((promocion) => {
+    const quienes = promocion.todosLosHoteles
       ? "todos los hoteles de la asociación"
-      : oferta.hoteles.map((hotel) => hotel.nombre).join(", ");
-    const enlace = urlAbsoluta(rutaDe("ofertas", "es", { detalle: oferta.slug }));
-    return `- [${oferta.titulo}](${enlace}) (${textoVigencia(oferta, "es", t("ofertas.rango"))}; participan: ${quienes}): ${oferta.resumen}`;
+      : promocion.hoteles.map((hotel) => hotel.nombre).join(", ");
+    const detalles = [
+      t(`promociones.tipo.${promocion.tipo}`),
+      textoVigencia(promocion, "es", t("promociones.rango")),
+      promocion.publico,
+      quienes && `participan: ${quienes}`,
+    ].filter(Boolean);
+    const enlace = urlAbsoluta(rutaDe("promociones", "es", { detalle: promocion.slug }));
+    return `- [${promocion.titulo}](${enlace}) (${detalles.join("; ")}): ${promocion.resumen}`;
   })
   .join("\n")}
 `;
@@ -96,7 +102,7 @@ ${paginas.join("\n")}
 ## Hoteles de la asociación (${hoteles.length})
 
 ${hoteles.map((hotel) => lineaHotel(hotel, t)).join("\n")}
-${bloqueOfertas}
+${bloquePromociones}
 ## Zihuatanejo en datos
 
 ${guia.datosClave.map((dato) => `- ${dato.etiqueta}: ${dato.valor}`).join("\n")}

@@ -29,7 +29,7 @@ export function enlacesPrincipales(idioma: Idioma): EnlaceNavegacion[] {
       seccion: "conoceZihuatanejo",
       esAncla: false,
     },
-    { claveTexto: "navegacion.ofertas", url: rutaDe("ofertas", idioma), seccion: "ofertas", esAncla: false },
+    { claveTexto: "navegacion.promociones", url: rutaDe("promociones", idioma), seccion: "promociones", esAncla: false },
     {
       claveTexto: "navegacion.eventos",
       url: rutaDe("inicio", idioma, { ancla: "eventos" }),

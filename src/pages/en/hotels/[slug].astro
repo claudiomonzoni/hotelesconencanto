@@ -10,7 +10,7 @@ import { getImage } from "astro:assets";
 import LayoutBase from "../../../layouts/LayoutBase.astro";
 import VistaFichaHotel from "../../../components/vistas/VistaFichaHotel.astro";
 import { datosEstructuradosHotel, leerHoteles, type Hotel } from "../../../datos/hoteles";
-import { leerOfertas, ofertasDeHotel } from "../../../datos/ofertas";
+import { leerPromociones, promocionesDeHotel } from "../../../datos/promociones";
 import { idiomaDePagina } from "../../../i18n/idiomas";
 import { rutaDe } from "../../../i18n/rutas";
 import { traductor } from "../../../i18n/traducir";
@@ -24,7 +24,7 @@ const { hotel } = Astro.props as { hotel: Hotel };
 const idioma = idiomaDePagina(Astro.currentLocale);
 const t = traductor(idioma);
 const urlFicha = new URL(rutaDe("hoteles", idioma, { detalle: hotel.slug }), Astro.site).href;
-const ofertas = ofertasDeHotel(await leerOfertas(idioma), hotel.slug);
+const promociones = promocionesDeHotel(await leerPromociones(idioma), hotel.slug);
 
 // Fotos en URL absoluta (1200 px, JPG) para el JSON-LD.
 const fotosAbsolutas = await Promise.all(
@@ -47,5 +47,5 @@ const fotosAbsolutas = await Promise.all(
   ]}
   datosEstructurados={datosEstructuradosHotel(hotel, urlFicha, fotosAbsolutas, (servicio) => t(`servicio.${servicio}`))}
 >
-  <VistaFichaHotel hotel={hotel} ofertas={ofertas} />
+  <VistaFichaHotel hotel={hotel} promociones={promociones} />
 </LayoutBase>

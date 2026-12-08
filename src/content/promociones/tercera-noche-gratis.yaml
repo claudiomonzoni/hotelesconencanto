@@ -1,3 +1,8 @@
+tipo: hotel
+idiomas:
+  - es
+  - en
+  - fr
 nombre: "Tercera noche gratis"
 desde: 2027-05-01
 hasta: 2027-06-30
@@ -34,9 +39,9 @@ condiciones:
     en: "Not valid on long weekends or holidays"
     fr: "Hors ponts et jours fériés"
 imagenes:
-  - imagen: ../../assets/ofertas/tercera-noche-gratis/playa-avion.jpg
+  - imagen: ../../assets/promociones/tercera-noche-gratis/playa-avion.jpg
     textoAlternativo: "Playa con palmeras y un avión cruzando el cielo"
-  - imagen: ../../assets/ofertas/tercera-noche-gratis/bahia-atardecer.jpg
+  - imagen: ../../assets/promociones/tercera-noche-gratis/bahia-atardecer.jpg
     textoAlternativo: "Bahía de Zihuatanejo al atardecer"
-  - imagen: ../../assets/ofertas/tercera-noche-gratis/hotel-alberca.jpg
+  - imagen: ../../assets/promociones/tercera-noche-gratis/hotel-alberca.jpg
     textoAlternativo: "Alberca de hotel con palapa"

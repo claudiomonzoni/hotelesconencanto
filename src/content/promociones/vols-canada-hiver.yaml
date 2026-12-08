@@ -1,0 +1,24 @@
+tipo: vuelos
+idiomas:
+  - fr
+nombre: "Vuelos de temporada desde Canadá (invierno)"
+desde: 2026-12-01
+hasta: 2027-04-30
+todosLosHoteles: false
+hoteles: []
+publico:
+  fr: "Exclusif pour les voyageurs du Canada"
+titulo:
+  fr: "Cet hiver, envolez-vous du Canada vers Ixtapa Zihuatanejo"
+resumen:
+  fr: "Air Canada, Aeroméxico et WestJet relient le Canada à la côte Pacifique du Mexique pendant la saison d’hiver."
+descripcion:
+  fr: "Ixtapa Zihuatanejo est l’échappée hivernale parfaite sur le Pacifique mexicain : deux destinations en une seule escapade. D’un côté, le luxe moderne des complexes hôteliers et des terrains de golf d’Ixtapa ; de l’autre, la magie authentique et le charme local du village de pêcheurs de Zihuatanejo.\n\nPendant la saison d’hiver, Air Canada, Aeroméxico et WestJet proposent des vols depuis plusieurs villes canadiennes. Plongée, pêche, surf, golf ou simplement la plage : choisissez votre hôtel parmi ceux de l’association et demandez votre tarif directement à l’hôtel par WhatsApp, sans intermédiaire."
+condiciones:
+  - fr: "Vols saisonniers d’hiver ; villes, horaires et tarifs selon chaque compagnie aérienne"
+  - fr: "La réservation du vol se fait directement auprès de la compagnie"
+  - fr: "L’hébergement se réserve à part, directement auprès de chaque hôtel"
+imagenes:
+  - imagen: ../../assets/promociones/vols-canada-hiver/affiche-canada-ixtapa-zihuatanejo.webp
+    textoAlternativo: "Affiche : carte de l’Amérique du Nord avec des routes aériennes du Canada vers Ixtapa Zihuatanejo, sur la côte Pacifique du Mexique, avec les logos d’Air Canada, Aeroméxico et WestJet"
+    completa: true

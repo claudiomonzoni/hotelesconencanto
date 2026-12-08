@@ -23,7 +23,7 @@
 import Boton from "../ui/Boton.astro";
 import Icono from "../ui/Icono.astro";
 import type { Hotel } from "../../datos/hoteles";
-import type { Oferta } from "../../datos/ofertas";
+import type { Promocion } from "../../datos/promociones";
 import { enlaceTelefono, enlaceWhatsapp, whatsappLegible } from "../../datos/presentacion-hotel";
 import { datosIdiomas, idiomaDePagina } from "../../i18n/idiomas";
 import { traductor } from "../../i18n/traducir";
@@ -32,13 +32,13 @@ import type { ClaveTexto } from "../../i18n/textos/es";
 interface Props {
   hotel: Hotel;
   /**
-   * Ofertas en las que participa el hotel. Si se llega desde una oferta
-   * (?oferta=<slug>), el mensaje de WhatsApp la menciona.
+   * Promociones en las que participa el hotel. Si se llega desde una promoción
+   * (?promoción=<slug>), el mensaje de WhatsApp la menciona.
    */
-  ofertas?: Oferta[];
+  promociones?: Promocion[];
 }
 
-const { hotel, ofertas = [] } = Astro.props;
+const { hotel, promociones = [] } = Astro.props;
 const idioma = idiomaDePagina(Astro.currentLocale);
 const t = traductor(idioma);
 
@@ -54,7 +54,7 @@ const clavesCliente = [
   "consulta.msgFechas",
   "consulta.msgSinFechas",
   "consulta.msgPara",
-  "consulta.msgOferta",
+  "consulta.msgPromocion",
   "consulta.noches",
   "consulta.noche",
   "consulta.adultosN",
@@ -78,7 +78,7 @@ const configuracion = {
   whatsapp: hotel.whatsapp,
   idioma: datosIdiomas[idioma].codigo,
   textos: textosCliente,
-  ofertas: Object.fromEntries(ofertas.map((oferta) => [oferta.slug, oferta.titulo])),
+  promociones: Object.fromEntries(promociones.map((promocion) => [promocion.slug, promocion.titulo])),
 };
 
 const mensajeInicial = `${t("consulta.msgHola").replace("{hotel}", hotel.nombre)} ${t("consulta.msgRapido")}`;
@@ -323,8 +323,8 @@ const garantias: ClaveTexto[] = ["consulta.garantia1", "consulta.garantia2", "co
     whatsapp: string;
     idioma: string;
     textos: Record<string, string>;
-    /** slug → título de las ofertas en las que participa el hotel. */
-    ofertas: Record<string, string>;
+    /** slug → título de las promociones en las que participa el hotel. */
+    promociones: Record<string, string>;
   }
 
   interface Estancia {
@@ -344,7 +344,7 @@ const garantias: ClaveTexto[] = ["consulta.garantia1", "consulta.garantia2", "co
   if (consulta) iniciarConsulta(consulta);
 
   function iniciarConsulta(raiz: HTMLElement) {
-    const { hotel, whatsapp, idioma, textos, ofertas } = JSON.parse(raiz.dataset.configuracion ?? "{}") as Configuracion;
+    const { hotel, whatsapp, idioma, textos, promociones } = JSON.parse(raiz.dataset.configuracion ?? "{}") as Configuracion;
     /** Texto con marcadores {clave} reemplazados. */
     const texto = (clave: string, valores: Record<string, string | number> = {}) =>
       Object.entries(valores).reduce((resultado, [marca, valor]) => resultado.replace(`{${marca}}`, String(valor)), textos[clave] ?? "");
@@ -405,11 +405,11 @@ const garantias: ClaveTexto[] = ["consulta.garantia1", "consulta.garantia2", "co
       return huespedes;
     };
 
-    // Oferta de la que viene el visitante (?oferta=<slug>), si aplica en este hotel.
-    const tituloOferta = ofertas[new URLSearchParams(location.search).get("oferta") ?? ""];
-    const conOferta = (mensaje: string) => (tituloOferta ? `${mensaje} ${texto("msgOferta", { oferta: tituloOferta })}` : mensaje);
+    // Promoción de la que viene el visitante (?promoción=<slug>), si aplica en este hotel.
+    const tituloPromocion = promociones[new URLSearchParams(location.search).get("promocion") ?? ""];
+    const conPromocion = (mensaje: string) => (tituloPromocion ? `${mensaje} ${texto("msgPromocion", { promocion: tituloPromocion })}` : mensaje);
 
-    const textoMensaje = () => conOferta(textoMensajeBase());
+    const textoMensaje = () => conPromocion(textoMensajeBase());
     const textoMensajeBase = () => {
       const saludo = texto("msgHola", { hotel });
       if (estancia.modo === "directo") return `${saludo} ${texto("msgRapido")}`;

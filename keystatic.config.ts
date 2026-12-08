@@ -28,6 +28,7 @@ import {
   opcionesIconosGuia,
   opcionesServicios,
   opcionesTonoTemporada,
+  opcionesTipoPromocion,
   opcionesZonas,
 } from "./src/datos/catalogos";
 
@@ -274,34 +275,58 @@ export default config({
     }),
 
     /**
-     * Ofertas de temporada (/ofertas, /en/offers, /fr/offres y carrusel del
-     * inicio). Cada oferta es un archivo src/content/ofertas/<slug>.yaml y se
-     * liga a uno, varios o todos los hoteles:
-     *   - "Participan todos los hoteles": aplica a todos, incluidos los que se
-     *     agreguen después.
-     *   - Si no, se eligen hoteles de la lista. La lista sale de la colección
-     *     "Hoteles": un hotel nuevo aparece solo y uno borrado deja de poder
-     *     elegirse (si quedó ligado, el sitio lo ignora).
-     * Las ofertas vencidas se ocultan solas al publicar de nuevo.
+     * Promociones (/promociones, /en/promotions, /fr/promotions y carrusel del
+     * inicio). Cada una es un archivo src/content/promociones/<slug>.yaml.
+     *
+     * Tipos:
+     *   - Oferta de hotel: se liga a uno, varios o todos los hoteles (al menos
+     *     uno). La lista sale de la colección "Hoteles": uno nuevo aparece solo
+     *     y uno borrado deja de poder elegirse (si quedó ligado, se ignora).
+     *   - Vuelos, Evento o activación, Promoción del destino: los hoteles son
+     *     opcionales y pueden llevar un botón a un enlace externo.
+     *
+     * "Se publica en" decide en qué idiomas aparece (p. ej. solo en francés
+     * para una promoción exclusiva para Canadá). Las vencidas se ocultan solas
+     * al publicar de nuevo.
      */
-    ofertas: collection({
-      label: "Ofertas",
+    promociones: collection({
+      label: "Promociones",
       slugField: "nombre",
-      path: "src/content/ofertas/*",
+      path: "src/content/promociones/*",
       format: { data: "yaml" },
-      columns: ["nombre", "hasta"],
+      columns: ["nombre", "tipo", "hasta"],
       schema: {
         nombre: fields.slug({
           name: { label: "Nombre interno", description: "Solo para identificarla en el panel.", validation: { isRequired: true } },
           slug: {
             label: "Identificador en la URL",
-            description: "Se usa en /ofertas/<identificador>, /en/offers/<identificador> y /fr/offres/<identificador>.",
+            description: "Se usa en /promociones/<identificador>, /en/promotions/<identificador> y /fr/promotions/<identificador>.",
           },
+        }),
+        tipo: fields.select({
+          label: "Tipo de promoción",
+          description: "Las ofertas de hotel necesitan al menos un hotel; los demás tipos no.",
+          options: opcionesTipoPromocion,
+          defaultValue: "hotel",
+        }),
+        idiomas: fields.multiselect({
+          label: "Se publica en",
+          description: "Desmarca los idiomas donde no debe aparecer. Ej.: solo Français para una promoción exclusiva para Canadá.",
+          options: [
+            { label: "Español", value: "es" },
+            { label: "English", value: "en" },
+            { label: "Français", value: "fr" },
+          ],
+          defaultValue: ["es", "en", "fr"],
+        }),
+        publico: textoTrilingue("Público o lugar (opcional)", {
+          obligatorio: false,
+          descripcion: "Una línea corta bajo el título. Ej.: Exclusivo para viajeros de Canadá · Activación en Monterrey.",
         }),
         desde: fields.date({ label: "Vigente desde", validation: { isRequired: true } }),
         hasta: fields.date({
           label: "Vigente hasta",
-          description: "Al pasar esta fecha la oferta deja de mostrarse.",
+          description: "Al pasar esta fecha la promoción deja de mostrarse.",
           validation: { isRequired: true },
         }),
         todosLosHoteles: fields.checkbox({
@@ -317,40 +342,69 @@ export default config({
           }),
           {
             label: "Hoteles que participan",
-            description: "Elige uno o varios. Solo se usa si no está marcado \"Participan todos los hoteles\".",
+            description:
+              "Obligatorio en ofertas de hotel (uno o varios); opcional en los demás tipos. Solo se usa si no está marcado \"Participan todos los hoteles\".",
             itemLabel: (hotel) => hotel.value ?? "Elige un hotel",
           },
         ),
-        titulo: textoTrilingue("Título", { descripcion: "Corto y claro. Ej.: 3×2 en temporada baja." }),
+        titulo: textoTrilingue("Título", {
+          obligatorio: false,
+          descripcion: "Corto y claro. Llénalo al menos en los idiomas donde se publica. Ej.: 3×2 en temporada baja.",
+        }),
         resumen: textoTrilingue("Resumen", {
           largo: true,
-          descripcion: "Una o dos frases para la tarjeta de la oferta.",
+          obligatorio: false,
+          descripcion: "Una o dos frases para la tarjeta.",
         }),
         descripcion: textoTrilingue("Sobre la promoción", {
           largo: true,
-          descripcion: "Texto de la página de la oferta. Separa párrafos con una línea en blanco.",
+          obligatorio: false,
+          descripcion: "Texto de la página de la promoción. Separa párrafos con una línea en blanco.",
         }),
-        condiciones: fields.array(textoTrilingue("Condición"), {
+        accion: fields.object(
+          {
+            texto: textoTrilingue("Texto del botón", {
+              obligatorio: false,
+              descripcion: "Ej.: Reservar vuelo · Regístrate. Si lo dejas vacío dice «Más información».",
+            }),
+            enlace: fields.url({
+              label: "Enlace",
+              description: "Página externa a la que lleva el botón (aerolínea, registro…). Déjalo vacío si no aplica.",
+            }),
+          },
+          {
+            label: "Botón de acción (opcional)",
+            description: "Para vuelos, eventos y promociones del destino. Las ofertas de hotel usan el WhatsApp de cada hotel.",
+          },
+        ),
+        condiciones: fields.array(textoTrilingue("Condición", { obligatorio: false }), {
           label: "Condiciones",
           description: "Una condición por elemento. Ej.: Mínimo 3 noches.",
-          itemLabel: (condicion) => condicion.fields.es.value || "Condición",
+          itemLabel: (condicion) =>
+            condicion.fields.es.value || condicion.fields.en.value || condicion.fields.fr.value || "Condición",
         }),
         imagenes: fields.array(
           fields.object({
             imagen: fields.image({
               label: "Imagen",
-              directory: "src/assets/ofertas",
-              publicPath: "../../assets/ofertas/",
+              directory: "src/assets/promociones",
+              publicPath: "../../assets/promociones/",
               validation: { isRequired: true },
             }),
             textoAlternativo: fields.text({
               label: "Texto alternativo",
               description: "Describe la foto para personas que no la ven.",
             }),
+            completa: fields.checkbox({
+              label: "Mostrar completa, sin recortar",
+              description: "Para avisos o carteles con texto: en la página de la promoción se ve la imagen entera.",
+              defaultValue: false,
+            }),
           }),
           {
             label: "Imágenes",
-            description: "La primera es la portada. Si no hay, se usa la foto de un hotel participante.",
+            description:
+              "La primera es la portada. En ofertas de hotel, si no hay, se usa la foto de un hotel participante; en los demás tipos agrega al menos una.",
             itemLabel: (foto) => foto.fields.textoAlternativo.value || "Imagen",
           },
         ),

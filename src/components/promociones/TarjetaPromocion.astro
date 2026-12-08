@@ -1,24 +1,28 @@
 ---
 /**
- * Tarjeta de oferta
+ * Tarjeta de promoción
  * -----------------------------------------------------------------------------
  * Diseño del prototipo de Open Design (offerCard): foto vertical con degradado
- * azul, vigencia y título encima, insignia menta "Participan todos los
- * hoteles" si aplica y flecha "ir". Debajo, el resumen y quién participa.
- * Toda la tarjeta enlaza a la página de la oferta.
+ * azul, vigencia y título encima, insignia y flecha "ir". Debajo, el resumen y
+ * quién participa.
  *
- * La usan el carrusel del inicio, /ofertas y "Otras ofertas".
+ * Insignia: menta "Participan todos los hoteles" si aplica; en vuelos, eventos
+ * y promociones del destino, el tipo con su icono. Si no hay hoteles, el pie
+ * muestra el público o lugar ("Exclusivo para viajeros de Canadá").
+ * Toda la tarjeta enlaza a la página de la promoción.
+ *
+ * La usan el carrusel del inicio, /promociones y "Otras promociones".
  */
 import Icono from "../ui/Icono.astro";
 import ImagenAdaptable from "../ui/ImagenAdaptable.astro";
-import { textoVigencia, type Oferta } from "../../datos/ofertas";
+import { iconoTipoPromocion, textoVigencia, type Promocion } from "../../datos/promociones";
 import { idiomaDePagina } from "../../i18n/idiomas";
 import { rutaDe } from "../../i18n/rutas";
 import { traductor } from "../../i18n/traducir";
 
 interface Props {
-  oferta: Oferta;
-  /** Nivel del título: 2 en /ofertas (bajo el h1), 3 dentro de secciones. */
+  promocion: Promocion;
+  /** Nivel del título: 2 en /promociones (bajo el h1), 3 dentro de secciones. */
   nivel?: 2 | 3;
   /** Ancho con que se muestra la foto (atributo sizes). */
   tamanos?: string;
@@ -28,7 +32,7 @@ interface Props {
 }
 
 const {
-  oferta,
+  promocion,
   nivel = 3,
   tamanos = "(min-width: 1024px) 380px, (min-width: 768px) 46vw, 92vw",
   prioridad = false,
@@ -38,35 +42,46 @@ const idioma = idiomaDePagina(Astro.currentLocale);
 const t = traductor(idioma);
 
 const Titulo = nivel === 2 ? "h2" : "h3";
-const portada = oferta.imagenes[0];
-const quienes = oferta.todosLosHoteles
-  ? t("ofertas.todosParticipan")
-  : oferta.hoteles.length === 1
-    ? oferta.hoteles[0].nombre
-    : t("ofertas.hotelesParticipan").replace("{cantidad}", String(oferta.hoteles.length));
+const portada = promocion.imagenes[0];
+const quienes = promocion.todosLosHoteles
+  ? t("promociones.todosParticipan")
+  : promocion.hoteles.length === 1
+    ? promocion.hoteles[0].nombre
+    : promocion.hoteles.length > 1
+      ? t("promociones.hotelesParticipan").replace("{cantidad}", String(promocion.hoteles.length))
+      : promocion.publico || t("promociones.verPromocion");
+const mostrarTipo = !promocion.todosLosHoteles && promocion.tipo !== "hotel";
 ---
 
-<a class:list={["tarjeta-oferta", claseExtra]} href={rutaDe("ofertas", idioma, { detalle: oferta.slug })}>
-  <div class="tarjeta-oferta__media">
-    {portada && <ImagenAdaptable imagen={portada.imagen} alt="" tamanos={tamanos} prioridad={prioridad} class="tarjeta-oferta__imagen" />}
-    <span class="tarjeta-oferta__sombra" aria-hidden="true"></span>
+<a class:list={["tarjeta-promocion", claseExtra]} href={rutaDe("promociones", idioma, { detalle: promocion.slug })}>
+  <div class="tarjeta-promocion__media">
+    {portada && <ImagenAdaptable imagen={portada.imagen} alt="" tamanos={tamanos} prioridad={prioridad} class="tarjeta-promocion__imagen" />}
+    <span class="tarjeta-promocion__sombra" aria-hidden="true"></span>
     {
-      oferta.todosLosHoteles && (
-        <span class="tarjeta-oferta__todos">
+      promocion.todosLosHoteles && (
+        <span class="tarjeta-promocion__insignia">
           <Icono nombre="palomita" tamano={15} />
-          {t("ofertas.todosParticipan")}
+          {t("promociones.todosParticipan")}
         </span>
       )
     }
-    <span class="tarjeta-oferta__ir" aria-hidden="true"><Icono nombre="flecha-diagonal" tamano={18} /></span>
-    <div class="tarjeta-oferta__texto">
-      <small>{textoVigencia(oferta, idioma, t("ofertas.rango"))}</small>
-      <Titulo class="tarjeta-oferta__titulo">{oferta.titulo}</Titulo>
+    {
+      mostrarTipo && (
+        <span class="tarjeta-promocion__insignia tarjeta-promocion__insignia--tipo">
+          <Icono nombre={iconoTipoPromocion[promocion.tipo]} tamano={15} />
+          {t(`promociones.tipo.${promocion.tipo}`)}
+        </span>
+      )
+    }
+    <span class="tarjeta-promocion__ir" aria-hidden="true"><Icono nombre="flecha-diagonal" tamano={18} /></span>
+    <div class="tarjeta-promocion__texto">
+      <small>{textoVigencia(promocion, idioma, t("promociones.rango"))}</small>
+      <Titulo class="tarjeta-promocion__titulo">{promocion.titulo}</Titulo>
     </div>
   </div>
-  <div class="tarjeta-oferta__pie">
-    {oferta.resumen && <p>{oferta.resumen}</p>}
-    <span class="tarjeta-oferta__quienes">
+  <div class="tarjeta-promocion__pie">
+    {promocion.resumen && <p>{promocion.resumen}</p>}
+    <span class="tarjeta-promocion__quienes">
       {quienes}
       <Icono nombre="flecha-derecha" tamano={16} />
     </span>
@@ -74,7 +89,7 @@ const quienes = oferta.todosLosHoteles
 </a>
 
 <style lang="scss">
-  .tarjeta-oferta {
+  .tarjeta-promocion {
     position: relative;
     display: grid;
     align-content: start;
@@ -86,7 +101,7 @@ const quienes = oferta.todosLosHoteles
     &:focus-visible {
       outline: none;
 
-      .tarjeta-oferta__media {
+      .tarjeta-promocion__media {
         outline: 3px solid color("acento");
         outline-offset: 3px;
       }
@@ -94,11 +109,11 @@ const quienes = oferta.todosLosHoteles
 
     @include con-puntero {
       &:hover {
-        :global(.tarjeta-oferta__imagen) {
+        :global(.tarjeta-promocion__imagen) {
           transform: scale(1.03);
         }
 
-        .tarjeta-oferta__ir {
+        .tarjeta-promocion__ir {
           background: color("primario");
           color: color("superficie");
         }
@@ -106,7 +121,7 @@ const quienes = oferta.todosLosHoteles
     }
   }
 
-  .tarjeta-oferta__media {
+  .tarjeta-promocion__media {
     position: relative;
     aspect-ratio: 20 / 21;
     overflow: hidden;
@@ -114,7 +129,7 @@ const quienes = oferta.todosLosHoteles
     background: color("marino");
   }
 
-  .tarjeta-oferta__media :global(.tarjeta-oferta__imagen) {
+  .tarjeta-promocion__media :global(.tarjeta-promocion__imagen) {
     display: block;
     width: 100%;
     height: 100%;
@@ -123,7 +138,7 @@ const quienes = oferta.todosLosHoteles
   }
 
   // Degradado azul para que el texto blanco se lea sobre cualquier foto.
-  .tarjeta-oferta__sombra {
+  .tarjeta-promocion__sombra {
     position: absolute;
     right: 0;
     bottom: 0;
@@ -137,7 +152,7 @@ const quienes = oferta.todosLosHoteles
     );
   }
 
-  .tarjeta-oferta__todos {
+  .tarjeta-promocion__insignia {
     position: absolute;
     top: 10px;
     left: 10px;
@@ -155,7 +170,13 @@ const quienes = oferta.todosLosHoteles
     line-height: 1.3;
   }
 
-  .tarjeta-oferta__ir {
+  // Tipo de promoción (vuelos, evento, destino): blanco con texto azul.
+  .tarjeta-promocion__insignia--tipo {
+    background: color("superficie");
+    color: color("primario");
+  }
+
+  .tarjeta-promocion__ir {
     position: absolute;
     top: espacio(4);
     right: espacio(4);
@@ -171,7 +192,7 @@ const quienes = oferta.todosLosHoteles
     @include transicion(background-color, color);
   }
 
-  .tarjeta-oferta__texto {
+  .tarjeta-promocion__texto {
     position: absolute;
     right: espacio(5);
     bottom: espacio(5);
@@ -186,13 +207,13 @@ const quienes = oferta.todosLosHoteles
     }
   }
 
-  .tarjeta-oferta__titulo {
+  .tarjeta-promocion__titulo {
     color: color("superficie");
     font-size: texto("muy-grande");
     line-height: 1.2;
   }
 
-  .tarjeta-oferta__pie {
+  .tarjeta-promocion__pie {
     display: grid;
     gap: 6px;
 
@@ -201,7 +222,7 @@ const quienes = oferta.todosLosHoteles
     }
   }
 
-  .tarjeta-oferta__quienes {
+  .tarjeta-promocion__quienes {
     display: inline-flex;
     align-items: center;
     gap: 6px;

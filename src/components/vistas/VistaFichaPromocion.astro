@@ -1,0 +1,393 @@
+---
+/**
+ * Vista: página de una promoción (/promociones/<slug>/)
+ * -----------------------------------------------------------------------------
+ * Diseño del prototipo de Open Design (viewOffer):
+ *   1. Migas: "Volver" e Inicio / Promociones / Promoción.
+ *   2. Cabecera: vigencia, tipo y quién participa como etiquetas; título y,
+ *      si lo hay, el público o lugar.
+ *   3. Galería: foto grande + miniaturas.
+ *   4. Dos columnas: "Sobre la promoción" y los hoteles que participan a la
+ *      izquierda; a la derecha la tarjeta fija de condiciones (vigencia,
+ *      condiciones y botón). En tableta y celular el orden es: sobre →
+ *      condiciones → hoteles.
+ *      Botón: el de acción si la promoción tiene enlace (reservar un vuelo,
+ *      registrarse…); si no, "Ver hoteles con esta promoción". Sin hoteles
+ *      (vuelos, eventos, destino) no hay lista de hoteles ni nota de WhatsApp.
+ *   5. "Otras promociones" (fondo arena).
+ *
+ * Las tarjetas de hotel enlazan con ?promocion=<slug> para que el mensaje de
+ * WhatsApp de la ficha mencione la promoción.
+ */
+import Boton from "../ui/Boton.astro";
+import Contenedor from "../ui/Contenedor.astro";
+import EncabezadoSeccion from "../ui/EncabezadoSeccion.astro";
+import Etiqueta from "../ui/Etiqueta.astro";
+import Icono from "../ui/Icono.astro";
+import Migas from "../ui/Migas.astro";
+import Seccion from "../ui/Seccion.astro";
+import GaleriaPromocion from "../promociones/GaleriaPromocion.astro";
+import TarjetaPromocion from "../promociones/TarjetaPromocion.astro";
+import TarjetaHotel from "../hoteles/TarjetaHotel.astro";
+import { iconoTipoPromocion, textoVigencia, type Promocion } from "../../datos/promociones";
+import { idiomaDePagina } from "../../i18n/idiomas";
+import { rutaDe } from "../../i18n/rutas";
+import { traductor } from "../../i18n/traducir";
+
+interface Props {
+  promocion: Promocion;
+  /** Hasta 3 promociones más para "Otras promociones". */
+  otras: Promocion[];
+}
+
+const { promocion, otras } = Astro.props;
+const idioma = idiomaDePagina(Astro.currentLocale);
+const t = traductor(idioma);
+
+const rutaPromociones = rutaDe("promociones", idioma);
+const vigencia = textoVigencia(promocion, idioma, t("promociones.rango"));
+const cantidadHoteles = promocion.hoteles.length;
+const textoParticipan =
+  cantidadHoteles === 1 ? t("promociones.hotelParticipa") : t("promociones.hotelesParticipan").replace("{cantidad}", String(cantidadHoteles));
+// Si participan todos, se muestran 4 hoteles y un botón al listado completo.
+const hotelesVisibles = promocion.todosLosHoteles ? promocion.hoteles.slice(0, 4) : promocion.hoteles;
+const conHoteles = cantidadHoteles > 0;
+---
+
+<Contenedor class="ficha-promocion">
+  <Migas
+    volver={{ ruta: rutaPromociones, texto: t("ficha.volver") }}
+    migas={[
+      { nombre: t("navegacion.inicio"), ruta: rutaDe("inicio", idioma) },
+      { nombre: t("navegacion.promociones"), ruta: rutaPromociones },
+      { nombre: promocion.titulo },
+    ]}
+  />
+
+  <header class="ficha-promocion__cabeza">
+    <div class="ficha-promocion__etiquetas">
+      <Etiqueta icono="calendario" tono="promocion">{vigencia}</Etiqueta>
+      {
+        promocion.tipo !== "hotel" && (
+          <Etiqueta icono={iconoTipoPromocion[promocion.tipo]}>{t(`promociones.tipo.${promocion.tipo}`)}</Etiqueta>
+        )
+      }
+      {
+        promocion.todosLosHoteles ? (
+          <Etiqueta icono="palomita" tono="todos">{t("promociones.todosParticipan")}</Etiqueta>
+        ) : (
+          conHoteles && <Etiqueta icono="etiqueta">{textoParticipan}</Etiqueta>
+        )
+      }
+    </div>
+    <h1>{promocion.titulo}</h1>
+    {promocion.publico && <p class="ficha-promocion__publico">{promocion.publico}</p>}
+  </header>
+
+  <GaleriaPromocion titulo={promocion.titulo} imagenes={promocion.imagenes} />
+
+  <div class="ficha-promocion__rejilla">
+    <section class="ficha-promocion__sobre" aria-labelledby="promocion-sobre">
+      <h2 id="promocion-sobre">{t("promociones.sobre")}</h2>
+      {(promocion.parrafos.length > 0 ? promocion.parrafos : [promocion.resumen]).map((parrafo) => <p class="ficha-promocion__entrada">{parrafo}</p>)}
+      {conHoteles && <p class="ficha-promocion__mencion">{t("promociones.mencion")}</p>}
+    </section>
+
+    <aside class="ficha-promocion__condiciones" aria-labelledby="promocion-condiciones">
+      <div class="tarjeta-condiciones">
+        <div class="tarjeta-condiciones__dato">
+          <small>{t("promociones.vigencia")}</small>
+          <strong>{vigencia}</strong>
+        </div>
+        {
+          promocion.condiciones.length > 0 && (
+            <>
+              <h2 id="promocion-condiciones">{t("promociones.condiciones")}</h2>
+              <ul class="tarjeta-condiciones__lista">
+                {promocion.condiciones.map((condicion) => (
+                  <li>
+                    <Icono nombre="palomita" tamano={18} />
+                    <span>{condicion}</span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )
+        }
+        {
+          conHoteles && (
+            <p class="tarjeta-condiciones__nota" id={promocion.condiciones.length > 0 ? undefined : "promocion-condiciones"}>
+              {t("promociones.condicionesNota")}
+            </p>
+          )
+        }
+        {
+          promocion.accion ? (
+            <Boton
+              enlace={promocion.accion.enlace}
+              icono="flecha-diagonal"
+              anchoCompleto
+              target="_blank"
+              rel="noopener"
+              aria-label={`${promocion.accion.texto || t("promociones.masInfo")} ${t("promociones.enlaceExterno")}`}
+            >
+              {promocion.accion.texto || t("promociones.masInfo")}
+            </Boton>
+          ) : (
+            conHoteles && (
+              <Boton enlace="#hoteles-promocion" icono="flecha-derecha" anchoCompleto>
+                {t("promociones.verHoteles")}
+              </Boton>
+            )
+          )
+        }
+      </div>
+    </aside>
+
+    {conHoteles && (
+    <section class="ficha-promocion__hoteles" id="hoteles-promocion" aria-labelledby="promocion-hoteles">
+      <div class="ficha-promocion__hoteles-cabeza">
+        <h2 id="promocion-hoteles">{t("promociones.hotelesTitulo")}</h2>
+        {promocion.todosLosHoteles && <Etiqueta icono="palomita" tono="todos">{t("promociones.todosParticipan")}</Etiqueta>}
+      </div>
+      {
+        promocion.todosLosHoteles && (
+          <p class="ficha-promocion__todos">{t("promociones.todosTexto").replace("{cantidad}", String(cantidadHoteles))}</p>
+        )
+      }
+      <div class="ficha-promocion__tarjetas">
+        {hotelesVisibles.map((hotel) => <TarjetaHotel hotel={hotel} promocion={promocion.slug} />)}
+      </div>
+      {
+        promocion.todosLosHoteles && cantidadHoteles > hotelesVisibles.length && (
+          <Boton variante="contorno" enlace={rutaDe("hoteles", idioma)} icono="flecha-derecha" class="ficha-promocion__ver-todos">
+            {`${t("promociones.verTodosHoteles")} (${cantidadHoteles})`}
+          </Boton>
+        )
+      }
+    </section>
+    )}
+  </div>
+</Contenedor>
+
+{
+  otras.length > 0 && (
+    <Seccion tono="arena" titulo="titulo-otras-promociones">
+      <EncabezadoSeccion id="titulo-otras-promociones" titulo={t("promociones.otras")}>
+        <Boton slot="accion" variante="contorno" enlace={rutaPromociones} icono="flecha-derecha">
+          {t("promociones.verTodas")}
+        </Boton>
+      </EncabezadoSeccion>
+      <div class="otras-promociones">
+        {otras.map((otra) => (
+          <TarjetaPromocion promocion={otra} tamanos="(min-width: 1280px) 384px, (min-width: 1024px) 31vw, (min-width: 768px) 46vw, 92vw" />
+        ))}
+      </div>
+    </Seccion>
+  )
+}
+
+<style lang="scss">
+  .ficha-promocion__publico {
+    margin-top: espacio(2);
+    color: color("acento-texto");
+    font-size: texto("grande");
+    font-weight: 600;
+  }
+
+  :global(.ficha-promocion) {
+    padding-bottom: espacio(9);
+  }
+
+  .ficha-promocion__cabeza {
+    display: grid;
+    gap: espacio(3);
+    padding-block: espacio(5);
+
+    h1 {
+      font-size: texto("titulo-1");
+    }
+  }
+
+  .ficha-promocion__etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: espacio(2);
+  }
+
+  // Sobre y hoteles a la izquierda; condiciones fijas a la derecha.
+  .ficha-promocion__rejilla {
+    display: grid;
+    grid-template-areas:
+      "sobre condiciones"
+      "hoteles condiciones";
+    grid-template-columns: minmax(0, 1fr) 380px;
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    gap: espacio(7) espacio(8);
+    padding-top: espacio(7);
+
+    @include hasta("escritorio") {
+      grid-template-areas:
+        "sobre"
+        "condiciones"
+        "hoteles";
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: none;
+      gap: espacio(6);
+    }
+
+    h2 {
+      margin-bottom: espacio(3);
+      font-size: texto("titulo-3");
+    }
+  }
+
+  .ficha-promocion__sobre {
+    grid-area: sobre;
+    max-width: 65ch;
+  }
+
+  .ficha-promocion__entrada {
+    font-size: texto("grande");
+
+    & + & {
+      margin-top: espacio(4);
+    }
+  }
+
+  .ficha-promocion__mencion {
+    margin-top: espacio(3);
+    color: color("texto-secundario");
+    font-size: texto("pequeno");
+  }
+
+  .ficha-promocion__condiciones {
+    position: sticky;
+    top: calc(var(--cabecera-visible) + #{espacio(5)});
+    transition: top 0.35s var(--curva-salida);
+    grid-area: condiciones;
+
+    @include hasta("escritorio") {
+      position: static;
+    }
+  }
+
+  .tarjeta-condiciones {
+    display: grid;
+    gap: espacio(4);
+    padding: espacio(5);
+    border-radius: radio("grande");
+    background: rgba(255, 255, 255, 0.6);
+    box-shadow: var(--sombra-tarjeta);
+    backdrop-filter: blur(12px);
+
+    h2 {
+      margin: 0;
+      font-size: texto("grande");
+    }
+  }
+
+  .tarjeta-condiciones__dato {
+    display: grid;
+    gap: 2px;
+
+    small {
+      color: color("primario");
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    strong {
+      color: color("marino");
+      font-family: $fuente-titulos;
+      font-size: texto("grande");
+    }
+  }
+
+  .tarjeta-condiciones__lista {
+    display: grid;
+    gap: espacio(2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: grid;
+      grid-template-columns: 20px minmax(0, 1fr);
+      align-items: start;
+      gap: espacio(2);
+      font-size: 15px;
+    }
+
+    :global(svg) {
+      margin-top: 2px;
+      color: #2fa582;
+    }
+  }
+
+  .tarjeta-condiciones__nota {
+    color: color("texto-secundario");
+    font-size: texto("pequeno");
+  }
+
+  .ficha-promocion__hoteles {
+    grid-area: hoteles;
+    scroll-margin-top: calc(var(--alto-cabecera) + #{espacio(5)});
+  }
+
+  .ficha-promocion__hoteles-cabeza {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: espacio(3);
+    margin-bottom: espacio(3);
+
+    h2 {
+      margin-bottom: 0;
+    }
+  }
+
+  .ficha-promocion__todos {
+    margin-bottom: espacio(4);
+    color: color("texto-secundario");
+  }
+
+  .ficha-promocion__tarjetas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: espacio(5);
+
+    @include hasta("tableta") {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  .ficha-promocion__hoteles :global(.ficha-promocion__ver-todos) {
+    margin-top: espacio(6);
+  }
+
+  .otras-promociones {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: espacio(7) espacio(5);
+
+    @include hasta("escritorio") {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include hasta("tableta") {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  // Celular: texto separado del borde (ver mixin aire-texto).
+  .ficha-promocion__cabeza,
+  .ficha-promocion__sobre,
+  .ficha-promocion__hoteles-cabeza {
+    @include aire-texto;
+  }
+</style>

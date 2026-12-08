@@ -16,7 +16,8 @@ const t = traductor(idiomaActual);
 // Una opción por idioma con la URL equivalente de la página actual.
 const opciones = idiomas.map((idioma) => ({
   idioma,
-  destino: rutaEquivalente(Astro.url.pathname, idioma),
+  // Si la página no existe en ese idioma, lleva a la sección (ver rutaEquivalente).
+  destino: rutaEquivalente(Astro.url.pathname, idioma, Astro.locals.idiomasPagina),
   ...datosIdiomas[idioma],
 }));
 ---

@@ -25,7 +25,7 @@ import TarjetaHotel from "../hoteles/TarjetaHotel.astro";
 import Contenedor from "../ui/Contenedor.astro";
 import Icono from "../ui/Icono.astro";
 import type { Hotel } from "../../datos/hoteles";
-import { hotelesConOferta, leerOfertas } from "../../datos/ofertas";
+import { hotelesConPromocion, leerPromociones } from "../../datos/promociones";
 import { idiomaDePagina } from "../../i18n/idiomas";
 import { traductor } from "../../i18n/traducir";
 
@@ -36,8 +36,8 @@ interface Props {
 const { hoteles } = Astro.props;
 const idioma = idiomaDePagina(Astro.currentLocale);
 const t = traductor(idioma);
-// Hoteles con alguna oferta vigente o próxima: llevan la insignia "Oferta".
-const conOferta = hotelesConOferta(await leerOfertas(idioma));
+// Hoteles con alguna promoción vigente o próxima: llevan la insignia "Promoción".
+const conPromocion = hotelesConPromocion(await leerPromociones(idioma));
 
 // Primero los hoteles con fotos, para que el listado luzca desde arriba; entre
 // ellos, orden alfabético.
@@ -82,7 +82,7 @@ const textoVarios = t("hoteles.resultadosVarios");
 
     <!-- Lista: cuadrícula de tarjetas -->
     <div class="hoteles__cuadricula" data-solo-vista="lista">
-      {hotelesOrdenados.map((hotel, indice) => <TarjetaHotel hotel={hotel} prioridad={indice === 0} conOferta={conOferta.has(hotel.slug)} />)}
+      {hotelesOrdenados.map((hotel, indice) => <TarjetaHotel hotel={hotel} prioridad={indice === 0} conPromocion={conPromocion.has(hotel.slug)} />)}
     </div>
 
     <!-- Mapa: filas compactas + mapa del alto de la ventana -->

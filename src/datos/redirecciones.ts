@@ -9,7 +9,8 @@
  *   - Fichas de hotel: /hoteles/<slug-viejo>/ → /hoteles/<slug-nuevo>/
  *     (en inglés y francés la sección también cambia: /en/hoteles → /en/hotels)
  *   - Hoteles que ya no están en la guía → listado de hoteles.
- *   - Ofertas viejas (2022–2024, ya vencidas) → página de ofertas del idioma.
+ *   - Ofertas viejas (2022–2024, ya vencidas) y /ofertas → listado de
+ *     promociones del idioma (la sección cambió de nombre).
  *
  * astro.config.mjs las convierte en reglas de Netlify (_redirects).
  */
@@ -85,9 +86,9 @@ const ofertasAnteriores = [
 
 /** Prefijo de idioma del sitio anterior y del nuevo (las secciones cambian de nombre). */
 const idiomasAnteriores = [
-  { anterior: "", hoteles: "/hoteles/", ofertas: "/ofertas/" },
-  { anterior: "/en", hoteles: "/en/hotels/", ofertas: "/en/offers/" },
-  { anterior: "/fr", hoteles: "/fr/hotels/", ofertas: "/fr/offres/" },
+  { anterior: "", hoteles: "/hoteles/", promociones: "/promociones/" },
+  { anterior: "/en", hoteles: "/en/hotels/", promociones: "/en/promotions/" },
+  { anterior: "/fr", hoteles: "/fr/hotels/", promociones: "/fr/promotions/" },
 ];
 
 /** Reglas { origen: destino } para la opción `redirects` de Astro. */
@@ -102,9 +103,11 @@ export function redireccionesSitioAnterior(): Record<string, { status: 301; dest
       if (`${origen}/` !== destino) reglas[origen] = { status: 301, destination: destino };
     }
 
-    // Todas las ofertas anteriores ya vencieron: van a la página de ofertas.
+    // La sección "Ofertas" ahora es "Promociones". Todas las ofertas anteriores
+    // ya vencieron: van al listado de promociones del idioma.
+    reglas[`${idioma.anterior}/ofertas`] = { status: 301, destination: idioma.promociones };
     for (const oferta of ofertasAnteriores) {
-      reglas[`${idioma.anterior}/ofertas/${oferta}`] = { status: 301, destination: idioma.ofertas };
+      reglas[`${idioma.anterior}/ofertas/${oferta}`] = { status: 301, destination: idioma.promociones };
     }
   }
 

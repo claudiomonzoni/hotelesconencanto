@@ -74,11 +74,15 @@ const codigoIdioma = datosIdiomas[idioma].codigo;
 
 // URL canónica y versiones de esta misma página en los otros idiomas.
 const urlCanonica = new URL(Astro.url.pathname, Astro.site);
-const versionesIdioma = idiomas.map((otroIdioma) => ({
+// Si la página no existe en todos los idiomas (Astro.locals.idiomasPagina),
+// solo se anuncian los que sí tiene.
+const idiomasPagina = Astro.locals.idiomasPagina ?? idiomas;
+const versionesIdioma = idiomasPagina.map((otroIdioma) => ({
   codigo: datosIdiomas[otroIdioma].codigo,
   url: new URL(rutaEquivalente(Astro.url.pathname, otroIdioma), Astro.site).href,
 }));
-const urlVersionPrincipal = new URL(rutaEquivalente(Astro.url.pathname, idiomaPrincipal), Astro.site).href;
+const idiomaXDefault = idiomasPagina.includes(idiomaPrincipal) ? idiomaPrincipal : idiomasPagina[0];
+const urlVersionPrincipal = new URL(rutaEquivalente(Astro.url.pathname, idiomaXDefault), Astro.site).href;
 
 // Indexación: solo secciones terminadas (las provisionales llevan noindex).
 const indexable = Astro.props.indexable ?? seccionIndexable(identificarRuta(Astro.url.pathname)?.seccion);

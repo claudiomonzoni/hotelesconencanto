@@ -1,40 +1,40 @@
 ---
 /**
- * Ofertas de este hotel (sección de la ficha de hotel)
+ * Promociones de este hotel (sección de la ficha de hotel)
  * -----------------------------------------------------------------------------
- * Diseño del prototipo: una fila por oferta con icono de etiqueta, título,
- * resumen + "Menciónala al escribir al hotel" y enlace "Ver oferta".
+ * Diseño del prototipo: una fila por promoción con icono de etiqueta, título,
+ * resumen + "Menciónala al escribir al hotel" y enlace "Ver promoción".
  */
 import Icono from "../ui/Icono.astro";
-import { textoVigencia, type Oferta } from "../../datos/ofertas";
+import { textoVigencia, type Promocion } from "../../datos/promociones";
 import { idiomaDePagina } from "../../i18n/idiomas";
 import { rutaDe } from "../../i18n/rutas";
 import { traductor } from "../../i18n/traducir";
 
 interface Props {
-  ofertas: Oferta[];
+  promociones: Promocion[];
 }
 
-const { ofertas } = Astro.props;
+const { promociones } = Astro.props;
 const idioma = idiomaDePagina(Astro.currentLocale);
 const t = traductor(idioma);
 ---
 
-<section aria-labelledby="ficha-ofertas">
-  <h2 class="ofertas-hotel__titulo" id="ficha-ofertas">{t("ofertas.delHotel")}</h2>
-  <ul class="ofertas-hotel">
+<section aria-labelledby="ficha-promociones">
+  <h2 class="promociones-hotel__titulo" id="ficha-promociones">{t("promociones.delHotel")}</h2>
+  <ul class="promociones-hotel">
     {
-      ofertas.map((oferta) => (
-        <li class="oferta-hotel">
-          <span class="oferta-hotel__icono">
+      promociones.map((promocion) => (
+        <li class="promocion-hotel">
+          <span class="promocion-hotel__icono">
             <Icono nombre="etiqueta" tamano={20} />
           </span>
-          <div class="oferta-hotel__texto">
-            <small>{textoVigencia(oferta, idioma, t("ofertas.rango"))}</small>
-            <h3>{oferta.titulo}</h3>
-            <p>{`${oferta.resumen} ${t("ofertas.delHotelNota")}`}</p>
-            <a href={rutaDe("ofertas", idioma, { detalle: oferta.slug })}>
-              {t("ofertas.verOferta")}
+          <div class="promocion-hotel__texto">
+            <small>{textoVigencia(promocion, idioma, t("promociones.rango"))}</small>
+            <h3>{promocion.titulo}</h3>
+            <p>{`${promocion.resumen} ${t("promociones.delHotelNota")}`}</p>
+            <a href={rutaDe("promociones", idioma, { detalle: promocion.slug })}>
+              {t("promociones.verPromocion")}
               <Icono nombre="flecha-derecha" tamano={16} />
             </a>
           </div>
@@ -45,12 +45,12 @@ const t = traductor(idioma);
 </section>
 
 <style lang="scss">
-  .ofertas-hotel__titulo {
+  .promociones-hotel__titulo {
     margin-bottom: espacio(4);
     font-size: texto("titulo-3");
   }
 
-  .ofertas-hotel {
+  .promociones-hotel {
     display: grid;
     gap: espacio(3);
     margin: 0;
@@ -59,7 +59,7 @@ const t = traductor(idioma);
   }
 
   // Sin borde (regla del sitio): fila de vidrio blanco.
-  .oferta-hotel {
+  .promocion-hotel {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     align-items: start;
@@ -69,7 +69,7 @@ const t = traductor(idioma);
     background: rgba(255, 255, 255, 0.6);
   }
 
-  .oferta-hotel__icono {
+  .promocion-hotel__icono {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -80,7 +80,7 @@ const t = traductor(idioma);
     color: color("acento-texto");
   }
 
-  .oferta-hotel__texto {
+  .promocion-hotel__texto {
     display: grid;
     gap: 4px;
 
@@ -119,7 +119,7 @@ const t = traductor(idioma);
   }
 
   // Celular: texto separado del borde (ver mixin aire-texto).
-  .ofertas-hotel__titulo {
+  .promociones-hotel__titulo {
     @include aire-texto;
   }
 </style>

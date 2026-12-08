@@ -5,7 +5,7 @@
  * Diseño del prototipo de Open Design: foto con flecha "ir", zona y cercanía a
  * la playa, nombre, resumen en dos líneas, tres servicios con icono y
  * "Ver hotel". Toda la tarjeta lleva a la ficha del hotel. Si el hotel tiene
- * ofertas vigentes, la foto lleva la insignia "Oferta".
+ * promociones vigentes, la foto lleva la insignia "Promoción".
  *
  * Los atributos data-* (zona, playa, servicios) permiten filtrarla en el
  * navegador sin recargar (ver VistaHoteles).
@@ -23,21 +23,21 @@ interface Props {
   hotel: Hotel;
   /** La primera tarjeta carga su foto de inmediato (está a la vista al abrir). */
   prioridad?: boolean;
-  /** Muestra la insignia "Oferta" sobre la foto. */
-  conOferta?: boolean;
+  /** Muestra la insignia "Promoción" sobre la foto. */
+  conPromocion?: boolean;
   /**
-   * Slug de la oferta desde la que se enlaza (página de una oferta): la ficha
-   * recibe ?oferta=<slug> y el mensaje de WhatsApp la menciona.
+   * Slug de la promoción desde la que se enlaza (página de una promoción): la ficha
+   * recibe ?promoción=<slug> y el mensaje de WhatsApp la menciona.
    */
-  oferta?: string;
+  promocion?: string;
 }
 
-const { hotel, prioridad = false, conOferta = false, oferta } = Astro.props;
+const { hotel, prioridad = false, conPromocion = false, promocion } = Astro.props;
 const idioma = idiomaDePagina(Astro.currentLocale);
 const t = traductor(idioma);
 
 const enlaceFicha =
-  rutaDe("hoteles", idioma, { detalle: hotel.slug }) + (oferta ? `?oferta=${encodeURIComponent(oferta)}` : "");
+  rutaDe("hoteles", idioma, { detalle: hotel.slug }) + (promocion ? `?promocion=${encodeURIComponent(promocion)}` : "");
 const playa = textoPlaya(hotel, t);
 const portada = hotel.fotos[0];
 const serviciosTarjeta = hotel.servicios.slice(0, 3);
@@ -68,10 +68,10 @@ const serviciosTarjeta = hotel.servicios.slice(0, 3);
       )
     }
     {
-      conOferta && (
-        <span class="tarjeta-hotel__oferta">
+      conPromocion && (
+        <span class="tarjeta-hotel__promocion">
           <Icono nombre="etiqueta" tamano={14} />
-          {t("ofertas.etiqueta")}
+          {t("promociones.etiqueta")}
         </span>
       )
     }
@@ -181,8 +181,8 @@ const serviciosTarjeta = hotel.servicios.slice(0, 3);
     font-size: texto("pequeno");
   }
 
-  // Insignia "Oferta": blanca con texto naranja, arriba a la izquierda.
-  .tarjeta-hotel__oferta {
+  // Insignia "Promoción": blanca con texto naranja, arriba a la izquierda.
+  .tarjeta-hotel__promocion {
     position: absolute;
     top: 10px;
     left: 10px;

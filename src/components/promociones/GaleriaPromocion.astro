@@ -1,6 +1,6 @@
 ---
 /**
- * Galería de la página de una oferta
+ * Galería de la página de una promoción
  * -----------------------------------------------------------------------------
  * Diseño del prototipo: una foto grande (21:9 en escritorio, 16:10 en tableta,
  * cuadrada en celular) y, si hay más de una, miniaturas a la derecha (abajo en
@@ -20,28 +20,37 @@ const { titulo, imagenes } = Astro.props;
 const t = traductor(idiomaDePagina(Astro.currentLocale));
 const total = imagenes.length;
 const textoFoto = (indice: number) =>
-  t("ofertas.foto").replace("{n}", String(indice + 1)).replace("{m}", String(total));
+  t("promociones.foto").replace("{n}", String(indice + 1)).replace("{m}", String(total));
+
+// Si la portada es un aviso o cartel ("Mostrar completa"), el marco toma su
+// proporción para que se lea entero en vez de recortarse a 21:9.
+const portada = imagenes[0];
+const portadaCompleta = Boolean(portada?.completa);
+const proporcion = portadaCompleta ? `${portada.imagen.width} / ${portada.imagen.height}` : undefined;
 ---
 
 {
   total > 0 && (
-    <div class:list={["galeria-oferta", { "galeria-oferta--miniaturas": total > 1 }]} data-galeria-oferta>
-      <figure class="galeria-oferta__principal">
+    <div class:list={["galeria-promocion", { "galeria-promocion--miniaturas": total > 1 }]} data-galeria-promocion>
+      <figure
+        class:list={["galeria-promocion__principal", { "galeria-promocion__principal--completa": portadaCompleta }]}
+        style={proporcion ? `--proporcion: ${proporcion}` : undefined}
+      >
         {imagenes.map((foto, indice) => (
           <ImagenAdaptable
             imagen={foto.imagen}
             alt={total > 1 ? `${foto.alt} · ${textoFoto(indice)}` : foto.alt || titulo}
             tamanos="(min-width: 1280px) 1060px, (min-width: 768px) 80vw, 92vw"
             prioridad={indice === 0}
-            class={`galeria-oferta__foto${indice === 0 ? " es-visible" : ""}`}
+            class={`galeria-promocion__foto${foto.completa ? " galeria-promocion__foto--completa" : ""}${indice === 0 ? " es-visible" : ""}`}
           />
         ))}
       </figure>
       {total > 1 && (
-        <div class="galeria-oferta__miniaturas" role="group" aria-label={t("ofertas.fotos")}>
+        <div class="galeria-promocion__miniaturas" role="group" aria-label={t("promociones.fotos")}>
           {imagenes.map((foto, indice) => (
             <button type="button" data-foto={indice} aria-pressed={indice === 0 ? "true" : "false"} aria-label={textoFoto(indice)}>
-              <ImagenAdaptable imagen={foto.imagen} alt="" tamanos="120px" class="galeria-oferta__miniatura" />
+              <ImagenAdaptable imagen={foto.imagen} alt="" tamanos="120px" class="galeria-promocion__miniatura" />
             </button>
           ))}
         </div>
@@ -51,8 +60,8 @@ const textoFoto = (indice: number) =>
 }
 
 <script>
-  document.querySelectorAll<HTMLElement>("[data-galeria-oferta]").forEach((galeria) => {
-    const fotos = [...galeria.querySelectorAll<HTMLImageElement>(".galeria-oferta__foto")];
+  document.querySelectorAll<HTMLElement>("[data-galeria-promocion]").forEach((galeria) => {
+    const fotos = [...galeria.querySelectorAll<HTMLImageElement>(".galeria-promocion__foto")];
     const botones = [...galeria.querySelectorAll<HTMLButtonElement>("[data-foto]")];
     botones.forEach((boton) =>
       boton.addEventListener("click", () => {
@@ -65,12 +74,12 @@ const textoFoto = (indice: number) =>
 </script>
 
 <style lang="scss">
-  .galeria-oferta {
+  .galeria-promocion {
     display: grid;
     gap: espacio(3);
   }
 
-  .galeria-oferta--miniaturas {
+  .galeria-promocion--miniaturas {
     grid-template-columns: minmax(0, 1fr) 120px;
 
     @include hasta("tableta") {
@@ -78,7 +87,7 @@ const textoFoto = (indice: number) =>
     }
   }
 
-  .galeria-oferta__principal {
+  .galeria-promocion__principal {
     position: relative;
     aspect-ratio: 21 / 9;
     margin: 0;
@@ -97,7 +106,7 @@ const textoFoto = (indice: number) =>
   }
 
   // Todas las fotos apiladas; solo la elegida es visible.
-  .galeria-oferta__principal :global(.galeria-oferta__foto) {
+  .galeria-promocion__principal :global(.galeria-promocion__foto) {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -107,11 +116,31 @@ const textoFoto = (indice: number) =>
     @include transicion(opacity);
   }
 
-  .galeria-oferta__principal :global(.galeria-oferta__foto.es-visible) {
+  // Aviso o cartel: proporción propia, sin pasar del 85 % del alto de pantalla
+  // (un cartel vertical se angosta y queda centrado).
+  .galeria-promocion__principal--completa {
+    width: min(100%, calc(85svh * (var(--proporcion))));
+    margin-inline: auto;
+    aspect-ratio: var(--proporcion);
+
+    @include hasta("escritorio") {
+      aspect-ratio: var(--proporcion);
+    }
+
+    @include hasta("tableta") {
+      aspect-ratio: var(--proporcion);
+    }
+  }
+
+  .galeria-promocion__principal :global(.galeria-promocion__foto--completa) {
+    object-fit: contain;
+  }
+
+  .galeria-promocion__principal :global(.galeria-promocion__foto.es-visible) {
     opacity: 1;
   }
 
-  .galeria-oferta__miniaturas {
+  .galeria-promocion__miniaturas {
     display: grid;
     grid-auto-rows: minmax(0, 1fr);
     gap: espacio(3);
@@ -160,7 +189,7 @@ const textoFoto = (indice: number) =>
     }
   }
 
-  .galeria-oferta__miniaturas :global(.galeria-oferta__miniatura) {
+  .galeria-promocion__miniaturas :global(.galeria-promocion__miniatura) {
     display: block;
     width: 100%;
     height: 100%;

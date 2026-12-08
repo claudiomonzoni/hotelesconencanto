@@ -6,7 +6,7 @@
  *   1. Migas: botón "Volver" y ruta Inicio / Hoteles / Hotel.
  *   2. Cabecera: etiquetas (playa y categoría), nombre y ubicación.
  *   3. Galería en mosaico con visor de fotos.
- *   4. Dos columnas: a la izquierda "Conoce el hotel", servicios, ofertas en
+ *   4. Dos columnas: a la izquierda "Conoce el hotel", servicios, promociones en
  *      las que participa, contacto y mapa; a la derecha el panel fijo "Planea tu estancia" (WhatsApp).
  *      En celular y tableta el panel se vuelve barra inferior + hoja.
  *
@@ -18,13 +18,13 @@ import Contenedor from "../ui/Contenedor.astro";
 import Etiqueta from "../ui/Etiqueta.astro";
 import Icono, { type NombreIcono } from "../ui/Icono.astro";
 import Migas from "../ui/Migas.astro";
-import OfertasHotel from "../ofertas/OfertasHotel.astro";
+import PromocionesHotel from "../promociones/PromocionesHotel.astro";
 import ConsultaHotel from "../hoteles/ConsultaHotel.astro";
 import GaleriaFicha from "../hoteles/GaleriaFicha.astro";
 import MapaHoteles from "../hoteles/MapaHoteles.astro";
 import { iconoServicio } from "../../datos/catalogos";
 import type { Hotel } from "../../datos/hoteles";
-import type { Oferta } from "../../datos/ofertas";
+import type { Promocion } from "../../datos/promociones";
 import { enlaceTelefono, textoPlaya } from "../../datos/presentacion-hotel";
 import { idiomaDePagina } from "../../i18n/idiomas";
 import { rutaDe } from "../../i18n/rutas";
@@ -32,11 +32,11 @@ import { traductor } from "../../i18n/traducir";
 
 interface Props {
   hotel: Hotel;
-  /** Ofertas vigentes o próximas en las que participa el hotel. */
-  ofertas: Oferta[];
+  /** Promociones vigentes o próximas en las que participa el hotel. */
+  promociones: Promocion[];
 }
 
-const { hotel, ofertas } = Astro.props;
+const { hotel, promociones } = Astro.props;
 const idioma = idiomaDePagina(Astro.currentLocale);
 const t = traductor(idioma);
 const playa = textoPlaya(hotel, t);
@@ -128,9 +128,9 @@ const enlaceComoLlegar = `https://www.google.com/maps/dir/?api=1&destination=${e
       {playa && <Etiqueta icono="olas">{playa}</Etiqueta>}
       <Etiqueta icono="estrella">{textoEstrellas}</Etiqueta>
       {
-        ofertas[0] && (
-          <Etiqueta icono="etiqueta" tono="oferta">
-            {ofertas.length === 1 ? ofertas[0].titulo : `${ofertas.length} ${t("navegacion.ofertas").toLowerCase()}`}
+        promociones[0] && (
+          <Etiqueta icono="etiqueta" tono="promocion">
+            {promociones.length === 1 ? promociones[0].titulo : `${promociones.length} ${t("navegacion.promociones").toLowerCase()}`}
           </Etiqueta>
         )
       }
@@ -175,7 +175,7 @@ const enlaceComoLlegar = `https://www.google.com/maps/dir/?api=1&destination=${e
         )
       }
 
-      {ofertas.length > 0 && <OfertasHotel ofertas={ofertas} />}
+      {promociones.length > 0 && <PromocionesHotel promociones={promociones} />}
 
       <section aria-labelledby="ficha-contacto">
         <h2 class="ficha__subtitulo" id="ficha-contacto">{t("ficha.contacto")}</h2>
@@ -218,7 +218,7 @@ const enlaceComoLlegar = `https://www.google.com/maps/dir/?api=1&destination=${e
       </section>
     </div>
 
-    <ConsultaHotel hotel={hotel} ofertas={ofertas} />
+    <ConsultaHotel hotel={hotel} promociones={promociones} />
   </div>
 </Contenedor>
 

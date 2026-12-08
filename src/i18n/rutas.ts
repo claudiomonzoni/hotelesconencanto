@@ -9,7 +9,7 @@
 import { idiomas, type Idioma } from "./idiomas";
 
 /** Nombre interno de cada sección del sitio. */
-export type SeccionSitio = "inicio" | "hoteles" | "ofertas" | "conoceZihuatanejo";
+export type SeccionSitio = "inicio" | "hoteles" | "promociones" | "conoceZihuatanejo";
 
 /** URL base de cada sección en cada idioma (siempre con barra final). */
 export const rutas: Record<SeccionSitio, Record<Idioma, string>> = {
@@ -23,10 +23,10 @@ export const rutas: Record<SeccionSitio, Record<Idioma, string>> = {
     en: "/en/hotels/",
     fr: "/fr/hotels/",
   },
-  ofertas: {
-    es: "/ofertas/",
-    en: "/en/offers/",
-    fr: "/fr/offres/",
+  promociones: {
+    es: "/promociones/",
+    en: "/en/promotions/",
+    fr: "/fr/promotions/",
   },
   conoceZihuatanejo: {
     es: "/conoce-zihuatanejo/",
@@ -89,8 +89,10 @@ export function identificarRuta(
  * las etiquetas hreflang para llevar a la misma página en otro idioma.
  * Si la URL no se reconoce, devuelve la página de inicio de ese idioma.
  */
-export function rutaEquivalente(rutaActual: string, idiomaDestino: Idioma): string {
+export function rutaEquivalente(rutaActual: string, idiomaDestino: Idioma, idiomasPagina?: readonly Idioma[]): string {
   const ruta = identificarRuta(rutaActual);
   if (!ruta) return rutas.inicio[idiomaDestino];
+  // La página no existe en ese idioma: se lleva a la sección (p. ej. el listado de promociones).
+  if (idiomasPagina && !idiomasPagina.includes(idiomaDestino)) return rutaDe(ruta.seccion, idiomaDestino);
   return rutaDe(ruta.seccion, idiomaDestino, { detalle: ruta.detalle || undefined });
 }

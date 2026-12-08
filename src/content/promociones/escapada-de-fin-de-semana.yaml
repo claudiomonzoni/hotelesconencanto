@@ -1,3 +1,8 @@
+tipo: hotel
+idiomas:
+  - es
+  - en
+  - fr
 nombre: "Escapada de fin de semana"
 desde: 2027-03-01
 hasta: 2027-11-30
@@ -32,9 +37,9 @@ condiciones:
     en: "Not valid at Easter or New Year"
     fr: "Hors Pâques et fin d’année"
 imagenes:
-  - imagen: ../../assets/ofertas/escapada-de-fin-de-semana/hotel-alberca.jpg
+  - imagen: ../../assets/promociones/escapada-de-fin-de-semana/hotel-alberca.jpg
     textoAlternativo: "Alberca de hotel con palapa"
-  - imagen: ../../assets/ofertas/escapada-de-fin-de-semana/hotel-arco.jpg
+  - imagen: ../../assets/promociones/escapada-de-fin-de-semana/hotel-arco.jpg
     textoAlternativo: "Entrada de hotel con arco y bugambilias"
-  - imagen: ../../assets/ofertas/escapada-de-fin-de-semana/bahia-atardecer.jpg
+  - imagen: ../../assets/promociones/escapada-de-fin-de-semana/bahia-atardecer.jpg
     textoAlternativo: "Bahía de Zihuatanejo al atardecer"

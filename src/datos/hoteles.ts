@@ -38,6 +38,8 @@ function imagenDeRuta(rutaKeystatic: string): ImageMetadata | undefined {
 export interface FotoHotel {
   imagen: ImageMetadata;
   alt: string;
+  /** Mostrar entera, sin recorte (avisos o carteles con texto). Solo promociones. */
+  completa?: boolean;
 }
 
 /** Hotel listo para mostrar en un idioma. */

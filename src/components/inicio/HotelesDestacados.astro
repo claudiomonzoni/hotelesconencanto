@@ -23,11 +23,11 @@ import { traductor } from "../../i18n/traducir";
 
 interface Props {
   hoteles: Hotel[];
-  /** Slugs de hoteles con ofertas (insignia "Oferta"). */
-  conOferta: Set<string>;
+  /** Slugs de hoteles con promociones (insignia "Promoción"). */
+  conPromocion: Set<string>;
 }
 
-const { hoteles, conOferta } = Astro.props;
+const { hoteles, conPromocion } = Astro.props;
 const idioma = idiomaDePagina(Astro.currentLocale);
 const t = traductor(idioma);
 const { fijos, rotativos } = hotelesParaPortada(hoteles);
@@ -41,7 +41,7 @@ const { fijos, rotativos } = hotelesParaPortada(hoteles);
   </EncabezadoSeccion>
 
   <div class="destacados" data-destacados={fijos.length}>
-    {[...fijos, ...rotativos].map((hotel) => <TarjetaHotel hotel={hotel} conOferta={conOferta.has(hotel.slug)} />)}
+    {[...fijos, ...rotativos].map((hotel) => <TarjetaHotel hotel={hotel} conPromocion={conPromocion.has(hotel.slug)} />)}
   </div>
   <script is:inline>
     // Baraja (Fisher-Yates) las tarjetas que siguen a las fijas.

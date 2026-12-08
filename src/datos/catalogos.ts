@@ -7,6 +7,19 @@
  * con las claves "zona.<valor>", "playa.<valor>" y "servicio.<valor>".
  */
 
+/**
+ * Tipos de promoción. Los textos públicos traducidos viven en src/i18n/textos
+ * con las claves "promociones.tipo.<valor>".
+ */
+export const opcionesTipoPromocion = [
+  { label: "Oferta de hotel", value: "hotel" },
+  { label: "Vuelos y conectividad", value: "vuelos" },
+  { label: "Evento o activación", value: "evento" },
+  { label: "Promoción del destino", value: "destino" },
+] as const;
+
+export type TipoPromocion = (typeof opcionesTipoPromocion)[number]["value"];
+
 /** Zonas de Zihuatanejo para agrupar y filtrar hoteles. */
 export const opcionesZonas = [
   { label: "Centro", value: "centro" },

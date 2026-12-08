@@ -1,65 +1,65 @@
 ---
 /**
- * Carrusel de ofertas de la portada (#ofertas)
+ * Carrusel de promociones de la portada (#promociones)
  * -----------------------------------------------------------------------------
- * Diseño del prototipo: título "Ofertas de temporada", subtítulo, enlace "Ver
- * todas las ofertas" y botones redondos anterior/siguiente; debajo, un carril
+ * Diseño del prototipo: título "Promociones de temporada", subtítulo, enlace "Ver
+ * todas las promociones" y botones redondos anterior/siguiente; debajo, un carril
  * horizontal que llega al borde de la pantalla y arranca alineado con el
  * contenido. Se desliza con el dedo, la rueda o los botones.
  *
- * Si no hay ofertas vigentes, la sección se queda con un aviso en lugar del
+ * Si no hay promociones vigentes, la sección se queda con un aviso en lugar del
  * carril (no desaparece de la portada).
  */
 import Contenedor from "../ui/Contenedor.astro";
 import Icono from "../ui/Icono.astro";
-import TarjetaOferta from "./TarjetaOferta.astro";
-import type { Oferta } from "../../datos/ofertas";
+import TarjetaPromocion from "./TarjetaPromocion.astro";
+import type { Promocion } from "../../datos/promociones";
 import { idiomaDePagina } from "../../i18n/idiomas";
 import { rutaDe } from "../../i18n/rutas";
 import { traductor } from "../../i18n/traducir";
 
 interface Props {
-  ofertas: Oferta[];
+  promociones: Promocion[];
 }
 
-const { ofertas } = Astro.props;
+const { promociones } = Astro.props;
 const idioma = idiomaDePagina(Astro.currentLocale);
 const t = traductor(idioma);
 ---
 
 {
   (
-    <section id="ofertas" class="carrusel-ofertas" aria-labelledby="titulo-ofertas" aria-roledescription="carousel" data-carrusel>
-      <Contenedor class="carrusel-ofertas__cabeza">
-        <div class="carrusel-ofertas__texto" data-revelar>
-          <h2 id="titulo-ofertas">{t("ofertas.titulo")}</h2>
-          <p>{t("ofertas.subtitulo")}</p>
-          <a href={rutaDe("ofertas", idioma)}>
-            {t("ofertas.verTodas")}
+    <section id="promociones" class="carrusel-promociones" aria-labelledby="titulo-promociones" aria-roledescription="carousel" data-carrusel>
+      <Contenedor class="carrusel-promociones__cabeza">
+        <div class="carrusel-promociones__texto" data-revelar>
+          <h2 id="titulo-promociones">{t("promociones.titulo")}</h2>
+          <p>{t("promociones.subtitulo")}</p>
+          <a href={rutaDe("promociones", idioma)}>
+            {t("promociones.verTodas")}
             <Icono nombre="flecha-derecha" tamano={16} />
           </a>
         </div>
-        <div class="carrusel-ofertas__botones" data-botones hidden>
-          <button type="button" data-direccion="-1" aria-controls="carril-ofertas" aria-label={t("ofertas.anteriores")}>
+        <div class="carrusel-promociones__botones" data-botones hidden>
+          <button type="button" data-direccion="-1" aria-controls="carril-promociones" aria-label={t("promociones.anteriores")}>
             <Icono nombre="flecha-izquierda" tamano={22} />
           </button>
-          <button type="button" data-direccion="1" aria-controls="carril-ofertas" aria-label={t("ofertas.siguientes")}>
+          <button type="button" data-direccion="1" aria-controls="carril-promociones" aria-label={t("promociones.siguientes")}>
             <Icono nombre="flecha-derecha" tamano={22} />
           </button>
         </div>
       </Contenedor>
 
-      {ofertas.length > 0 ? (
-        <div class="carrusel-ofertas__carril" id="carril-ofertas" data-carril>
-          {ofertas.map((oferta) => (
-            <TarjetaOferta oferta={oferta} class="carrusel-ofertas__tarjeta" tamanos="(min-width: 1024px) 380px, 300px" />
+      {promociones.length > 0 ? (
+        <div class="carrusel-promociones__carril" id="carril-promociones" data-carril>
+          {promociones.map((promocion) => (
+            <TarjetaPromocion promocion={promocion} class="carrusel-promociones__tarjeta" tamanos="(min-width: 1024px) 380px, 300px" />
           ))}
         </div>
       ) : (
         <Contenedor>
-          <p class="carrusel-ofertas__vacio">
+          <p class="carrusel-promociones__vacio">
             <Icono nombre="etiqueta" tamano={24} />
-            {t("ofertas.vacio")}
+            {t("promociones.vacio")}
           </p>
         </Contenedor>
       )}
@@ -70,7 +70,7 @@ const t = traductor(idioma);
 <script>
   document.querySelectorAll<HTMLElement>("[data-carrusel]").forEach((carrusel) => {
     const carril = carrusel.querySelector<HTMLElement>("[data-carril]");
-    if (!carril) return; // Sin ofertas: no hay carril que mover.
+    if (!carril) return; // Sin promociones: no hay carril que mover.
     const contenedorBotones = carrusel.querySelector<HTMLElement>("[data-botones]")!;
     const botones = [...contenedorBotones.querySelectorAll<HTMLButtonElement>("[data-direccion]")];
 
@@ -99,7 +99,7 @@ const t = traductor(idioma);
 </script>
 
 <style lang="scss">
-  .carrusel-ofertas {
+  .carrusel-promociones {
     padding-block: espacio(9);
 
     @include hasta("escritorio") {
@@ -107,7 +107,7 @@ const t = traductor(idioma);
     }
   }
 
-  .carrusel-ofertas :global(.carrusel-ofertas__cabeza) {
+  .carrusel-promociones :global(.carrusel-promociones__cabeza) {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
@@ -116,7 +116,7 @@ const t = traductor(idioma);
     margin-bottom: espacio(6);
   }
 
-  .carrusel-ofertas__texto {
+  .carrusel-promociones__texto {
     display: grid;
     gap: espacio(2);
     max-width: 640px;
@@ -149,7 +149,7 @@ const t = traductor(idioma);
     }
   }
 
-  .carrusel-ofertas__botones {
+  .carrusel-promociones__botones {
     display: flex;
     gap: espacio(3);
 
@@ -189,7 +189,7 @@ const t = traductor(idioma);
     }
   }
 
-  .carrusel-ofertas__vacio {
+  .carrusel-promociones__vacio {
     display: flex;
     align-items: center;
     gap: espacio(3);
@@ -204,7 +204,7 @@ const t = traductor(idioma);
 
   // Carril a todo el ancho de la pantalla; la primera tarjeta arranca alineada
   // con el contenido (mismo margen que el Contenedor).
-  .carrusel-ofertas__carril {
+  .carrusel-promociones__carril {
     --relleno-carril: max(#{espacio(4)}, calc((100% - var(--ancho-contenido)) / 2));
 
     display: flex;
@@ -230,22 +230,22 @@ const t = traductor(idioma);
     }
   }
 
-  .carrusel-ofertas__carril :global(.carrusel-ofertas__tarjeta) {
+  .carrusel-promociones__carril :global(.carrusel-promociones__tarjeta) {
     flex: none;
     width: clamp(272px, 27vw, 380px);
     scroll-snap-align: start;
   }
 
   // Margen final para que la última tarjeta no quede pegada al borde.
-  .carrusel-ofertas__carril::after {
+  .carrusel-promociones__carril::after {
     content: "";
     flex: none;
     width: 1px;
   }
 
   // Celular: texto separado del borde (ver mixin aire-texto).
-  .carrusel-ofertas__texto,
-  .carrusel-ofertas__vacio {
+  .carrusel-promociones__texto,
+  .carrusel-promociones__vacio {
     @include aire-texto;
   }
 </style>

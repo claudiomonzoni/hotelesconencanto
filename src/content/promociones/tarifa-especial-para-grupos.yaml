@@ -1,3 +1,8 @@
+tipo: hotel
+idiomas:
+  - es
+  - en
+  - fr
 nombre: "Tarifa especial para grupos"
 desde: 2027-01-15
 hasta: 2027-12-15
@@ -29,7 +34,7 @@ condiciones:
     en: "Each hotel sets its cancellation policy"
     fr: "Chaque hôtel fixe sa politique d’annulation"
 imagenes:
-  - imagen: ../../assets/ofertas/tarifa-especial-para-grupos/hotel-terraza.jpg
+  - imagen: ../../assets/promociones/tarifa-especial-para-grupos/hotel-terraza.jpg
     textoAlternativo: "Terraza de hotel con vista a la bahía"
-  - imagen: ../../assets/ofertas/tarifa-especial-para-grupos/hotel-arco.jpg
+  - imagen: ../../assets/promociones/tarifa-especial-para-grupos/hotel-arco.jpg
     textoAlternativo: "Entrada de hotel con arco y bugambilias"

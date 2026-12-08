@@ -12,28 +12,31 @@
 import type { APIRoute } from "astro";
 import { leerGuia } from "../datos/guia";
 import { leerHoteles } from "../datos/hoteles";
-import { leerOfertas } from "../datos/ofertas";
+import { leerPromociones } from "../datos/promociones";
 import { fichasHotelPublicadas, seccionesPublicadas, urlAbsoluta, versionesDeSeccion } from "../datos/seo";
 import { datosIdiomas, idiomas, type Idioma } from "../i18n/idiomas";
 import { rutaDe, type SeccionSitio } from "../i18n/rutas";
 
 /** Una página con sus versiones por idioma y fecha de última modificación. */
 interface PaginaSitemap {
-  versiones: Record<Idioma, string>;
+  /** URL por idioma; falta el idioma si la página no existe en él (promociones). */
+  versiones: Partial<Record<Idioma, string>>;
   ultimaModificacion?: string;
 }
 
-/** Bloque <url> de una versión, con los enlaces a las demás. */
+/** Bloque <url> de una versión, con los enlaces a las demás que existan. */
 function bloqueUrl(pagina: PaginaSitemap, idioma: Idioma): string {
-  const alternativas = idiomas
+  const disponibles = idiomas.filter((otro) => pagina.versiones[otro]);
+  const alternativas = disponibles
     .map((otro) => `    <xhtml:link rel="alternate" hreflang="${datosIdiomas[otro].codigo}" href="${pagina.versiones[otro]}"/>`)
     .join("\n");
+  const xDefault = pagina.versiones.es ?? pagina.versiones[disponibles[0]];
   return [
     "  <url>",
     `    <loc>${pagina.versiones[idioma]}</loc>`,
     pagina.ultimaModificacion ? `    <lastmod>${pagina.ultimaModificacion}</lastmod>` : "",
     alternativas,
-    `    <xhtml:link rel="alternate" hreflang="x-default" href="${pagina.versiones.es}"/>`,
+    `    <xhtml:link rel="alternate" hreflang="x-default" href="${xDefault}"/>`,
     "  </url>",
   ]
     .filter(Boolean)
@@ -65,21 +68,24 @@ export const GET: APIRoute = async () => {
     }
   }
 
-  // Páginas de ofertas vigentes o próximas (las vencidas salen solas).
-  for (const oferta of await leerOfertas("es")) {
-    paginas.push({
-      versiones: {
-        es: urlAbsoluta(rutaDe("ofertas", "es", { detalle: oferta.slug })),
-        en: urlAbsoluta(rutaDe("ofertas", "en", { detalle: oferta.slug })),
-        fr: urlAbsoluta(rutaDe("ofertas", "fr", { detalle: oferta.slug })),
-      },
-    });
+  // Páginas de promociones vigentes o próximas (las vencidas salen solas),
+  // solo en los idiomas donde se publica cada una.
+  const promocionesPorSlug = new Map<string, Partial<Record<Idioma, string>>>();
+  for (const idioma of idiomas) {
+    for (const promocion of await leerPromociones(idioma)) {
+      const versiones = promocionesPorSlug.get(promocion.slug) ?? {};
+      versiones[idioma] = urlAbsoluta(rutaDe("promociones", idioma, { detalle: promocion.slug }));
+      promocionesPorSlug.set(promocion.slug, versiones);
+    }
   }
+  for (const versiones of promocionesPorSlug.values()) paginas.push({ versiones });
 
   const xml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
-    ...paginas.flatMap((pagina) => idiomas.map((idioma) => bloqueUrl(pagina, idioma))),
+    ...paginas.flatMap((pagina) =>
+      idiomas.filter((idioma) => pagina.versiones[idioma]).map((idioma) => bloqueUrl(pagina, idioma)),
+    ),
     "</urlset>",
     "",
   ].join("\n");

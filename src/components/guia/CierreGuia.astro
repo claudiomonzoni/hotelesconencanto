@@ -3,7 +3,7 @@
  * Cierre de la guía
  * -----------------------------------------------------------------------------
  * Bloque azul marino al final de la guía que invita a elegir hotel o a ver
- * las ofertas. Debajo muestra la fecha de la última revisión de la guía
+ * las promociones. Debajo muestra la fecha de la última revisión de la guía
  * (señal de frescura visible para lectores, buscadores e IA).
  */
 import Boton from "../ui/Boton.astro";
@@ -39,8 +39,8 @@ const fechaLegible = fechaRevision
         <Boton enlace={rutaDe("hoteles", idioma)} variante="whatsapp" icono="flecha-derecha">
           {t("navegacion.encuentraHospedaje")}
         </Boton>
-        <Boton enlace={rutaDe("ofertas", idioma)} variante="contorno" class="cierre-guia__secundario">
-          {t("guia.verOfertas")}
+        <Boton enlace={rutaDe("promociones", idioma)} variante="contorno" class="cierre-guia__secundario">
+          {t("guia.verPromociones")}
         </Boton>
       </div>
     </div>
