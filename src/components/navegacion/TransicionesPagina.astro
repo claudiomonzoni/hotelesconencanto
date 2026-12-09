@@ -198,12 +198,12 @@
   // ---------------------------------------------------------------------------
   // Cortina (menú principal y pie)
   // ---------------------------------------------------------------------------
-  // Fondo de la cortina: el mismo lino del sitio con el logo de la cabecera
+  // Fondo de la cortina: la misma textura del sitio con el logo de la cabecera
   // al centro. Aparece con un fundido mientras la página actual se va.
   html[data-transicion~="cortina"]::view-transition {
     background:
       url("/imagenes/marca/logo-hce.svg") center / min(220px, 50vw) auto no-repeat,
-      color("fondo") url("/imagenes/textura-lino.jpg") repeat 0 0 / 560px auto;
+      color("fondo") url("/bg-jute-hce.webp") repeat 0 0 / 300px auto;
   }
 
   html[data-transicion~="cortina"]::view-transition-old(root) {

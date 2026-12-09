@@ -24,8 +24,9 @@ body {
   font-size: texto("normal");
   line-height: 1.55;
   color: color("texto");
-  // Fondo de lino del diseño, repetido como textura.
-  background: color("fondo") url("/imagenes/textura-lino.jpg") repeat 0 0 / 560px auto;
+  // Fondo de yute (prueba), mosaico a su tamaño real de 300 px para no
+  // estirarlo. Antes: textura-lino.jpg a 560 px.
+  background: color("fondo") url("/bg-jute-hce.webp") repeat 0 0 / 300px auto;
   -webkit-font-smoothing: antialiased;
 }
 
