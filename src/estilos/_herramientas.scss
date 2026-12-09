@@ -322,6 +322,27 @@ $puntos-de-corte: (
   }
 }
 
+/// Pastilla blanca que viaja entre las dos opciones de un interruptor.
+/// Se aplica al ::before de un contenedor con dos columnas iguales,
+/// padding y gap de 4px; se mueve con translateX(calc(100% + 4px)).
+@mixin pastilla-deslizante {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc(50% - 6px);
+  border-radius: radio("pequeno");
+  background: color("superficie");
+  box-shadow: 0 1px 4px rgba(10, 30, 70, 0.12);
+  transition: transform 420ms cubic-bezier(0.34, 1.32, 0.64, 1);
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
 /// Transición estándar del sitio para las propiedades indicadas.
 @mixin transicion($propiedades...) {
   $lista: ();

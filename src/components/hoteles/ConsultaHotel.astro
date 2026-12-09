@@ -6,7 +6,7 @@
  * para el hotel; no hay reservas ni pagos en el sitio.
  *
  * Dos modos (interruptor arriba):
- *   - Cotizar con fechas: llegada y salida (o "Aún no tengo fechas"),
+ *   - Cotizar con fechas: llegada y salida (obligatorias para enviar),
  *     adultos y menores con sus edades. Se ve el mensaje en vivo y el botón
  *     abre WhatsApp con ese texto.
  *   - Solo WhatsApp: número del hotel, mensaje corto y enlace para llamar.
@@ -52,7 +52,6 @@ const clavesCliente = [
   "consulta.msgPregunta",
   "consulta.msgRapido",
   "consulta.msgFechas",
-  "consulta.msgSinFechas",
   "consulta.msgPara",
   "consulta.msgPromocion",
   "consulta.noches",
@@ -109,7 +108,7 @@ const garantias: ClaveTexto[] = ["consulta.garantia1", "consulta.garantia2", "co
 
           {/* Modo "Cotizar con fechas" */}
           <div class="consulta__modo" data-panel-modo="cotizar">
-            <div class="consulta__dos" data-fechas>
+            <div class="consulta__dos">
               <div class="campo">
                 <label class="campo__etiqueta" for="consulta-llegada">
                   {t("consulta.llegada")}
@@ -127,10 +126,6 @@ const garantias: ClaveTexto[] = ["consulta.garantia1", "consulta.garantia2", "co
               <Icono nombre="alerta" tamano={18} />
               <span data-error-texto />
             </p>
-            <label class="consulta__casilla">
-              <input type="checkbox" data-campo="sinFechas" />
-              {t("consulta.sinFechas")}
-            </label>
 
             <div class="consulta__dos">
               {(
@@ -331,7 +326,6 @@ const garantias: ClaveTexto[] = ["consulta.garantia1", "consulta.garantia2", "co
     modo: "cotizar" | "directo";
     llegada: string;
     salida: string;
-    sinFechas: boolean;
     adultos: number;
     menores: number;
     edades: number[];
@@ -352,7 +346,6 @@ const garantias: ClaveTexto[] = ["consulta.garantia1", "consulta.garantia2", "co
     const $ = <T extends Element>(selector: string) => raiz.querySelector<T>(selector)!;
     const llegada = $<HTMLInputElement>('[data-campo="llegada"]');
     const salida = $<HTMLInputElement>('[data-campo="salida"]');
-    const sinFechas = $<HTMLInputElement>('[data-campo="sinFechas"]');
     const error = $<HTMLElement>("[data-error]");
     const errorTexto = $<HTMLElement>("[data-error-texto]");
     const mensaje = $<HTMLElement>("[data-mensaje]");
@@ -361,9 +354,11 @@ const garantias: ClaveTexto[] = ["consulta.garantia1", "consulta.garantia2", "co
 
     // Estado inicial: lo guardado en visitas anteriores o valores por defecto.
     const hoy = new Date().toISOString().slice(0, 10);
-    let estancia: Estancia = { modo: "cotizar", llegada: "", salida: "", sinFechas: false, adultos: 2, menores: 0, edades: [] };
+    let estancia: Estancia = { modo: "cotizar", llegada: "", salida: "", adultos: 2, menores: 0, edades: [] };
     try {
-      estancia = { ...estancia, ...JSON.parse(localStorage.getItem(CLAVE_GUARDADO) ?? "{}") };
+      // Se ignora "sinFechas", que guardaban versiones anteriores del formulario.
+      const { sinFechas: _anterior, ...guardado } = JSON.parse(localStorage.getItem(CLAVE_GUARDADO) ?? "{}");
+      estancia = { ...estancia, ...guardado };
     } catch {
       // Sin almacenamiento disponible (modo privado estricto): se usa el estado por defecto.
     }
@@ -383,7 +378,7 @@ const garantias: ClaveTexto[] = ["consulta.garantia1", "consulta.garantia2", "co
     const fechasValidas = () => Boolean(estancia.llegada && estancia.salida && noches() >= 1);
 
     const claveError = () => {
-      if (estancia.modo === "directo" || estancia.sinFechas) return null;
+      if (estancia.modo === "directo") return null;
       if (!estancia.llegada || !estancia.salida) return "errorFechas";
       if (noches() < 1) return "errorOrden";
       return null;
@@ -413,23 +408,22 @@ const garantias: ClaveTexto[] = ["consulta.garantia1", "consulta.garantia2", "co
     const textoMensajeBase = () => {
       const saludo = texto("msgHola", { hotel });
       if (estancia.modo === "directo") return `${saludo} ${texto("msgRapido")}`;
-      const fechas =
-        !estancia.sinFechas && fechasValidas()
-          ? texto("msgFechas", {
-              llegada: fecha(estancia.llegada, "long"),
-              salida: fecha(estancia.salida, "long"),
-              noches: noches() === 1 ? texto("noche") : texto("noches", { cantidad: noches() }),
-            })
-          : texto("msgSinFechas");
-      return `${saludo} ${texto("msgPregunta")} ${fechas} ${texto("msgPara", { huespedes: textoHuespedes() })}`;
+      // Mientras no hay fechas, la vista previa muestra el mensaje sin ellas.
+      const fechas = fechasValidas()
+        ? ` ${texto("msgFechas", {
+            llegada: fecha(estancia.llegada, "long"),
+            salida: fecha(estancia.salida, "long"),
+            noches: noches() === 1 ? texto("noche") : texto("noches", { cantidad: noches() }),
+          })}`
+        : "";
+      return `${saludo} ${texto("msgPregunta")}${fechas} ${texto("msgPara", { huespedes: textoHuespedes() })}`;
     };
 
     const textoResumen = () => {
       if (estancia.modo === "directo") return texto("barraDirecto");
-      const fechas =
-        !estancia.sinFechas && fechasValidas()
-          ? `${fecha(estancia.llegada, "short")} – ${fecha(estancia.salida, "short")}`
-          : texto("barraSinFechas");
+      const fechas = fechasValidas()
+        ? `${fecha(estancia.llegada, "short")} – ${fecha(estancia.salida, "short")}`
+        : texto("barraSinFechas");
       return `${fechas} · ${textoAdultos()}${estancia.menores ? `, ${textoMenores()}` : ""}`;
     };
 
@@ -451,8 +445,6 @@ const garantias: ClaveTexto[] = ["consulta.garantia1", "consulta.garantia2", "co
       salida.value = estancia.salida;
       llegada.min = hoy;
       salida.min = estancia.llegada || hoy;
-      sinFechas.checked = estancia.sinFechas;
-      $<HTMLElement>("[data-fechas]").hidden = estancia.sinFechas;
 
       (["adultos", "menores"] as const).forEach((clave) => {
         $<HTMLElement>(`[data-valor="${clave}"]`).textContent = String(estancia[clave]);
@@ -520,10 +512,6 @@ const garantias: ClaveTexto[] = ["consulta.garantia1", "consulta.garantia2", "co
     });
     salida.addEventListener("change", () => {
       estancia.salida = salida.value;
-      pintar();
-    });
-    sinFechas.addEventListener("change", () => {
-      estancia.sinFechas = sinFechas.checked;
       pintar();
     });
 
@@ -655,8 +643,11 @@ const garantias: ClaveTexto[] = ["consulta.garantia1", "consulta.garantia2", "co
     }
   }
 
-  // Interruptor de modo, en pastilla arena.
+  // Interruptor de modo, en pastilla arena. La pastilla blanca es un
+  // pseudoelemento que viaja de una opción a la otra.
   .consulta__modos {
+    position: relative;
+    isolation: isolate;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 4px;
@@ -664,7 +655,17 @@ const garantias: ClaveTexto[] = ["consulta.garantia1", "consulta.garantia2", "co
     border-radius: radio("boton");
     background: #efebe1;
 
+    &::before {
+      @include pastilla-deslizante;
+    }
+
+    &:has([data-modo="directo"][aria-checked="true"])::before {
+      transform: translateX(calc(100% + 4px));
+    }
+
     button {
+      position: relative;
+      z-index: 1;
       min-height: $area-tactil-minima;
       padding: 0 espacio(3);
       border: 0;
@@ -674,15 +675,13 @@ const garantias: ClaveTexto[] = ["consulta.garantia1", "consulta.garantia2", "co
       font: inherit;
       font-size: 15px;
       cursor: pointer;
-      @include transicion(background-color, color);
+      @include transicion(color);
       @include foco-visible;
 
       &[aria-checked="true"] {
-        background: color("superficie");
         color: color("marino");
         font-family: $fuente-titulos;
         font-weight: 700;
-        box-shadow: 0 1px 4px rgba(10, 30, 70, 0.12);
       }
 
       @include con-puntero {
@@ -766,21 +765,6 @@ const garantias: ClaveTexto[] = ["consulta.garantia1", "consulta.garantia2", "co
     }
   }
 
-  .consulta__casilla {
-    display: flex;
-    align-items: center;
-    gap: espacio(3);
-    min-height: $area-tactil-minima;
-    font-weight: 500;
-    cursor: pointer;
-
-    input {
-      width: 20px;
-      height: 20px;
-      margin: 0;
-      accent-color: color("primario");
-    }
-  }
 
   // Contador de huéspedes en pastilla.
   .contador {

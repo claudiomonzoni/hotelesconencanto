@@ -293,18 +293,33 @@ const zonas = await zonasConHoteles();
     }
   }
 
-  // Interruptor Lista / Mapa.
+  // Interruptor Lista / Mapa. Dos columnas iguales para que la pastilla
+  // blanca (::before) viaje exactamente de una opción a la otra.
   .selector-vista {
-    display: inline-flex;
+    position: relative;
+    isolation: isolate;
+    display: inline-grid;
+    grid-template-columns: 1fr 1fr;
     flex: none;
     gap: 4px;
     padding: 4px;
     border-radius: radio("boton");
     background: rgba(19, 65, 155, 0.08);
 
+    &::before {
+      @include pastilla-deslizante;
+    }
+
+    &:has([data-cambiar-vista="mapa"][aria-pressed="true"])::before {
+      transform: translateX(calc(100% + 4px));
+    }
+
     button {
+      position: relative;
+      z-index: 1;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
       min-height: 36px;
       padding: 0 espacio(4);
@@ -316,21 +331,17 @@ const zonas = await zonasConHoteles();
       font-size: texto("pequeno");
       font-weight: 600;
       cursor: pointer;
-      @include transicion(background-color, color);
+      @include transicion(color);
 
       &[aria-pressed="true"] {
-        background: color("superficie");
         color: color("primario");
-        box-shadow: 0 1px 3px rgba(10, 30, 70, 0.12);
       }
     }
 
     @include hasta("escritorio") {
       display: grid;
-      grid-template-columns: 1fr 1fr;
 
       button {
-        justify-content: center;
         min-height: $area-tactil-minima;
       }
     }
