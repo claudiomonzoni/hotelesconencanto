@@ -94,10 +94,42 @@
       return alguno;
     };
 
+    /**
+     * Redondeo con que se VE la foto, esquina por esquina. La captura de la
+     * transición ignora el recorte de los contenedores: la foto principal de
+     * la galería es recta, pero se ve redondeada por el contenedor. Si una
+     * esquina de la foto coincide con la de un ancestro que recorta, se toma
+     * el radio de ese ancestro.
+     */
+    const ESQUINAS = [
+      ["borderTopLeftRadius", "top", "left"],
+      ["borderTopRightRadius", "top", "right"],
+      ["borderBottomRightRadius", "bottom", "right"],
+      ["borderBottomLeftRadius", "bottom", "left"],
+    ];
+    const radioVisible = (elemento) => {
+      if (!elemento) return null;
+      const caja = elemento.getBoundingClientRect();
+      const propio = getComputedStyle(elemento);
+      return ESQUINAS.map(([propiedad, vertical, horizontal]) => {
+        let radio = parseFloat(propio[propiedad]) || 0;
+        for (let padre = elemento.parentElement; !radio && padre && padre !== document.body; padre = padre.parentElement) {
+          const estilo = getComputedStyle(padre);
+          if (estilo.overflow === "visible") continue;
+          const cajaPadre = padre.getBoundingClientRect();
+          if (Math.abs(cajaPadre[vertical] - caja[vertical]) > 1 || Math.abs(cajaPadre[horizontal] - caja[horizontal]) > 1) break;
+          radio = parseFloat(estilo[propiedad]) || 0;
+        }
+        return `${radio}px`;
+      }).join(" ");
+    };
+
     const limpiar = () => {
       document
         .querySelectorAll("[data-vt-foto], [data-vt-titulo], [data-cabecera]")
         .forEach((elemento) => elemento.style.removeProperty("view-transition-name"));
+      raiz.style.removeProperty("--vt-radio-desde");
+      raiz.style.removeProperty("--vt-radio-hasta");
       delete raiz.dataset.transicion;
       raiz.classList.remove("navegando");
     };
@@ -144,7 +176,8 @@
         const pagina = document.querySelector("[data-vt-pagina]")?.dataset.vtPagina;
         datos = pagina ? { tipo: "tarjeta", clave: pagina } : { tipo: "pila" };
       }
-      guardar({ ...datos, atras, destino: destino ?? datos.destino });
+      const fotoOrigen = datos.tipo === "tarjeta" ? new Map(elementos(datos.clave)).get(NOMBRES.foto) : null;
+      guardar({ ...datos, atras, destino: destino ?? datos.destino, radio: radioVisible(fotoOrigen) });
 
       // Con el menú móvil abierto, la cabecera no viaja (quedaría encima del menú).
       if (document.querySelector("dialog[open]")) {
@@ -164,7 +197,14 @@
       const valido =
         datos && Date.now() - datos.momento < 30000 && (!datos.destino || datos.destino === location.pathname);
       const tipo = valido ? datos.tipo : "pila";
-      if (tipo === "tarjeta") nombrar(datos.clave, true);
+      if (tipo === "tarjeta") {
+        nombrar(datos.clave, true);
+        // El redondeo pasa del de la foto de origen al de la de destino.
+        const fotoDestino = new Map(elementos(datos.clave)).get(NOMBRES.foto);
+        if (datos.radio) raiz.style.setProperty("--vt-radio-desde", datos.radio);
+        const radioDestino = radioVisible(fotoDestino);
+        if (radioDestino) raiz.style.setProperty("--vt-radio-hasta", radioDestino);
+      }
       raiz.dataset.transicion = tipo;
       if (valido && datos.atras) raiz.dataset.transicion += " atras";
       transicion.finished.finally(limpiar);
@@ -249,11 +289,19 @@
     animation-timing-function: $vt-curva-salida;
   }
 
-  // La foto conserva esquinas redondeadas y se recorta (sin deformarse)
-  // mientras pasa del 3:2 de la tarjeta al formato de la ficha.
-  ::view-transition-group(vt-foto) {
+  // La foto se recorta (sin deformarse) mientras pasa del 3:2 de la tarjeta al
+  // formato de la ficha, y su redondeo cambia poco a poco del de origen al de
+  // destino, esquina por esquina (el script calcula los dos radios).
+  ::view-transition-image-pair(vt-foto) {
     overflow: clip;
-    border-radius: radio("grande");
+    border-radius: var(--vt-radio-hasta, #{radio("grande")});
+    animation: vt-redondeo 680ms $vt-curva-salida both;
+  }
+
+  @keyframes vt-redondeo {
+    from {
+      border-radius: var(--vt-radio-desde, #{radio("grande")});
+    }
   }
 
   ::view-transition-old(vt-foto),

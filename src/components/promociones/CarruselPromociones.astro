@@ -165,8 +165,9 @@ const t = traductor(idioma);
       height: 52px;
       border: 0;
       border-radius: radio("pastilla");
-      background: color("primario");
-      color: color("superficie");
+      // Verde menta con flecha marino, igual que los botones de WhatsApp.
+      background: color("menta");
+      color: color("marino");
       cursor: pointer;
       @include transicion(background-color, opacity);
       @include foco-visible;
@@ -178,7 +179,7 @@ const t = traductor(idioma);
 
       @include con-puntero {
         &:not(:disabled):hover {
-          background: color("primario-hover");
+          background: color("menta-hover");
         }
       }
     }

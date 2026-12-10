@@ -38,7 +38,8 @@ const { platillos } = Astro.props;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
     gap: espacio(3) espacio(6);
     margin: 0;
-    padding: 0;
+    // Aire bajo la lista antes de que empiece el capítulo siguiente.
+    padding: 0 0 espacio(8);
     list-style: none;
   }
 
@@ -66,8 +67,10 @@ const { platillos } = Astro.props;
     font-size: 20px;
   }
 
+  // Texto recortado a mayúsculas y línea base: queda centrado en la píldora.
   .platillo__distintivo {
-    padding: 3px 10px;
+    @include texto-centrado-optico;
+    padding: 7px 10px;
     border-radius: radio("pastilla");
     background: color("acento-suave");
     color: color("acento-texto");

@@ -65,13 +65,24 @@ const [llegar, comer, ver, vivir] = capitulos;
 
 /** Enlaces del riel de navegación: inicio, capítulos y preguntas. */
 const enlacesCapitulos = [
-  { ancla: "inicio-guia", nombre: t("guia.inicio"), marca: "·" },
-  ...capitulos.map((capitulo) => ({ ancla: capitulo.ancla, nombre: capitulo.textos.etiqueta, marca: capitulo.numero })),
-  { ancla: "preguntas-frecuentes", nombre: t("guia.preguntasFrecuentes"), marca: "?" },
+  { ancla: "inicio-guia", nombre: t("guia.inicio"), marca: "", icono: "chevron-arriba" as const },
+  ...capitulos.map((capitulo) => ({
+    ancla: capitulo.ancla,
+    nombre: capitulo.textos.etiqueta,
+    marca: capitulo.numero,
+  })),
+  {
+    ancla: "preguntas-frecuentes",
+    nombre: t("guia.preguntasFrecuentes"),
+    marca: "?",
+  },
 ];
 ---
 
-<NavegacionCapitulos etiqueta={t("guia.capitulos")} capitulos={enlacesCapitulos} />
+<NavegacionCapitulos
+  etiqueta={t("guia.capitulos")}
+  capitulos={enlacesCapitulos}
+/>
 
 <PortadaGuia
   antetitulo={guia.portada.antetitulo}
@@ -106,8 +117,16 @@ const enlacesCapitulos = [
   id={comer.ancla}
   numero={comer.numero}
   {...comer.textos}
-  foto={{ imagen: fotoComer, imagenCelular: fotoComerCelular, alt: t("guia.altComer") }}
-  fotoDetalle={{ imagen: fotoTiritas, imagenCelular: fotoTiritasCelular, alt: t("guia.altComerDetalle") }}
+  foto={{
+    imagen: fotoComer,
+    imagenCelular: fotoComerCelular,
+    alt: t("guia.altComer"),
+  }}
+  fotoDetalle={{
+    imagen: fotoTiritas,
+    imagenCelular: fotoTiritasCelular,
+    alt: t("guia.altComerDetalle"),
+  }}
   invertido
 >
   <ListaPlatillos platillos={guia.platillos} />
@@ -118,8 +137,16 @@ const enlacesCapitulos = [
   numero={ver.numero}
   {...ver.textos}
   fondo="oleo"
-  foto={{ imagen: fotoAtardecer, imagenCelular: fotoAtardecerCelular, alt: t("guia.altVer") }}
-  fotoDetalle={{ imagen: fotoPlayaLaRopa, imagenCelular: fotoPlayaLaRopaCelular, alt: t("guia.altVerDetalle") }}
+  foto={{
+    imagen: fotoAtardecer,
+    imagenCelular: fotoAtardecerCelular,
+    alt: t("guia.altVer"),
+  }}
+  fotoDetalle={{
+    imagen: fotoPlayaLaRopa,
+    imagenCelular: fotoPlayaLaRopaCelular,
+    alt: t("guia.altVerDetalle"),
+  }}
 >
   <ListaLugares lugares={guia.lugares} />
 </CapituloGuia>
@@ -128,8 +155,17 @@ const enlacesCapitulos = [
   id={vivir.ancla}
   numero={vivir.numero}
   {...vivir.textos}
-  foto={{ imagen: fotoPlaza, imagenCelular: fotoPlazaCelular, alt: t("guia.altVivir"), encuadre: "72% 50%" }}
-  fotoDetalle={{ imagen: fotoBallenas, imagenCelular: fotoBallenasCelular, alt: t("guia.altVivirDetalle") }}
+  foto={{
+    imagen: fotoPlaza,
+    imagenCelular: fotoPlazaCelular,
+    alt: t("guia.altVivir"),
+    encuadre: "72% 50%",
+  }}
+  fotoDetalle={{
+    imagen: fotoBallenas,
+    imagenCelular: fotoBallenasCelular,
+    alt: t("guia.altVivirDetalle"),
+  }}
   invertido
 >
   <ListaExperiencias experiencias={guia.experiencias} />

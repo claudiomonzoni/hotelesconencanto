@@ -7,13 +7,20 @@
  * nombres; el capítulo visible se marca con aria-current="step".
  *
  * El marcado usa IntersectionObserver sobre las secciones con
- * [data-capitulo-guia]. Sin JavaScript los enlaces siguen funcionando.
+ * [data-capitulo-guia]. Al hacer clic, la página se desliza suave hasta el
+ * capítulo (salvo con "reducir movimiento"). Sin JavaScript los enlaces
+ * siguen funcionando con el salto normal del ancla.
  */
+import Icono, { type NombreIcono } from "../ui/Icono.astro";
+
 interface Props {
   /** Nombre accesible de la navegación. */
   etiqueta: string;
-  /** Enlaces: ancla (sin "#"), nombre y marca corta (número o símbolo). */
-  capitulos: { ancla: string; nombre: string; marca: string }[];
+  /**
+   * Enlaces: ancla (sin "#"), nombre y marca corta (número o símbolo). Con
+   * `icono`, se muestra el icono en lugar de la marca (p. ej. volver arriba).
+   */
+  capitulos: { ancla: string; nombre: string; marca: string; icono?: NombreIcono }[];
 }
 
 const { etiqueta, capitulos } = Astro.props;
@@ -27,7 +34,7 @@ const { etiqueta, capitulos } = Astro.props;
           <a class="navegacion-capitulos__enlace" href={`#${capitulo.ancla}`} data-ancla={capitulo.ancla}>
             <span class="navegacion-capitulos__nombre">{capitulo.nombre}</span>
             <span class="navegacion-capitulos__marca" aria-hidden="true">
-              {capitulo.marca}
+              {capitulo.icono ? <Icono nombre={capitulo.icono} tamano={16} /> : capitulo.marca}
             </span>
           </a>
         </li>
@@ -47,6 +54,20 @@ const { etiqueta, capitulos } = Astro.props;
       else enlace.removeAttribute("aria-current");
     });
   }
+
+  // Clic: desplazamiento suave hasta el capítulo (respeta su scroll-margin) y
+  // el ancla queda en la URL sin el salto brusco del navegador.
+  const reducirMovimiento = window.matchMedia("(prefers-reduced-motion: reduce)");
+  enlaces.forEach((enlace) =>
+    enlace.addEventListener("click", (evento) => {
+      const destino = enlace.dataset.ancla ? document.getElementById(enlace.dataset.ancla) : null;
+      if (!destino) return;
+      evento.preventDefault();
+      destino.scrollIntoView({ behavior: reducirMovimiento.matches ? "auto" : "smooth", block: "start" });
+      history.pushState(null, "", `#${destino.id}`);
+      marcarCapitulo(destino.id);
+    }),
+  );
 
   if (navegacion && "IntersectionObserver" in window) {
     const observador = new IntersectionObserver(

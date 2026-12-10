@@ -2,7 +2,7 @@
 /**
  * Pie de página
  * -----------------------------------------------------------------------------
- * Fondo azul marino con los logos de HCE y de la asociación (AMHMZ), tres
+ * Fondo azul de la marca con los logos de HCE y de la asociación (AMHMZ), tres
  * columnas de enlaces y la franja inferior con derechos y avisos legales.
  */
 import Logo from "../marca/Logo.astro";
@@ -67,7 +67,7 @@ const enlacesAyuda = [
         </ul>
       </nav>
 
-      <div>
+      <div class="pie__clima">
         <h2 class="pie__titulo">{t("pie.zihuatanejoHoy")}</h2>
         <p class="pie__texto-pequeno">{t("pie.clima")}</p>
         <ClimaEnVivo />
@@ -84,16 +84,47 @@ const enlacesAyuda = [
 <style lang="scss">
   .pie {
     padding: espacio(8) 0 espacio(5);
-    background: color("marino");
+    background: color("primario");
     color: color("texto-sobre-oscuro");
   }
 
   .pie__columnas {
-    display: grid;
-    gap: espacio(6);
+    // Celular: Explora y Ayuda lado a lado; la marca y "Zihuatanejo hoy"
+    // (centrado) ocupan todo el ancho.
+    display: flex;
+    flex-wrap: wrap;
+    gap: espacio(6) espacio(4);
+
+    > * {
+      flex: 1 1 calc(50% - #{espacio(4)});
+      min-width: 0;
+    }
+
+    .pie__marca,
+    .pie__clima {
+      flex-basis: 100%;
+    }
+
+    .pie__clima {
+      text-align: center;
+
+      :global(.clima__actual) {
+        justify-content: center;
+      }
+    }
 
     @include desde("tableta") {
+      display: grid;
       grid-template-columns: 1fr 1fr;
+      gap: espacio(6);
+
+      .pie__clima {
+        text-align: left;
+
+        :global(.clima__actual) {
+          justify-content: flex-start;
+        }
+      }
     }
 
     @include desde("escritorio") {
@@ -113,8 +144,6 @@ const enlacesAyuda = [
     color: color("menta");
     font-size: texto("pequeno");
     font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
   }
 
   .pie__texto-pequeno {
@@ -136,6 +165,11 @@ const enlacesAyuda = [
     color: color("superficie");
     text-decoration: none;
     @include foco-visible;
+
+    // Celular: un poco menor para que quepa en media columna.
+    @include hasta("tableta") {
+      font-size: texto("pequeno");
+    }
 
     @include con-puntero {
       &:hover {

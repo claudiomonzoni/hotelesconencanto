@@ -6,7 +6,7 @@
  * azul, vigencia y título encima, insignia y flecha "ir". Debajo, el resumen y
  * quién participa.
  *
- * Insignia: menta "Participan todos los hoteles" si aplica; en vuelos, eventos
+ * Insignia: menta con texto azul "Todos los hoteles" si aplica; en vuelos, eventos
  * y promociones del destino, el tipo con su icono. Si no hay hoteles, el pie
  * muestra el público o lugar ("Exclusivo para viajeros de Canadá").
  * Toda la tarjeta enlaza a la página de la promoción.
@@ -67,7 +67,7 @@ const claveTransicion = `promocion:${promocion.slug}`;
       promocion.todosLosHoteles && (
         <span class="tarjeta-promocion__insignia">
           <Icono nombre="palomita" tamano={15} />
-          {t("promociones.todosParticipan")}
+          <span>{t("promociones.todosInsignia")}</span>
         </span>
       )
     }
@@ -75,7 +75,7 @@ const claveTransicion = `promocion:${promocion.slug}`;
       mostrarTipo && (
         <span class="tarjeta-promocion__insignia tarjeta-promocion__insignia--tipo">
           <Icono nombre={iconoTipoPromocion[promocion.tipo]} tamano={15} />
-          {t(`promociones.tipo.${promocion.tipo}`)}
+          <span>{t(`promociones.tipo.${promocion.tipo}`)}</span>
         </span>
       )
     }
@@ -158,22 +158,32 @@ const claveTransicion = `promocion:${promocion.slug}`;
     );
   }
 
+  // Misma altura (32 px) y mismo margen con la foto que el círculo "ir" de la
+  // esquina opuesta. Peso 400: el más ligero que tiene Hurme en el sitio.
   .tarjeta-promocion__insignia {
     position: absolute;
-    top: 10px;
-    left: 10px;
+    top: espacio(4);
+    left: espacio(4);
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    max-width: calc(100% - 64px);
-    padding: 5px 12px;
+    max-width: calc(100% - 32px - #{espacio(4)} * 3);
+    height: 32px;
+    padding: 0 14px 0 12px;
     border-radius: radio("pastilla");
     background: color("menta");
     color: color("marino");
     font-family: $fuente-titulos;
     font-size: 13px;
-    font-weight: 700;
-    line-height: 1.3;
+    font-weight: 400;
+    line-height: 1;
+
+    // Hurme deja la tinta 1 px por debajo del centro de su caja: se sube
+    // el texto (no el icono) para que ambos queden centrados en la pastilla.
+    > span {
+      position: relative;
+      top: -1px;
+    }
   }
 
   // Tipo de promoción (vuelos, evento, destino): blanco con texto azul.

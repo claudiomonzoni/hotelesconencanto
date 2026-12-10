@@ -101,6 +101,7 @@ export const textosEs = {
   "promociones.hotelesParticipan": "{cantidad} hoteles participan",
   "promociones.hotelParticipa": "1 hotel participa",
   "promociones.todosParticipan": "Participan todos los hoteles",
+  "promociones.todosInsignia": "Todos los hoteles",
   "promociones.vigencia": "Vigencia",
   "promociones.rango": "Del {a} al {b}",
   "promociones.sobre": "Sobre la promoción",

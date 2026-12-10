@@ -2,9 +2,9 @@
 /**
  * Tarjeta de hotel (listado /hoteles, vista de cuadrícula)
  * -----------------------------------------------------------------------------
- * Diseño del prototipo de Open Design: foto con flecha "ir", zona y cercanía a
- * la playa, nombre, resumen en dos líneas, tres servicios con icono y
- * "Ver hotel". Toda la tarjeta lleva a la ficha del hotel. Si el hotel tiene
+ * Diseño del prototipo de Open Design: foto con flecha "ir", nombre, resumen
+ * en dos líneas, tres servicios con icono y, al pie, la ubicación (zona e
+ * icono de playa) en la esquina inferior izquierda, bajo "Ver hotel". Toda la tarjeta lleva a la ficha del hotel. Si el hotel tiene
  * promociones vigentes, la foto lleva la insignia "Promoción".
  *
  * Los atributos data-* (zona, playa, servicios) permiten filtrarla en el
@@ -14,7 +14,7 @@ import Icono, { type NombreIcono } from "../ui/Icono.astro";
 import ImagenAdaptable from "../ui/ImagenAdaptable.astro";
 import { iconoServicio } from "../../datos/catalogos";
 import type { Hotel } from "../../datos/hoteles";
-import { textoPlaya } from "../../datos/presentacion-hotel";
+import UbicacionHotel from "./UbicacionHotel.astro";
 import { idiomaDePagina } from "../../i18n/idiomas";
 import { rutaDe } from "../../i18n/rutas";
 import { traductor } from "../../i18n/traducir";
@@ -38,7 +38,6 @@ const t = traductor(idioma);
 
 const enlaceFicha =
   rutaDe("hoteles", idioma, { detalle: hotel.slug }) + (promocion ? `?promocion=${encodeURIComponent(promocion)}` : "");
-const playa = textoPlaya(hotel, t);
 const portada = hotel.fotos[0];
 const serviciosTarjeta = hotel.servicios.slice(0, 3);
 // Foto y nombre viajan a la ficha al abrirla (ver TransicionesPagina).
@@ -74,7 +73,7 @@ const claveTransicion = `hotel:${hotel.slug}`;
       conPromocion && (
         <span class="tarjeta-hotel__promocion">
           <Icono nombre="etiqueta" tamano={14} />
-          {t("promociones.etiqueta")}
+          <span class="texto-pildora">{t("promociones.etiqueta")}</span>
         </span>
       )
     }
@@ -82,20 +81,7 @@ const claveTransicion = `hotel:${hotel.slug}`;
   </div>
 
   <div class="tarjeta-hotel__cuerpo">
-    <div class="tarjeta-hotel__encabezado">
-      <p class="antetitulo-hotel">
-        <span class="antetitulo-hotel__zona">{t(`zona.${hotel.zona}`)}</span>
-        {
-          playa && (
-            <>
-              <span aria-hidden="true">·</span>
-              <span>{playa}</span>
-            </>
-          )
-        }
-      </p>
-      <h3 class="tarjeta-hotel__nombre" data-vt-titulo={claveTransicion}><a href={enlaceFicha}>{hotel.nombre}</a></h3>
-    </div>
+    <h3 class="tarjeta-hotel__nombre" data-vt-titulo={claveTransicion}><a href={enlaceFicha}>{hotel.nombre}</a></h3>
     {hotel.resumen && <p class="tarjeta-hotel__resumen">{hotel.resumen}</p>}
     {
       serviciosTarjeta.length > 0 && (
@@ -103,7 +89,7 @@ const claveTransicion = `hotel:${hotel.slug}`;
           {serviciosTarjeta.map((servicio) => (
             <li>
               <Icono nombre={iconoServicio[servicio] as NombreIcono} tamano={13} />
-              <span>{t(`servicio.${servicio}`)}</span>
+              <span class="texto-pildora">{t(`servicio.${servicio}`)}</span>
             </li>
           ))}
         </ul>
@@ -114,6 +100,7 @@ const claveTransicion = `hotel:${hotel.slug}`;
         {t("hoteles.verFicha")}
         <Icono nombre="flecha-derecha" tamano={16} />
       </span>
+      <UbicacionHotel hotel={hotel} class="tarjeta-hotel__ubicacion" />
     </div>
   </div>
 </article>
@@ -225,11 +212,6 @@ const claveTransicion = `hotel:${hotel.slug}`;
     padding: espacio(5);
   }
 
-  .tarjeta-hotel__encabezado {
-    display: grid;
-    gap: 6px;
-  }
-
   .tarjeta-hotel__nombre {
     margin: 0;
     font-size: texto("grande");
@@ -289,9 +271,13 @@ const claveTransicion = `hotel:${hotel.slug}`;
     }
   }
 
+  // Pie de la tarjeta: "Ver hotel" y, en la última línea, la ubicación en la
+  // esquina inferior izquierda (igual en todas las tarjetas).
   .tarjeta-hotel__acciones {
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: espacio(2);
     margin-top: auto;
     padding-top: espacio(2);
   }

@@ -234,7 +234,7 @@ const enlaceComoLlegar = `https://www.google.com/maps/dir/?api=1&destination=${e
   // Cabecera -------------------------------------------------------------------
   // Escritorio y tableta: nombre y ubicación a la izquierda, etiquetas
   // (playa, estrellas) a la derecha en la misma franja.
-  // Celular: las etiquetas arriba del nombre.
+  // Celular: las etiquetas debajo de la ubicación, justo antes de las fotos.
   .ficha__cabeza {
     display: grid;
     grid-template-areas:
@@ -247,9 +247,9 @@ const enlaceComoLlegar = `https://www.google.com/maps/dir/?api=1&destination=${e
 
     @include hasta("tableta") {
       grid-template-areas:
-        "etiquetas"
         "nombre"
-        "ubicacion";
+        "ubicacion"
+        "etiquetas";
       grid-template-columns: minmax(0, 1fr);
     }
   }
@@ -348,8 +348,22 @@ const enlaceComoLlegar = `https://www.google.com/maps/dir/?api=1&destination=${e
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
+    // Celular: también dos columnas, más compactas y con texto algo menor.
     @include hasta("tableta") {
-      grid-template-columns: minmax(0, 1fr);
+      gap: espacio(2);
+
+      li {
+        gap: espacio(2);
+        min-height: 48px;
+        padding: espacio(2) espacio(3);
+        font-size: texto("pequeno");
+        line-height: 1.3;
+      }
+
+      :global(svg) {
+        width: 18px;
+        height: 18px;
+      }
     }
   }
 

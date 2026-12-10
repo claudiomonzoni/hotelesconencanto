@@ -21,9 +21,9 @@
 // -----------------------------------------------------------------------------
 $colores: (
   // Marca
-  "primario": #13419b,          // Azul HCE: botones principales, enlaces, títulos
+  "primario": #13419b,          // Azul HCE: botones principales, enlaces, títulos, pie de página
   "primario-hover": #0f3684,
-  "marino": #0a1e46,            // Fondo del pie de página
+  "marino": #0a1e46,            // Texto sobre verde menta
   "marino-claro": #11295c,
   "acento": #ff4e00,            // Naranja: palabras destacadas del titular
   "acento-texto": #b83800,      // Naranja con contraste suficiente para texto pequeño
@@ -341,6 +341,16 @@ $puntos-de-corte: (
   @media (prefers-reduced-motion: reduce) {
     transition: none;
   }
+}
+
+/// Centrado óptico del texto en píldoras: recorta la caja del texto a la
+/// altura de las mayúsculas y a la línea base, así el texto queda centrado
+/// de verdad (cada fuente deja aire distinto arriba y abajo). Se aplica al
+/// elemento que contiene el texto, como bloque o elemento flex.
+/// Navegadores sin `text-box` muestran el texto como siempre.
+@mixin texto-centrado-optico {
+  display: block;
+  text-box: trim-both cap alphabetic;
 }
 
 /// Transición estándar del sitio para las propiedades indicadas.

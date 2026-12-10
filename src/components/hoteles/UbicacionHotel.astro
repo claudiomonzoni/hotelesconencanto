@@ -1,0 +1,63 @@
+---
+/**
+ * Ubicación del hotel (tarjeta y fila del mapa en /hoteles)
+ * -----------------------------------------------------------------------------
+ * Zona en verde, con mayúscula inicial ("Playa La Madera", "Centro"), y la
+ * cercanía a la playa solo como icono: olas = frente a la playa, sol y olas =
+ * cerca. El texto completo queda en la etiqueta del icono (lectores de
+ * pantalla) y en el título que aparece al pasar el ratón.
+ */
+import Icono from "../ui/Icono.astro";
+import type { Hotel } from "../../datos/hoteles";
+import { textoPlaya } from "../../datos/presentacion-hotel";
+import { idiomaDePagina } from "../../i18n/idiomas";
+import { traductor } from "../../i18n/traducir";
+
+interface Props {
+  hotel: Hotel;
+  class?: string;
+}
+
+const { hotel, class: claseExtra } = Astro.props;
+const t = traductor(idiomaDePagina(Astro.currentLocale));
+const playa = textoPlaya(hotel, t);
+const iconoPlaya = hotel.cercaniaPlaya === "frente" ? "olas" : "playa";
+---
+
+<p class:list={["ubicacion-hotel", claseExtra]}>
+  <Icono nombre="ubicacion" tamano={15} />
+  <span>{t(`zona.${hotel.zona}`)}</span>
+  {
+    playa && (
+      <span class="ubicacion-hotel__playa" title={playa}>
+        <Icono nombre={iconoPlaya} tamano={17} etiqueta={playa} />
+      </span>
+    )
+  }
+</p>
+
+<style lang="scss">
+  .ubicacion-hotel {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    color: color("menta");
+    font-size: texto("pequeno");
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  // Separado de la zona por un punto suave.
+  .ubicacion-hotel__playa {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    &::before {
+      content: "·";
+      opacity: 0.6;
+    }
+  }
+</style>

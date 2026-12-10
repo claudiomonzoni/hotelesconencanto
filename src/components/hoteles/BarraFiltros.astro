@@ -71,11 +71,11 @@ const zonas = await zonasConHoteles();
     <div class="selector-vista" role="group" aria-label={`${t("hoteles.vistaLista")} / ${t("hoteles.vistaMapa")}`}>
       <button type="button" data-cambiar-vista="lista" aria-pressed="true">
         <Icono nombre="cuadricula" tamano={16} />
-        <span>{t("hoteles.vistaLista")}</span>
+        <span class="texto-pildora">{t("hoteles.vistaLista")}</span>
       </button>
       <button type="button" data-cambiar-vista="mapa" aria-pressed="false">
         <Icono nombre="mapa" tamano={16} />
-        <span>{t("hoteles.vistaMapa")}</span>
+        <span class="texto-pildora">{t("hoteles.vistaMapa")}</span>
       </button>
     </div>
   </Contenedor>
@@ -304,7 +304,8 @@ const zonas = await zonasConHoteles();
     gap: 4px;
     padding: 4px;
     border-radius: radio("boton");
-    background: rgba(19, 65, 155, 0.08);
+    // Verde menta de la marca al 70 %.
+    background: rgba(76, 203, 166, 0.7);
 
     &::before {
       @include pastilla-deslizante;

@@ -99,6 +99,7 @@ export const textosEn: TextosIdioma = {
   "promociones.hotelesParticipan": "{cantidad} hotels taking part",
   "promociones.hotelParticipa": "1 hotel taking part",
   "promociones.todosParticipan": "All hotels take part",
+  "promociones.todosInsignia": "All hotels",
   "promociones.vigencia": "Valid",
   "promociones.rango": "{a} to {b}",
   "promociones.sobre": "About this promotion",

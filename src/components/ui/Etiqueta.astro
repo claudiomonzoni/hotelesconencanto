@@ -4,8 +4,8 @@
  * -----------------------------------------------------------------------------
  * Píldora con icono para datos de cabecera: playa, estrellas, vigencia de una
  * promoción… Tonos del prototipo:
- *   - normal: blanca con icono azul.
- *   - promoción: naranja suave con texto naranja (promociones y vigencias).
+ *   - normal: blanca al 70 % con icono azul.
+ *   - promoción: menta con texto e icono azules (promociones y vigencias).
  *   - todos:  menta con texto marino ("Participan todos los hoteles").
  *
  * @example <Etiqueta icono="etiqueta" tono="promoción">3×2 en temporada baja</Etiqueta>
@@ -23,17 +23,20 @@ const { icono, tono = "normal", class: claseExtra } = Astro.props;
 
 <span class:list={["etiqueta", `etiqueta--${tono}`, claseExtra]}>
   {icono && <Icono nombre={icono} tamano={16} />}
-  <slot />
+  <span class="etiqueta__texto"><slot /></span>
 </span>
 
 <style lang="scss">
+  // Alto fijo de 30 px y texto recortado a mayúsculas/línea base: icono y
+  // texto quedan centrados en vertical con cualquier fuente.
   .etiqueta {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 4px 12px;
+    min-height: 30px;
+    padding: 0 12px;
     border-radius: radio("pastilla");
-    background: color("superficie");
+    background: rgba(255, 255, 255, 0.7);
     color: color("texto");
     font-size: texto("pequeno");
     font-weight: 600;
@@ -44,9 +47,14 @@ const { icono, tono = "normal", class: claseExtra } = Astro.props;
     }
   }
 
+  .etiqueta__texto {
+    @include texto-centrado-optico;
+  }
+
+  // Promociones y vigencias: verde de la marca con texto e icono azules.
   .etiqueta--promocion {
-    background: color("acento-suave");
-    color: color("acento-texto");
+    background: color("menta");
+    color: color("primario");
 
     :global(svg) {
       color: currentColor;
@@ -61,6 +69,15 @@ const { icono, tono = "normal", class: claseExtra } = Astro.props;
 
     :global(svg) {
       color: currentColor;
+    }
+
+    // Hurme no declara bien su altura de mayúsculas (el recorte la descentra):
+    // interlineado 1 y el texto 1 px arriba, como en las tarjetas de promoción.
+    .etiqueta__texto {
+      position: relative;
+      top: -1px;
+      line-height: 1;
+      text-box: none;
     }
   }
 </style>

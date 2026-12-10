@@ -3,18 +3,18 @@
  * Fila de hotel (listado /hoteles, vista de mapa)
  * -----------------------------------------------------------------------------
  * Versión compacta de la tarjeta que acompaña al mapa: miniatura cuadrada,
- * zona y playa, nombre y resumen. Toda la fila lleva a la ficha.
+ * nombre, resumen y, al pie, la ubicación (zona e icono de playa). Toda la
+ * fila lleva a la ficha.
  *
  * Al pasar el ratón resalta su pin en el mapa, y se resalta ella misma
  * (`data-activa`) cuando se elige su pin (ver MapaHoteles).
  */
 import Icono from "../ui/Icono.astro";
 import ImagenAdaptable from "../ui/ImagenAdaptable.astro";
+import UbicacionHotel from "./UbicacionHotel.astro";
 import type { Hotel } from "../../datos/hoteles";
-import { textoPlaya } from "../../datos/presentacion-hotel";
 import { idiomaDePagina } from "../../i18n/idiomas";
 import { rutaDe } from "../../i18n/rutas";
-import { traductor } from "../../i18n/traducir";
 
 interface Props {
   hotel: Hotel;
@@ -22,8 +22,6 @@ interface Props {
 
 const { hotel } = Astro.props;
 const idioma = idiomaDePagina(Astro.currentLocale);
-const t = traductor(idioma);
-const playa = textoPlaya(hotel, t);
 const portada = hotel.fotos[0];
 // Miniatura y nombre viajan a la ficha al abrirla (ver TransicionesPagina).
 const claveTransicion = `hotel:${hotel.slug}`;
@@ -49,19 +47,9 @@ const claveTransicion = `hotel:${hotel.slug}`;
     }
   </div>
   <div class="fila-hotel__textos">
-    <p class="antetitulo-hotel">
-      <span class="antetitulo-hotel__zona">{t(`zona.${hotel.zona}`)}</span>
-      {
-        playa && (
-          <>
-            <span aria-hidden="true">·</span>
-            <span>{playa}</span>
-          </>
-        )
-      }
-    </p>
     <h3 class="fila-hotel__nombre" data-vt-titulo={claveTransicion}><a href={rutaDe("hoteles", idioma, { detalle: hotel.slug })}>{hotel.nombre}</a></h3>
     {hotel.resumen && <p class="fila-hotel__resumen">{hotel.resumen}</p>}
+    <UbicacionHotel hotel={hotel} class="fila-hotel__ubicacion" />
   </div>
 </article>
 
@@ -158,6 +146,12 @@ const claveTransicion = `hotel:${hotel.slug}`;
         outline: none;
       }
     }
+  }
+
+  // Ubicación al pie de la fila, a la izquierda.
+  .fila-hotel__textos :global(.fila-hotel__ubicacion) {
+    margin-top: auto;
+    padding-top: 4px;
   }
 
   .fila-hotel__resumen {
