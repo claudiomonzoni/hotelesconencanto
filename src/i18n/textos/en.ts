@@ -265,6 +265,10 @@ export const textosEn: TextosIdioma = {
   "servicio.lavanderia": "Laundry",
   "servicio.servicio-medico": "Medical service",
   "servicio.boutiques": "Shops",
+  "servicio.amenidades": "Bath amenities",
+  "servicio.agua-cortesia": "Complimentary bottled water",
+  "servicio.cocineta-comunitaria": "Shared kitchenette",
+  "servicio.refrigeracion-medicinas": "Medication refrigeration",
 
 
   // Zonas

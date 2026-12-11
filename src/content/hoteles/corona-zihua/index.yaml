@@ -4,7 +4,7 @@ zona: centro
 cercaniaPlaya: cerca
 distanciaPlaya: null
 direccion: 'Andador Carlos Pellicer # 8, Col. Centro'
-codigoPostal: '40880'
+codigoPostal: '40890'
 ubicacion:
   latitud: 17.639742
   longitud: -101.555794
@@ -12,9 +12,10 @@ contacto:
   whatsapp: '527551308264'
   telefonos:
   - 755 554 5196
+  - 755 130 8264
   correo: hotel-corona@live.com.mx
   sitioWeb: https://www.hotelcoronazihua.com
-  redes: 'Facebook e Instagram: Hotel Corona Zih'
+  redes: 'Facebook, Instagram y TikTok: Hotel Corona Zihua'
 unidades:
   habitaciones: 23
   suites: null
@@ -28,6 +29,8 @@ servicios:
 - tv-lobby
 - telefono-lobby
 - caja-seguridad-recepcion
+- frigobar
+- amenidades
 - agua-caliente
 - wifi-habitaciones
 - wifi-areas-comunes
@@ -35,6 +38,8 @@ servicios:
 - bar
 - alberca
 - servicio-medico
+- refrigeracion-medicinas
+- tours
 fotos:
   - imagen: ../../../assets/hoteles/corona-zihua/hotel-corona1.webp
     textoAlternativo: "Corona Zihua, hotel en Zihuatanejo (foto 1 de 14)"

@@ -9,11 +9,11 @@ ubicacion:
   latitud: 17.650602
   longitud: -101.541031
 contacto:
-  whatsapp: '527551414426'
+  whatsapp: '527551153302'
   telefonos:
     - 755 544 6268
   correo: hotelposadasanchez@gmail.com
-  redes: www.facebook.hotel posada sanchez
+  redes: 'Facebook: Posada Sánchez'
 unidades:
   habitaciones: 18
 servicios:
@@ -22,10 +22,11 @@ servicios:
   - tv-habitacion
   - tv-cable
   - telefono-lobby
-  - caja-seguridad-recepcion
-  - wifi-habitaciones
   - wifi-areas-comunes
+  - cocineta-comunitaria
+  - refrigeracion-medicinas
   - estacionamiento
+  - tours
 fotos:
   - imagen: ../../../assets/hoteles/posada-sanchez/fotos/0/imagen.webp
   - imagen: ../../../assets/hoteles/posada-sanchez/fotos/1/imagen.jpg

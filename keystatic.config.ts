@@ -238,8 +238,9 @@ export default config({
             suites: cantidad("Suites"),
             bungalows: cantidad("Bungalows"),
             villas: cantidad("Villas"),
+            penthouse: cantidad("Penthouse"),
           },
-          { label: "Número de unidades", layout: [3, 3, 3, 3] },
+          { label: "Número de unidades", layout: [4, 4, 4, 6, 6] },
         ),
         servicios: fields.multiselect({
           label: "Servicios",

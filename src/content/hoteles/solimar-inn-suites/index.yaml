@@ -9,7 +9,7 @@ ubicacion:
   latitud: 17.641271
   longitud: -101.553094
 contacto:
-  whatsapp: '527555540662'
+  whatsapp: '527555570412'
   telefonos:
   - 755 554 0662
   - 755 554 0661
@@ -23,18 +23,19 @@ unidades:
   villas: null
 servicios:
 - aire-acondicionado
-- ventilador
 - tv-habitacion
 - tv-cable
 - telefono-habitacion
 - caja-seguridad-habitacion
 - cocineta
 - frigobar
+- amenidades
 - agua-caliente
 - wifi-habitaciones
 - wifi-areas-comunes
 - alberca
 - servicio-medico
+- tours
 fotos:
   - imagen: ../../../assets/hoteles/solimar-inn-suites/solimar-suites1.jpg
     textoAlternativo: "Solimar Inn Suites, hotel en Zihuatanejo (foto 1 de 8)"

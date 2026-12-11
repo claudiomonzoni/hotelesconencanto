@@ -268,6 +268,10 @@ export const textosEs = {
   "servicio.lavanderia": "Lavandería",
   "servicio.servicio-medico": "Servicio médico",
   "servicio.boutiques": "Boutiques",
+  "servicio.amenidades": "Amenidades de baño",
+  "servicio.agua-cortesia": "Agua embotellada de cortesía",
+  "servicio.cocineta-comunitaria": "Cocineta compartida",
+  "servicio.refrigeracion-medicinas": "Refrigeración de medicinas",
 
 
   // Zonas (claves de opcionesZonas en keystatic.config.ts)

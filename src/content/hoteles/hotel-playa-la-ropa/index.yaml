@@ -1,0 +1,43 @@
+nombre: Hotel Playa La Ropa
+destacado: false
+categoria: '2'
+zona: playa-la-ropa
+cercaniaPlaya: cerca
+direccion: 'Andador Darío Galeana #3, Col. La Ropa'
+codigoPostal: '40895'
+ubicacion:
+  latitud: 17.626022
+  longitud: -101.544482
+contacto:
+  whatsapp: '527555548433'
+  telefonos:
+    - 755 554 8433
+  correo: hotelplayalaropa@gmail.com
+  redes: 'Facebook: Hotel Playa La Ropa Zihuatanejo'
+unidades:
+  habitaciones: 11
+  penthouse: 2
+servicios:
+  - aire-acondicionado
+  - ventilador
+  - tv-habitacion
+  - tv-cable
+  - cocineta
+  - frigobar
+  - amenidades
+  - agua-cortesia
+  - wifi-habitaciones
+  - wifi-areas-comunes
+  - alberca
+  - estacionamiento
+  - tours
+  - servicio-medico
+  - refrigeracion-medicinas
+  - boutiques
+fotos: []
+es:
+  resumen: Hotel de 11 habitaciones y 2 penthouse a unos metros de Playa La Ropa, con alberca y estacionamiento.
+en:
+  resumen: Hotel with 11 rooms and 2 penthouses steps from Playa La Ropa, with a pool and parking.
+fr:
+  resumen: Hôtel de 11 chambres et 2 penthouses à quelques pas de Playa La Ropa, avec piscine et stationnement.

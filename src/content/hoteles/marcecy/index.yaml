@@ -5,7 +5,7 @@ zona: centro
 cercaniaPlaya: no-indicado
 distanciaPlaya: 15
 direccion: 'Paseo El Riscal #8 Col. Vicente Guerrero'
-codigoPostal: '40880'
+codigoPostal: '40897'
 ubicacion:
   latitud: 17.646365
   longitud: -101.556975
@@ -13,8 +13,9 @@ contacto:
   whatsapp: '527551048778'
   telefonos:
     - 755 104 8778
-  correo: jaimeanzo@gmail.com
+  correo: jaimeanzo99@gmail.com
   sitioWeb: https://hotelmarcecy.my.canva.site/zihuatanejo
+  redes: 'Facebook y TikTok: Hotel Marcecy Zihuatanejo'
 unidades:
   habitaciones: 19
 servicios:
@@ -22,7 +23,11 @@ servicios:
   - ventilador
   - tv-habitacion
   - tv-cable
+  - tv-lobby
+  - wifi-habitaciones
   - wifi-areas-comunes
+  - cocineta-comunitaria
+  - refrigeracion-medicinas
   - alberca
 fotos:
   - imagen: ../../../assets/hoteles/marcecy/fotos/0/imagen.jpg
