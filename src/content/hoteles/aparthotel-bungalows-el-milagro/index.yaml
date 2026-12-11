@@ -1,52 +1,47 @@
 nombre: Aparthotel Bungalows El Milagro
+destacado: false
 categoria: '2'
 zona: playa-la-madera
 cercaniaPlaya: cerca
-distanciaPlaya: null
 direccion: Paseo del Palmar s/n, Col. La Madera
 codigoPostal: '40894'
 ubicacion:
   latitud: 17.639778
   longitud: -101.549343
 contacto:
-  whatsapp: ''
   telefonos:
-  - 755 554 3045
-  correo: ''
-  sitioWeb: null
+    - 755 554 3045
   redes: www.facebook.com/BungalowsElMilagroEspanol/
 unidades:
-  habitaciones: null
-  suites: null
   bungalows: 17
-  villas: null
 servicios:
-- ventilador
-- tv-habitacion
-- cocineta
-- agua-caliente
-- wifi-habitaciones
-- wifi-areas-comunes
-- alberca
-- estacionamiento
-- computadora
+  - ventilador
+  - tv-habitacion
+  - cocineta
+  - agua-caliente
+  - wifi-habitaciones
+  - wifi-areas-comunes
+  - alberca
+  - estacionamiento
+  - computadora
 fotos:
-  - imagen: ../../../assets/hoteles/aparthotel-bungalows-el-milagro/bungalows-el-milagro1.jpg
-    textoAlternativo: "Aparthotel Bungalows El Milagro, hotel en Zihuatanejo (foto 1 de 8)"
-  - imagen: ../../../assets/hoteles/aparthotel-bungalows-el-milagro/bungalows-el-milagro2.jpg
-    textoAlternativo: "Aparthotel Bungalows El Milagro, hotel en Zihuatanejo (foto 2 de 8)"
-  - imagen: ../../../assets/hoteles/aparthotel-bungalows-el-milagro/bungalows-el-milagro3.jpg
-    textoAlternativo: "Aparthotel Bungalows El Milagro, hotel en Zihuatanejo (foto 3 de 8)"
-  - imagen: ../../../assets/hoteles/aparthotel-bungalows-el-milagro/bungalows-el-milagro4.jpg
-    textoAlternativo: "Aparthotel Bungalows El Milagro, hotel en Zihuatanejo (foto 4 de 8)"
-  - imagen: ../../../assets/hoteles/aparthotel-bungalows-el-milagro/bungalows-el-milagro5.jpg
-    textoAlternativo: "Aparthotel Bungalows El Milagro, hotel en Zihuatanejo (foto 5 de 8)"
-  - imagen: ../../../assets/hoteles/aparthotel-bungalows-el-milagro/bungalows-el-milagro6.jpg
-    textoAlternativo: "Aparthotel Bungalows El Milagro, hotel en Zihuatanejo (foto 6 de 8)"
-  - imagen: ../../../assets/hoteles/aparthotel-bungalows-el-milagro/bungalows-el-milagro7.jpg
-    textoAlternativo: "Aparthotel Bungalows El Milagro, hotel en Zihuatanejo (foto 7 de 8)"
-  - imagen: ../../../assets/hoteles/aparthotel-bungalows-el-milagro/bungalows-el-milagro8.jpg
-    textoAlternativo: "Aparthotel Bungalows El Milagro, hotel en Zihuatanejo (foto 8 de 8)"
+  - imagen: >-
+      ../../../assets/hoteles/aparthotel-bungalows-el-milagro/fotos/0/imagen.webp
+    textoAlternativo: Aparthotel Bungalows El Milagro, hotel en Zihuatanejo (foto 1 de 8)
+  - imagen: ../../../assets/hoteles/aparthotel-bungalows-el-milagro/fotos/1/imagen.jpg
+    textoAlternativo: Aparthotel Bungalows El Milagro, hotel en Zihuatanejo (foto 2 de 8)
+  - imagen: ../../../assets/hoteles/aparthotel-bungalows-el-milagro/fotos/2/imagen.jpg
+    textoAlternativo: Aparthotel Bungalows El Milagro, hotel en Zihuatanejo (foto 3 de 8)
+  - imagen: ../../../assets/hoteles/aparthotel-bungalows-el-milagro/fotos/3/imagen.jpg
+    textoAlternativo: Aparthotel Bungalows El Milagro, hotel en Zihuatanejo (foto 4 de 8)
+  - imagen: ../../../assets/hoteles/aparthotel-bungalows-el-milagro/fotos/4/imagen.jpg
+    textoAlternativo: Aparthotel Bungalows El Milagro, hotel en Zihuatanejo (foto 5 de 8)
+  - imagen: ../../../assets/hoteles/aparthotel-bungalows-el-milagro/fotos/5/imagen.jpg
+    textoAlternativo: Aparthotel Bungalows El Milagro, hotel en Zihuatanejo (foto 6 de 8)
+  - imagen: ../../../assets/hoteles/aparthotel-bungalows-el-milagro/fotos/6/imagen.jpg
+    textoAlternativo: Aparthotel Bungalows El Milagro, hotel en Zihuatanejo (foto 7 de 8)
+  - imagen: ../../../assets/hoteles/aparthotel-bungalows-el-milagro/fotos/7/imagen.jpg
+    textoAlternativo: Aparthotel Bungalows El Milagro, hotel en Zihuatanejo (foto 8 de 8)
 es:
   resumen: Bungalows con cocineta y alberca, cerca de Playa La Madera.
 en:
