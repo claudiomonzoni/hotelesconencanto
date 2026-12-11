@@ -1,40 +1,50 @@
+nombre: Tarifa especial para grupos
 tipo: hotel
 idiomas:
   - es
   - en
   - fr
-nombre: "Tarifa especial para grupos"
+publico: {}
 desde: 2027-01-15
 hasta: 2027-12-15
 todosLosHoteles: true
 hoteles: []
 titulo:
-  es: "Tarifa especial para grupos"
-  en: "Special group rate"
-  fr: "Tarif spécial groupes"
+  es: Tarifa especial para grupos
+  en: Special group rate
+  fr: Tarif spécial groupes
 resumen:
-  es: "Desde 10 habitaciones, con desayuno incluido."
-  en: "From 10 rooms, breakfast included."
-  fr: "À partir de 10 chambres, petit-déjeuner inclus."
+  es: Desde 10 habitaciones, con desayuno incluido.
+  en: From 10 rooms, breakfast included.
+  fr: À partir de 10 chambres, petit-déjeuner inclus.
 descripcion:
-  es: "Tarifa preferente para bodas, viajes de empresa y grupos escolares desde 10 habitaciones, con desayuno incluido. La coordina la asociación con todos los hoteles."
-  en: "Preferred rates for weddings, company trips and school groups from 10 rooms, breakfast included. Coordinated by the association with all hotels."
-  fr: "Tarifs préférentiels pour mariages, voyages d’entreprise et groupes scolaires dès 10 chambres, petit-déjeuner inclus. Coordonnée par l’association avec tous les hôtels."
+  es: >-
+    Tarifa preferente para bodas, viajes de empresa y grupos escolares desde 10
+    habitaciones, con desayuno incluido. La coordina la asociación con todos los
+    hoteles.
+  en: >-
+    Preferred rates for weddings, company trips and school groups from 10 rooms,
+    breakfast included. Coordinated by the association with all hotels.
+  fr: >-
+    Tarifs préférentiels pour mariages, voyages d’entreprise et groupes
+    scolaires dès 10 chambres, petit-déjeuner inclus. Coordonnée par
+    l’association avec tous les hôtels.
+accion:
+  texto: {}
 condiciones:
-  - es: "Desde 10 habitaciones por noche"
-    en: "From 10 rooms per night"
-    fr: "À partir de 10 chambres par nuit"
-  - es: "Desayuno incluido para todo el grupo"
-    en: "Breakfast included for the whole group"
-    fr: "Petit-déjeuner inclus pour tout le groupe"
-  - es: "Anticipo para confirmar el bloqueo"
-    en: "Deposit required to hold rooms"
-    fr: "Acompte pour bloquer les chambres"
-  - es: "Cada hotel define su política de cancelación"
-    en: "Each hotel sets its cancellation policy"
-    fr: "Chaque hôtel fixe sa politique d’annulation"
+  - es: Desde 10 habitaciones por noche
+    en: From 10 rooms per night
+    fr: À partir de 10 chambres par nuit
+  - es: Desayuno incluido para todo el grupo
+    en: Breakfast included for the whole group
+    fr: Petit-déjeuner inclus pour tout le groupe
+  - es: Anticipo para confirmar el bloqueo
+    en: Deposit required to hold rooms
+    fr: Acompte pour bloquer les chambres
+  - es: Cada hotel define su política de cancelación
+    en: Each hotel sets its cancellation policy
+    fr: Chaque hôtel fixe sa politique d’annulation
 imagenes:
-  - imagen: ../../assets/promociones/tarifa-especial-para-grupos/hotel-terraza.jpg
-    textoAlternativo: "Terraza de hotel con vista a la bahía"
-  - imagen: ../../assets/promociones/tarifa-especial-para-grupos/hotel-arco.jpg
-    textoAlternativo: "Entrada de hotel con arco y bugambilias"
+  - imagen: ../../assets/promociones/tarifa-especial-para-grupos/imagenes/0/imagen.jpg
+    textoAlternativo: Entrada de hotel con arco y bugambilias
+    completa: false
