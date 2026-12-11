@@ -1,45 +1,50 @@
+nombre: Escapada de fin de semana
 tipo: hotel
 idiomas:
   - es
   - en
   - fr
-nombre: "Escapada de fin de semana"
+publico: {}
 desde: 2027-03-01
 hasta: 2027-11-30
 todosLosHoteles: false
 hoteles:
-  - corona-zihua
   - marcecy
   - posada-riscal
 titulo:
-  es: "Escapada de fin de semana"
-  en: "Weekend getaway"
-  fr: "Escapade le week-end"
+  es: Escapada de fin de semana
+  en: Weekend getaway
+  fr: Escapade le week-end
 resumen:
-  es: "Dos noches de viernes a domingo con salida tardía."
-  en: "Two nights, Friday to Sunday, with late check-out."
-  fr: "Deux nuits du vendredi au dimanche, départ tardif."
+  es: Dos noches de viernes a domingo con salida tardía.
+  en: Two nights, Friday to Sunday, with late check-out.
+  fr: Deux nuits du vendredi au dimanche, départ tardif.
 descripcion:
-  es: "Dos noches de viernes a domingo con salida tardía el domingo, para aprovechar la última mañana en la playa."
-  en: "Two nights from Friday to Sunday with late check-out on Sunday, to enjoy one last morning at the beach."
-  fr: "Deux nuits du vendredi au dimanche avec départ tardif le dimanche, pour profiter d’une dernière matinée à la plage."
+  es: >-
+    Dos noches de viernes a domingo con salida tardía el domingo, para
+    aprovechar la última mañana en la playa.
+  en: >-
+    Two nights from Friday to Sunday with late check-out on Sunday, to enjoy one
+    last morning at the beach.
+  fr: >-
+    Deux nuits du vendredi au dimanche avec départ tardif le dimanche, pour
+    profiter d’une dernière matinée à la plage.
+accion:
+  texto: {}
 condiciones:
-  - es: "Llegada viernes, salida domingo"
-    en: "Arrive Friday, leave Sunday"
-    fr: "Arrivée vendredi, départ dimanche"
-  - es: "Salida tardía hasta las 15:00"
-    en: "Late check-out until 3 pm"
-    fr: "Départ tardif jusqu’à 15 h"
-  - es: "Sujeto a disponibilidad"
-    en: "Subject to availability"
-    fr: "Selon disponibilité"
-  - es: "No aplica en Semana Santa ni fin de año"
-    en: "Not valid at Easter or New Year"
-    fr: "Hors Pâques et fin d’année"
+  - es: Llegada viernes, salida domingo
+    en: Arrive Friday, leave Sunday
+    fr: Arrivée vendredi, départ dimanche
+  - es: Salida tardía hasta las 15:00
+    en: Late check-out until 3 pm
+    fr: Départ tardif jusqu’à 15 h
+  - es: Sujeto a disponibilidad
+    en: Subject to availability
+    fr: Selon disponibilité
+  - es: No aplica en Semana Santa ni fin de año
+    en: Not valid at Easter or New Year
+    fr: Hors Pâques et fin d’année
 imagenes:
-  - imagen: ../../assets/promociones/escapada-de-fin-de-semana/hotel-alberca.jpg
-    textoAlternativo: "Alberca de hotel con palapa"
-  - imagen: ../../assets/promociones/escapada-de-fin-de-semana/hotel-arco.jpg
-    textoAlternativo: "Entrada de hotel con arco y bugambilias"
-  - imagen: ../../assets/promociones/escapada-de-fin-de-semana/bahia-atardecer.jpg
-    textoAlternativo: "Bahía de Zihuatanejo al atardecer"
+  - imagen: ../../assets/promociones/escapada-de-fin-de-semana/imagenes/0/imagen.jpg
+    textoAlternativo: Alberca de hotel con palapa
+    completa: false
