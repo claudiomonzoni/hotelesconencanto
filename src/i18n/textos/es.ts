@@ -271,6 +271,7 @@ export const textosEs = {
   "servicio.amenidades": "Amenidades de baño",
   "servicio.agua-cortesia": "Agua embotellada de cortesía",
   "servicio.cocineta-comunitaria": "Cocineta compartida",
+  "servicio.elevador": "Elevador",
   "servicio.refrigeracion-medicinas": "Refrigeración de medicinas",
 
 

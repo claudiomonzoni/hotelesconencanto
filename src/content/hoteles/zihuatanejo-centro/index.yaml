@@ -17,12 +17,13 @@ contacto:
   - 755 554 3661
   correo: reserve@zihuacentro.com
   sitioWeb: https://www.zihuacentro.com
-  redes: facebook.com/hotelzihuatanejocentro
+  redes: https://www.facebook.com/share/1FWs8UCWE8/
 unidades:
-  habitaciones: 73
-  suites: 2
+  habitaciones: 70
+  suites: 4
   bungalows: null
   villas: null
+  penthouse: 1
 servicios:
 - aire-acondicionado
 - ventilador
@@ -34,6 +35,8 @@ servicios:
 - caja-seguridad-recepcion
 - cocineta
 - frigobar
+- amenidades
+- agua-cortesia
 - jacuzzi
 - agua-caliente
 - wifi-habitaciones
@@ -44,9 +47,12 @@ servicios:
 - servicio-cuartos
 - alberca
 - estacionamiento
+- elevador
 - admite-mascotas
 - lavanderia
 - servicio-medico
+- refrigeracion-medicinas
+- tours
 - boutiques
 fotos:
   - imagen: ../../../assets/hoteles/zihuatanejo-centro/Alberca-1024x768-1.jpg

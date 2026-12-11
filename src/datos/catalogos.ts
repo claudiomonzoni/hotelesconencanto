@@ -73,6 +73,7 @@ export const opcionesServicios = [
   { label: "Botellas de agua de cortesía", value: "agua-cortesia" },
   { label: "Cocineta comunitaria", value: "cocineta-comunitaria" },
   { label: "Refrigeración de medicinas", value: "refrigeracion-medicinas" },
+  { label: "Elevador", value: "elevador" },
 ] as const;
 
 export type Servicio = (typeof opcionesServicios)[number]["value"];
@@ -181,6 +182,7 @@ export const iconoServicio: Record<Servicio, string> = {
   "agua-cortesia": "servicio-agua",
   "cocineta-comunitaria": "servicio-cocineta",
   "refrigeracion-medicinas": "servicio-frigobar",
+  elevador: "servicio-general",
 };
 
 /**
@@ -215,6 +217,7 @@ export const ordenServicios: Servicio[] = [
   "telefono-lobby",
   "tours",
   "lavanderia",
+  "elevador",
   "computadora",
   "servicio-medico",
   "refrigeracion-medicinas",

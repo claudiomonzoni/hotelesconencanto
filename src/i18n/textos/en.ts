@@ -268,6 +268,7 @@ export const textosEn: TextosIdioma = {
   "servicio.amenidades": "Bath amenities",
   "servicio.agua-cortesia": "Complimentary bottled water",
   "servicio.cocineta-comunitaria": "Shared kitchenette",
+  "servicio.elevador": "Elevator",
   "servicio.refrigeracion-medicinas": "Medication refrigeration",
 
 
