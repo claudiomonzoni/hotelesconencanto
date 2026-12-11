@@ -34,10 +34,28 @@ servicios:
   - servicio-medico
   - refrigeracion-medicinas
   - boutiques
-fotos: []
+fotos:
+  - imagen: ../../../assets/hoteles/hotel-playa-la-ropa/fotos/0/imagen.webp
+    textoAlternativo: Hotel Playa La Ropa en Zihuatanejo
+  - imagen: ../../../assets/hoteles/hotel-playa-la-ropa/fotos/1/imagen.webp
+    textoAlternativo: Hotel Playa La Ropa en Zihuatanejo (2)
+  - imagen: ../../../assets/hoteles/hotel-playa-la-ropa/fotos/2/imagen.webp
+    textoAlternativo: Hotel Playa La Ropa en Zihuatanejo (3)
+  - imagen: ../../../assets/hoteles/hotel-playa-la-ropa/fotos/3/imagen.webp
+    textoAlternativo: Hotel Playa La Ropa en Zihuatanejo (4)
+  - imagen: ../../../assets/hoteles/hotel-playa-la-ropa/fotos/4/imagen.webp
+    textoAlternativo: Hotel Playa La Ropa en Zihuatanejo (5)
+  - imagen: ../../../assets/hoteles/hotel-playa-la-ropa/fotos/5/imagen.webp
+    textoAlternativo: Hotel Playa La Ropa en Zihuatanejo (6)
 es:
-  resumen: Hotel de 11 habitaciones y 2 penthouse a unos metros de Playa La Ropa, con alberca y estacionamiento.
+  resumen: >-
+    Hotel de 11 habitaciones y 2 penthouse a unos metros de Playa La Ropa, con
+    alberca y estacionamiento.
 en:
-  resumen: Hotel with 11 rooms and 2 penthouses steps from Playa La Ropa, with a pool and parking.
+  resumen: >-
+    Hotel with 11 rooms and 2 penthouses steps from Playa La Ropa, with a pool
+    and parking.
 fr:
-  resumen: Hôtel de 11 chambres et 2 penthouses à quelques pas de Playa La Ropa, avec piscine et stationnement.
+  resumen: >-
+    Hôtel de 11 chambres et 2 penthouses à quelques pas de Playa La Ropa, avec
+    piscine et stationnement.
