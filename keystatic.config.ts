@@ -110,6 +110,14 @@ function cantidad(etiqueta: string) {
   return fields.integer({ label: etiqueta, validation: { min: 0 } });
 }
 
+/**
+ * Casilla "Borrador", igual en todas las colecciones. Los borradores se guardan
+ * en el repositorio, pero el sitio no los lee (src/datos/hoteles.ts y promociones.ts).
+ */
+function casillaBorrador(descripcion: string) {
+  return fields.checkbox({ label: "Borrador (no mostrar en el sitio)", description: descripcion, defaultValue: false });
+}
+
 export default config({
   storage: {
     kind: "github",
@@ -138,6 +146,9 @@ export default config({
             description: "Se usa en /hoteles/<identificador>, /en/hotels/<identificador> y /fr/hotels/<identificador>.",
           },
         }),
+        borrador: casillaBorrador(
+          "Mientras esté marcada, el hotel no aparece en listados, mapa ni promociones, y su ficha no existe. Desmárcala para publicarlo.",
+        ),
         destacado: fields.checkbox({
           label: "Destacar en el inicio",
           description:
@@ -304,6 +315,9 @@ export default config({
             description: "Se usa en /promociones/<identificador>, /en/promotions/<identificador> y /fr/promotions/<identificador>.",
           },
         }),
+        borrador: casillaBorrador(
+          "Mientras esté marcada, la promoción no aparece en ninguna parte del sitio y su página no existe. Desmárcala para publicarla.",
+        ),
         tipo: fields.select({
           label: "Tipo de promoción",
           description: "Las ofertas de hotel necesitan al menos un hotel; los demás tipos no.",
@@ -329,6 +343,12 @@ export default config({
           label: "Vigente hasta",
           description: "Al pasar esta fecha la promoción deja de mostrarse.",
           validation: { isRequired: true },
+        }),
+        fijada: fields.checkbox({
+          label: "Mostrar siempre primero",
+          description:
+            "Aparece antes que las demás en el carrusel del inicio, en /promociones y en las fichas de hotel. Si hay varias marcadas, entre ellas se ordenan por fecha. Al vencer se oculta como cualquier otra.",
+          defaultValue: false,
         }),
         todosLosHoteles: fields.checkbox({
           label: "Participan todos los hoteles",

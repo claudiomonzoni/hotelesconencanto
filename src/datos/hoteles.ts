@@ -75,9 +75,14 @@ export interface Hotel {
   descripcion: string;
 }
 
-/** Lee todos los hoteles, ordenados por nombre, con los textos de `idioma`. */
+/** Entradas de Keystatic sin las marcadas como "Borrador". */
+async function entradasPublicadas() {
+  return (await lector.collections.hoteles.all()).filter(({ entry }) => !entry.borrador);
+}
+
+/** Lee todos los hoteles publicados, ordenados por nombre, con los textos de `idioma`. */
 export async function leerHoteles(idioma: Idioma): Promise<Hotel[]> {
-  const entradas = await lector.collections.hoteles.all();
+  const entradas = await entradasPublicadas();
 
   const hoteles = await Promise.all(
     entradas.map(async ({ slug, entry }) => {
@@ -234,7 +239,7 @@ export function hotelesParaPortada(hoteles: Hotel[]): { fijos: Hotel[]; rotativo
  * hasta que se le asigne uno en Keystatic.
  */
 export async function zonasConHoteles(): Promise<(typeof opcionesZonas)[number][]> {
-  const entradas = await lector.collections.hoteles.all();
+  const entradas = await entradasPublicadas();
   const usadas = new Set(entradas.map(({ entry }) => entry.zona));
   return opcionesZonas.filter((zona) => usadas.has(zona.value));
 }

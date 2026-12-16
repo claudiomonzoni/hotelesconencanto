@@ -1,5 +1,7 @@
 tipo: vuelos
 idiomas:
+  - es
+  - en
   - fr
 nombre: "Vuelos de temporada desde Canadá (invierno)"
 desde: 2026-12-01
@@ -7,17 +9,31 @@ hasta: 2027-04-30
 todosLosHoteles: false
 hoteles: []
 publico:
+  es: "Exclusivo para viajeros de Canadá"
+  en: "Exclusively for travelers from Canada"
   fr: "Exclusif pour les voyageurs du Canada"
 titulo:
+  es: "Este invierno, vuela de Canadá a Ixtapa Zihuatanejo"
+  en: "This winter, fly from Canada to Ixtapa Zihuatanejo"
   fr: "Cet hiver, envolez-vous du Canada vers Ixtapa Zihuatanejo"
 resumen:
+  es: "Air Canada, Aeroméxico y WestJet conectan Canadá con la costa del Pacífico mexicano durante la temporada de invierno."
+  en: "Air Canada, Aeroméxico and WestJet connect Canada with Mexico’s Pacific coast throughout the winter season."
   fr: "Air Canada, Aeroméxico et WestJet relient le Canada à la côte Pacifique du Mexique pendant la saison d’hiver."
 descripcion:
+  es: "Ixtapa Zihuatanejo es la escapada de invierno perfecta en el Pacífico mexicano: dos destinos en un solo viaje. De un lado, el lujo moderno de los complejos hoteleros y campos de golf de Ixtapa; del otro, la magia auténtica y el encanto local de Zihuatanejo, pueblo de pescadores.\n\nDurante la temporada de invierno, Air Canada, Aeroméxico y WestJet ofrecen vuelos desde varias ciudades canadienses. Buceo, pesca, surf, golf o simplemente la playa: elige tu hotel entre los de la asociación y pide tu tarifa directo al hotel por WhatsApp, sin intermediarios."
+  en: "Ixtapa Zihuatanejo is the perfect winter getaway on the Mexican Pacific: two destinations in a single trip. On one side, the modern luxury of Ixtapa’s resorts and golf courses; on the other, the authentic magic and local charm of the fishing town of Zihuatanejo.\n\nDuring the winter season, Air Canada, Aeroméxico and WestJet offer flights from several Canadian cities. Diving, fishing, surfing, golf or simply the beach: choose your hotel from the association’s members and ask the hotel directly for your rate on WhatsApp, with no middlemen."
   fr: "Ixtapa Zihuatanejo est l’échappée hivernale parfaite sur le Pacifique mexicain : deux destinations en une seule escapade. D’un côté, le luxe moderne des complexes hôteliers et des terrains de golf d’Ixtapa ; de l’autre, la magie authentique et le charme local du village de pêcheurs de Zihuatanejo.\n\nPendant la saison d’hiver, Air Canada, Aeroméxico et WestJet proposent des vols depuis plusieurs villes canadiennes. Plongée, pêche, surf, golf ou simplement la plage : choisissez votre hôtel parmi ceux de l’association et demandez votre tarif directement à l’hôtel par WhatsApp, sans intermédiaire."
 condiciones:
-  - fr: "Vols saisonniers d’hiver ; villes, horaires et tarifs selon chaque compagnie aérienne"
-  - fr: "La réservation du vol se fait directement auprès de la compagnie"
-  - fr: "L’hébergement se réserve à part, directement auprès de chaque hôtel"
+  - es: "Vuelos de temporada de invierno; ciudades, horarios y tarifas según cada aerolínea"
+    en: "Seasonal winter flights; cities, schedules and fares vary by airline"
+    fr: "Vols saisonniers d’hiver ; villes, horaires et tarifs selon chaque compagnie aérienne"
+  - es: "La reservación del vuelo se hace directamente con la aerolínea"
+    en: "Flights are booked directly with the airline"
+    fr: "La réservation du vol se fait directement auprès de la compagnie"
+  - es: "El hospedaje se reserva aparte, directo con cada hotel"
+    en: "Lodging is booked separately, directly with each hotel"
+    fr: "L’hébergement se réserve à part, directement auprès de chaque hôtel"
 imagenes:
   - imagen: ../../assets/promociones/vols-canada-hiver/affiche-canada-ixtapa-zihuatanejo.webp
     textoAlternativo: "Affiche : carte de l’Amérique du Nord avec des routes aériennes du Canada vers Ixtapa Zihuatanejo, sur la côte Pacifique du Mexique, avec les logos d’Air Canada, Aeroméxico et WestJet"

@@ -53,6 +53,8 @@ export interface Promocion {
   hasta: string;
   /** ¿Ya empezó? (las próximas se muestran, pero esto permite distinguirlas). */
   vigente: boolean;
+  /** Marcada en Keystatic como "Mostrar siempre primero". */
+  fijada: boolean;
   todosLosHoteles: boolean;
   /** Hoteles que participan, ya resueltos y ordenados por nombre. */
   hoteles: Hotel[];
@@ -90,6 +92,7 @@ export async function leerPromociones(idioma: Idioma): Promise<Promocion[]> {
 
   const promociones: Promocion[] = [];
   for (const { slug, entry } of entradas) {
+    if (entry.borrador) continue;
     if (!entry.desde || !entry.hasta || entry.hasta < hoy) continue;
     if (!(entry.idiomas as readonly string[]).includes(idioma)) continue;
     const titulo = enIdioma(entry.titulo, idioma);
@@ -120,6 +123,7 @@ export async function leerPromociones(idioma: Idioma): Promise<Promocion[]> {
       desde: entry.desde,
       hasta: entry.hasta,
       vigente: entry.desde <= hoy,
+      fijada: entry.fijada,
       todosLosHoteles: entry.todosLosHoteles,
       hoteles: participantes,
       titulo,
@@ -137,8 +141,11 @@ export async function leerPromociones(idioma: Idioma): Promise<Promocion[]> {
     });
   }
 
+  // Primero las fijadas; luego las que ya empezaron y, entre iguales, por fecha.
   return promociones.sort(
-    (a, b) => Number(b.vigente) - Number(a.vigente) || a.desde.localeCompare(b.desde) || a.hasta.localeCompare(b.hasta),
+    (a, b) =>
+      Number(b.fijada) - Number(a.fijada) ||
+      Number(b.vigente) - Number(a.vigente) || a.desde.localeCompare(b.desde) || a.hasta.localeCompare(b.hasta),
   );
 }
 
