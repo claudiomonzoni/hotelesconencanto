@@ -1,0 +1,180 @@
+---
+/**
+ * Gráfica de clima
+ * -----------------------------------------------------------------------------
+ * Barras de lluvia por mes (azul fuerte = mes lluvioso) con la temperatura
+ * máxima encima. Hecha con HTML y CSS, sin librerías: la altura de cada barra
+ * llega como variable CSS (--altura-barra).
+ *
+ * Los nombres de los meses se generan con Intl en el idioma de la página. Para
+ * lectores de pantalla, cada columna lleva el dato completo en texto oculto.
+ */
+import type { ClimaMes } from "../../datos/guia";
+import { datosIdiomas, idiomaDePagina } from "../../i18n/idiomas";
+import { traductor } from "../../i18n/traducir";
+
+interface Props {
+  meses: ClimaMes[];
+}
+
+const { meses } = Astro.props;
+const idioma = idiomaDePagina(Astro.currentLocale);
+const t = traductor(idioma);
+
+/** A partir de esta lluvia mensual (mm) el mes se considera lluvioso. */
+const umbralMesLluvioso = 100;
+/** Lluvia que llena la barra al 100 %; nunca menor que el mes más lluvioso. */
+const lluviaMaxima = Math.max(300, ...meses.map((mes) => mes.lluviaMm));
+
+const formatoMesCorto = new Intl.DateTimeFormat(datosIdiomas[idioma].codigo, { month: "short" });
+const formatoMesLargo = new Intl.DateTimeFormat(datosIdiomas[idioma].codigo, { month: "long" });
+
+const columnas = meses.map((mes) => {
+  const fecha = new Date(2027, mes.indice, 1);
+  return {
+    ...mes,
+    nombreCorto: formatoMesCorto.format(fecha).replace(".", ""),
+    nombreLargo: formatoMesLargo.format(fecha),
+    esLluvioso: mes.lluviaMm >= umbralMesLluvioso,
+    // Mínimo 4 % para que los meses secos se sigan viendo.
+    altura: `${Math.max(4, Math.round((mes.lluviaMm / lluviaMaxima) * 100))}%`,
+  };
+});
+---
+
+<figure class="grafica-clima" aria-labelledby="titulo-grafica-clima">
+  <figcaption id="titulo-grafica-clima" class="grafica-clima__titulo">{t("guia.tituloClima")}</figcaption>
+  <ol class="grafica-clima__barras">
+    {
+      columnas.map((columna) => (
+        <li class:list={["grafica-clima__mes", { "grafica-clima__mes--lluvioso": columna.esLluvioso }]}>
+          <span class="solo-lectores">
+            {columna.nombreLargo}: {columna.temperaturaMaxima} °C, {columna.lluviaMm} mm {t("guia.deLluvia")}
+          </span>
+          <span class="grafica-clima__temperatura" aria-hidden="true">
+            {columna.temperaturaMaxima}°
+          </span>
+          <span
+            class="grafica-clima__barra"
+            style={`--altura-barra: ${columna.altura}`}
+            title={`${columna.lluviaMm} mm`}
+            aria-hidden="true"
+          />
+          <span class="grafica-clima__nombre" aria-hidden="true">
+            {columna.nombreCorto}
+          </span>
+        </li>
+      ))
+    }
+  </ol>
+  <div class="grafica-clima__leyenda" aria-hidden="true">
+    <span><i class="grafica-clima__muestra grafica-clima__muestra--lluvioso"></i>{t("guia.mesesLluvia")}</span>
+    <span><i class="grafica-clima__muestra"></i>{t("guia.mesesSecos")}</span>
+  </div>
+</figure>
+
+<style lang="scss">
+  // Azul claro de los meses secos.
+  $azul-mes-seco: #cfe0f5;
+
+  .grafica-clima {
+    margin: 0;
+    padding: espacio(4);
+    border-radius: radio("grande");
+    background: rgba(255, 255, 255, 0.6);
+    backdrop-filter: blur(8px);
+
+    @include desde("tableta") {
+      padding: espacio(5);
+    }
+  }
+
+  .grafica-clima__titulo {
+    margin-bottom: espacio(4);
+    color: color("marino");
+    font-weight: 700;
+  }
+
+  .grafica-clima__barras {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: end;
+    gap: 3px;
+    height: 170px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    @include desde("tableta") {
+      gap: 6px;
+      height: 200px;
+    }
+  }
+
+  .grafica-clima__mes {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    justify-items: center;
+    gap: 6px;
+    height: 100%;
+    text-align: center;
+  }
+
+  .grafica-clima__temperatura,
+  .grafica-clima__nombre {
+    font-size: 10px;
+
+    @include desde("tableta") {
+      font-size: 12px;
+    }
+  }
+
+  .grafica-clima__temperatura {
+    color: color("acento-texto");
+    font-weight: 700;
+  }
+
+  .grafica-clima__barra {
+    align-self: end;
+    width: 100%;
+    max-width: 28px;
+    height: var(--altura-barra);
+    border-radius: 6px 6px 3px 3px;
+    background: $azul-mes-seco;
+  }
+
+  .grafica-clima__mes--lluvioso .grafica-clima__barra {
+    background: color("primario");
+  }
+
+  .grafica-clima__nombre {
+    color: color("texto-secundario");
+    text-transform: capitalize;
+  }
+
+  .grafica-clima__leyenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: espacio(4);
+    margin-top: espacio(4);
+    color: color("texto-secundario");
+    font-size: texto("diminuto");
+
+    span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+  }
+
+  .grafica-clima__muestra {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+    background: $azul-mes-seco;
+  }
+
+  .grafica-clima__muestra--lluvioso {
+    background: color("primario");
+  }
+</style>

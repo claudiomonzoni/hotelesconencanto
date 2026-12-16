@@ -1,0 +1,48 @@
+nombre: Casa Nancy
+categoria: '1'
+zona: centro
+cercaniaPlaya: no-indicado
+distanciaPlaya: null
+direccion: 'Paseo el Cantil # 6, Col. Lazaro Cardenas'
+codigoPostal: '40880'
+ubicacion:
+  latitud: 17.636902
+  longitud: -101.564342
+contacto:
+  whatsapp: '527551020729'
+  telefonos:
+  - 755 130 5902
+  - 755 102 0729
+  correo: hotelcasanancy@gmail.com
+  sitioWeb: https://www.hotelcasanancy.blogspot.com
+  redes: 'FB: Casa Nancy'
+unidades:
+  habitaciones: 26
+  suites: null
+  bungalows: null
+  villas: null
+servicios:
+- aire-acondicionado
+- ventilador
+- tv-habitacion
+- tv-cable
+- wifi-habitaciones
+- wifi-areas-comunes
+- alberca
+fotos:
+  - imagen: ../../../assets/hoteles/casa-nancy/hotel-casa-nancy1.jpg
+    textoAlternativo: "Casa Nancy, hotel en Zihuatanejo (foto 1 de 5)"
+  - imagen: ../../../assets/hoteles/casa-nancy/hotel-casa-nancy2.jpg
+    textoAlternativo: "Casa Nancy, hotel en Zihuatanejo (foto 2 de 5)"
+  - imagen: ../../../assets/hoteles/casa-nancy/hotel-casa-nancy3.jpg
+    textoAlternativo: "Casa Nancy, hotel en Zihuatanejo (foto 3 de 5)"
+  - imagen: ../../../assets/hoteles/casa-nancy/hotel-casa-nancy4.jpg
+    textoAlternativo: "Casa Nancy, hotel en Zihuatanejo (foto 4 de 5)"
+  - imagen: ../../../assets/hoteles/casa-nancy/hotel-casa-nancy5.webp
+    textoAlternativo: "Casa Nancy, hotel en Zihuatanejo (foto 5 de 5)"
+es:
+  resumen: Hotel sencillo de 26 habitaciones en el centro de Zihuatanejo, con alberca.
+en:
+  resumen: Simple 26-room hotel in downtown Zihuatanejo, with a pool.
+fr:
+  resumen: Hôtel simple de 26 chambres au centre-ville de Zihuatanejo, avec piscine.

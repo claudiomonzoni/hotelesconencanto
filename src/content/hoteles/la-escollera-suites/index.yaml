@@ -1,0 +1,62 @@
+nombre: La Escollera Suites
+categoria: '3'
+zona: playa-la-ropa
+cercaniaPlaya: cerca
+distanciaPlaya: null
+direccion: 'Calle Escenica a las Gatas # 26A Col. Playa La Ropa'
+codigoPostal: '40895'
+ubicacion:
+  latitud: 17.622982
+  longitud: -101.543875
+contacto:
+  whatsapp: '527555573399'
+  telefonos:
+  - 755 554 2811
+  - 755 554 2815
+  correo: laescollera1@hotmail.com
+  sitioWeb: https://www.laescollerasuites.com
+  redes: ''
+unidades:
+  habitaciones: null
+  suites: 6
+  bungalows: null
+  villas: null
+servicios:
+- aire-acondicionado
+- ventilador
+- tv-habitacion
+- tv-cable
+- telefono-lobby
+- caja-seguridad-habitacion
+- jacuzzi
+- agua-caliente
+- wifi-habitaciones
+- wifi-areas-comunes
+- restaurante
+- bar
+- servicio-cuartos
+- alberca
+- estacionamiento
+- computadora
+- admite-mascotas
+fotos:
+  - imagen: ../../../assets/hoteles/la-escollera-suites/las-escolleras1.jpg
+    textoAlternativo: "La Escollera Suites, hotel en Zihuatanejo (foto 1 de 7)"
+  - imagen: ../../../assets/hoteles/la-escollera-suites/las-escolleras2.jpg
+    textoAlternativo: "La Escollera Suites, hotel en Zihuatanejo (foto 2 de 7)"
+  - imagen: ../../../assets/hoteles/la-escollera-suites/las-escolleras3.jpg
+    textoAlternativo: "La Escollera Suites, hotel en Zihuatanejo (foto 3 de 7)"
+  - imagen: ../../../assets/hoteles/la-escollera-suites/las-escolleras4.jpg
+    textoAlternativo: "La Escollera Suites, hotel en Zihuatanejo (foto 4 de 7)"
+  - imagen: ../../../assets/hoteles/la-escollera-suites/las-escolleras5.jpg
+    textoAlternativo: "La Escollera Suites, hotel en Zihuatanejo (foto 5 de 7)"
+  - imagen: ../../../assets/hoteles/la-escollera-suites/las-escolleras6.jpg
+    textoAlternativo: "La Escollera Suites, hotel en Zihuatanejo (foto 6 de 7)"
+  - imagen: ../../../assets/hoteles/la-escollera-suites/las-escolleras7.jpg
+    textoAlternativo: "La Escollera Suites, hotel en Zihuatanejo (foto 7 de 7)"
+es:
+  resumen: Suites solo para adultos, pensadas para la tranquilidad y la privacidad.
+en:
+  resumen: Adults-only suites designed for peace and privacy.
+fr:
+  resumen: Suites réservées aux adultes, pensées pour la tranquillité et l’intimité.

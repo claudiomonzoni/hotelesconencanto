@@ -1,0 +1,35 @@
+---
+/**
+ * Vista: inicio
+ * -----------------------------------------------------------------------------
+ * Contenido de la portada, compartido por /, /en/ y /fr/, con el diseño del
+ * prototipo de Open Design:
+ *   1. Hero: titular, foto, buscador y franja de confianza.
+ *   2. Hoteles destacados (fondo arena).
+ *   3. Así funciona (#como-funciona).
+ *   4. Zihuatanejo, antes de llegar: invitación a la guía (fondo arena).
+ *   5. Promociones de temporada (#promociones): carrusel; no aparece si no hay
+ *      promociones vigentes en Keystatic.
+ *   6. Lo que pasa en el destino: próximos eventos (#eventos).
+ */
+import ComoFunciona from "../inicio/ComoFunciona.astro";
+import EventosDestino from "../inicio/EventosDestino.astro";
+import GuiaDestino from "../inicio/GuiaDestino.astro";
+import HeroInicio from "../inicio/HeroInicio.astro";
+import HotelesDestacados from "../inicio/HotelesDestacados.astro";
+import CarruselPromociones from "../promociones/CarruselPromociones.astro";
+import { leerEventos } from "../../datos/eventos";
+import { leerHoteles } from "../../datos/hoteles";
+import { hotelesConPromocion, leerPromociones } from "../../datos/promociones";
+import { idiomaDePagina } from "../../i18n/idiomas";
+
+const idioma = idiomaDePagina(Astro.currentLocale);
+const [hoteles, eventos, promociones] = await Promise.all([leerHoteles(idioma), leerEventos(idioma), leerPromociones(idioma)]);
+---
+
+<HeroInicio />
+<HotelesDestacados hoteles={hoteles} conPromocion={hotelesConPromocion(promociones)} />
+<ComoFunciona />
+<GuiaDestino />
+<CarruselPromociones promociones={promociones} />
+<EventosDestino eventos={eventos} />

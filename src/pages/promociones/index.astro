@@ -1,0 +1,36 @@
+---
+/**
+ * Promociones de temporada en español. Ruta registrada en src/i18n/rutas.ts.
+ * El contenido vive en VistaPromociones; aquí se leen las promociones de Keystatic y
+ * se arman el SEO y los datos estructurados (ItemList de promociones).
+ */
+import LayoutBase from "../../layouts/LayoutBase.astro";
+import VistaPromociones from "../../components/vistas/VistaPromociones.astro";
+import { datosEstructuradosListadoPromociones, leerPromociones } from "../../datos/promociones";
+import { idiomaDePagina } from "../../i18n/idiomas";
+import { rutaDe } from "../../i18n/rutas";
+import { traductor } from "../../i18n/traducir";
+
+const idioma = idiomaDePagina(Astro.currentLocale);
+const t = traductor(idioma);
+const promociones = await leerPromociones(idioma);
+const urlPagina = new URL(rutaDe("promociones", idioma), Astro.site).href;
+const portada = promociones.find((promocion) => promocion.imagenes[0])?.imagenes[0];
+---
+
+<LayoutBase
+  titulo={t("promociones.tituloSeo")}
+  descripcion={t("promociones.descripcionSeo")}
+  imagen={portada?.imagen}
+  altImagen={portada?.alt}
+  tipoPagina="CollectionPage"
+  migas={[{ nombre: t("navegacion.promociones"), ruta: rutaDe("promociones", idioma) }]}
+  datosEstructurados={datosEstructuradosListadoPromociones(
+    promociones,
+    urlPagina,
+    (slug) => new URL(rutaDe("promociones", idioma, { detalle: slug }), Astro.site).href,
+    (slug) => new URL(rutaDe("hoteles", idioma, { detalle: slug }), Astro.site).href,
+  )}
+>
+  <VistaPromociones promociones={promociones} />
+</LayoutBase>

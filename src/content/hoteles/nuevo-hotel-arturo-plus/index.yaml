@@ -1,0 +1,39 @@
+nombre: Nuevo Hotel Arturo Plus
+destacado: false
+categoria: '2'
+zona: centro
+cercaniaPlaya: cerca
+direccion: Juan N. Alvarez Esq. Benito Juarez Col. Centro
+ubicacion:
+  latitud: 17.639931
+  longitud: -101.555485
+contacto:
+  telefonos:
+    - 755 554 9971
+  correo: contabilidadprofesional21@gmail.com
+unidades:
+  habitaciones: 32
+servicios:
+  - aire-acondicionado
+  - ventilador
+  - tv-habitacion
+  - tv-cable
+  - wifi-habitaciones
+  - alberca
+fotos:
+  - imagen: ../../../assets/hoteles/nuevo-hotel-arturo-plus/fotos/0/imagen.webp
+    textoAlternativo: 'Hotel Arturo plus Zihuatanejo '
+  - imagen: ../../../assets/hoteles/nuevo-hotel-arturo-plus/fotos/1/imagen.webp
+    textoAlternativo: Hotel Arturo plus Zihuatanejo (2)
+  - imagen: ../../../assets/hoteles/nuevo-hotel-arturo-plus/fotos/2/imagen.webp
+    textoAlternativo: Hotel Arturo plus Zihuatanejo (3)
+  - imagen: ../../../assets/hoteles/nuevo-hotel-arturo-plus/fotos/3/imagen.webp
+    textoAlternativo: Hotel Arturo plus Zihuatanejo (4)
+  - imagen: ../../../assets/hoteles/nuevo-hotel-arturo-plus/fotos/4/imagen.webp
+    textoAlternativo: Hotel Arturo plus Zihuatanejo (5)
+es:
+  resumen: Hotel de 32 habitaciones en el centro, cerca de la playa, con alberca.
+en:
+  resumen: 32-room hotel downtown, close to the beach, with a pool.
+fr:
+  resumen: Hôtel de 32 chambres au centre-ville, près de la plage, avec piscine.

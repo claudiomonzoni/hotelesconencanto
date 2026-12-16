@@ -1,0 +1,50 @@
+nombre: Manglar Zihuatanejo
+categoria: '3'
+zona: centro
+cercaniaPlaya: no-indicado
+distanciaPlaya: null
+direccion: 'Cuauhtemoc #5 Col. Centro'
+codigoPostal: '40880'
+ubicacion:
+  latitud: 17.641315
+  longitud: -101.558892
+contacto:
+  whatsapp: '524431366979'
+  telefonos:
+  - 755 125 7252
+  correo: ''
+  sitioWeb: https://www.hotelmanglarzihua.com
+  redes: www.facebook.com/hotelmanglar.zihuatanejo/
+unidades:
+  habitaciones: 39
+  suites: null
+  bungalows: null
+  villas: null
+servicios:
+- aire-acondicionado
+- ventilador
+- tv-habitacion
+- tv-cable
+- tv-lobby
+- telefono-habitacion
+- telefono-lobby
+- cocineta
+- agua-caliente
+- wifi-habitaciones
+- wifi-areas-comunes
+- alberca
+fotos:
+  - imagen: ../../../assets/hoteles/manglar-zihuatanejo/h-manglar-1.webp
+    textoAlternativo: "Manglar Zihuatanejo, hotel en Zihuatanejo (foto 1 de 4)"
+  - imagen: ../../../assets/hoteles/manglar-zihuatanejo/h-manglar-2.webp
+    textoAlternativo: "Manglar Zihuatanejo, hotel en Zihuatanejo (foto 2 de 4)"
+  - imagen: ../../../assets/hoteles/manglar-zihuatanejo/h-manglar-3.webp
+    textoAlternativo: "Manglar Zihuatanejo, hotel en Zihuatanejo (foto 3 de 4)"
+  - imagen: ../../../assets/hoteles/manglar-zihuatanejo/h-manglar.webp
+    textoAlternativo: "Manglar Zihuatanejo, hotel en Zihuatanejo (foto 4 de 4)"
+es:
+  resumen: A cinco cuadras de Playa Principal, con alberca y habitaciones con cocineta.
+en:
+  resumen: Five blocks from Playa Principal, with a pool and rooms with kitchenettes.
+fr:
+  resumen: À cinq rues de Playa Principal, avec piscine et chambres avec cuisinette.

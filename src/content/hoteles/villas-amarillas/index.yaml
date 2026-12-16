@@ -1,0 +1,51 @@
+nombre: Villas Amarillas
+categoria: '2'
+zona: otras-zonas
+cercaniaPlaya: no-indicado
+distanciaPlaya: null
+direccion: 'Paseo de los Hujes # 109, Col. El Hujal'
+codigoPostal: '40880'
+ubicacion:
+  latitud: 17.652531
+  longitud: -101.541046
+contacto:
+  whatsapp: '527551366062'
+  telefonos:
+  - 755 136 6062
+  correo: villasamarillas@gmail.com
+  sitioWeb: null
+  redes: villas amarillas facebook
+unidades:
+  habitaciones: 27
+  suites: null
+  bungalows: null
+  villas: null
+servicios:
+- aire-acondicionado
+- ventilador
+- tv-habitacion
+- tv-cable
+- caja-seguridad-recepcion
+- cocineta
+- agua-caliente
+- wifi-areas-comunes
+- servicio-cuartos
+- alberca
+- estacionamiento
+fotos:
+  - imagen: ../../../assets/hoteles/villas-amarillas/villas-amarillas-alberca.jpg
+    textoAlternativo: "Villas Amarillas, hotel en Zihuatanejo (foto 1 de 5)"
+  - imagen: ../../../assets/hoteles/villas-amarillas/villas-amarillas-alberca2.jpg
+    textoAlternativo: "Villas Amarillas, hotel en Zihuatanejo (foto 2 de 5)"
+  - imagen: ../../../assets/hoteles/villas-amarillas/villas-amarillas-escalera.jpg
+    textoAlternativo: "Villas Amarillas, hotel en Zihuatanejo (foto 3 de 5)"
+  - imagen: ../../../assets/hoteles/villas-amarillas/villas-amarillas-fachada.jpg
+    textoAlternativo: "Villas Amarillas, hotel en Zihuatanejo (foto 4 de 5)"
+  - imagen: ../../../assets/hoteles/villas-amarillas/villas-amarillas-grupos.jpg
+    textoAlternativo: "Villas Amarillas, hotel en Zihuatanejo (foto 5 de 5)"
+es:
+  resumen: Habitaciones con cocineta y alberca en la colonia El Hujal.
+en:
+  resumen: Rooms with kitchenettes and a pool in the El Hujal neighborhood.
+fr:
+  resumen: Chambres avec cuisinette et piscine dans le quartier El Hujal.

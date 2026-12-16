@@ -1,0 +1,163 @@
+---
+/**
+ * Clima actual de Zihuatanejo (pie de página)
+ * -----------------------------------------------------------------------------
+ * El sitio es estático, así que el clima se consulta desde el navegador al
+ * cargar la página (y cada 15 minutos si sigue abierta) en Open-Meteo, un
+ * servicio gratuito, sin clave y sin rastreo. Las coordenadas salen de
+ * `destino` en src/datos/seo.ts.
+ *
+ * Muestra icono, temperatura y estado del cielo, y debajo sensación térmica y
+ * humedad. Mientras carga dice "Consultando el clima…"; si el servicio falla,
+ * muestra un aviso en lugar de datos viejos o inventados.
+ */
+import Icono from "../ui/Icono.astro";
+import { destino } from "../../datos/seo";
+import { datosIdiomas, idiomaDePagina } from "../../i18n/idiomas";
+import { traductor } from "../../i18n/traducir";
+
+const idioma = idiomaDePagina(Astro.currentLocale);
+const t = traductor(idioma);
+
+/** Iconos posibles; el script muestra el que corresponde al estado del cielo. */
+const iconos = ["sol", "luna", "sol-nube", "nube", "niebla", "lluvia", "tormenta"] as const;
+
+/** Textos que necesita el script, ya traducidos. */
+const textos = {
+  noDisponible: t("pie.climaNoDisponible"),
+  sensacion: t("pie.climaSensacion"),
+  humedad: t("pie.climaHumedad"),
+  estados: {
+    despejado: t("clima.despejado"),
+    algoNublado: t("clima.algoNublado"),
+    nublado: t("clima.nublado"),
+    niebla: t("clima.niebla"),
+    llovizna: t("clima.llovizna"),
+    lluvia: t("clima.lluvia"),
+    tormenta: t("clima.tormenta"),
+  },
+};
+---
+
+<div
+  class="clima"
+  data-clima
+  data-latitud={destino.latitud}
+  data-longitud={destino.longitud}
+  data-codigo-idioma={datosIdiomas[idioma].codigo}
+  data-textos={JSON.stringify(textos)}
+  aria-live="polite"
+>
+  <p class="clima__actual" data-clima-actual hidden>
+    <span class="clima__icono" aria-hidden="true">
+      {iconos.map((nombre) => <span data-icono-clima={nombre} hidden><Icono nombre={nombre} tamano={28} /></span>)}
+    </span>
+    <span class="clima__grados" data-clima-grados></span>
+    <span class="clima__estado" data-clima-estado></span>
+  </p>
+  <p class="clima__detalle" data-clima-detalle hidden></p>
+  <p class="clima__aviso" data-clima-aviso>{t("pie.climaCargando")}</p>
+</div>
+
+<script>
+  interface TextosClima {
+    noDisponible: string;
+    sensacion: string;
+    humedad: string;
+    estados: Record<string, string>;
+  }
+
+  /** Código WMO de Open-Meteo → estado del cielo e icono (de día / de noche). */
+  function estadoDe(codigo: number, deDia: boolean): { estado: string; icono: string } {
+    if (codigo === 0) return { estado: "despejado", icono: deDia ? "sol" : "luna" };
+    if (codigo === 1 || codigo === 2) return { estado: "algoNublado", icono: deDia ? "sol-nube" : "nube" };
+    if (codigo === 3) return { estado: "nublado", icono: "nube" };
+    if (codigo === 45 || codigo === 48) return { estado: "niebla", icono: "niebla" };
+    if (codigo >= 51 && codigo <= 57) return { estado: "llovizna", icono: "lluvia" };
+    if (codigo >= 95) return { estado: "tormenta", icono: "tormenta" };
+    return { estado: "lluvia", icono: "lluvia" };
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-clima]").forEach((clima) => {
+    const textos: TextosClima = JSON.parse(clima.dataset.textos ?? "{}");
+    const actual = clima.querySelector<HTMLElement>("[data-clima-actual]")!;
+    const detalle = clima.querySelector<HTMLElement>("[data-clima-detalle]")!;
+    const aviso = clima.querySelector<HTMLElement>("[data-clima-aviso]")!;
+    const numero = new Intl.NumberFormat(clima.dataset.codigoIdioma, { maximumFractionDigits: 0 });
+
+    const url =
+      "https://api.open-meteo.com/v1/forecast" +
+      `?latitude=${clima.dataset.latitud}&longitude=${clima.dataset.longitud}` +
+      "&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,is_day" +
+      "&timezone=America%2FMexico_City";
+
+    async function actualizar() {
+      try {
+        const respuesta = await fetch(url, { signal: AbortSignal.timeout(10000) });
+        if (!respuesta.ok) throw new Error(`HTTP ${respuesta.status}`);
+        const { current } = await respuesta.json();
+        const { estado, icono } = estadoDe(current.weather_code, current.is_day === 1);
+
+        clima.querySelectorAll<HTMLElement>("[data-icono-clima]").forEach((elemento) => {
+          elemento.hidden = elemento.dataset.iconoClima !== icono;
+        });
+        clima.querySelector("[data-clima-grados]")!.textContent = `${numero.format(current.temperature_2m)} °C`;
+        clima.querySelector("[data-clima-estado]")!.textContent = textos.estados[estado];
+        detalle.textContent = [
+          textos.sensacion.replace("{grados}", `${numero.format(current.apparent_temperature)} °C`),
+          textos.humedad.replace("{porcentaje}", `${numero.format(current.relative_humidity_2m)} %`),
+        ].join(" · ");
+
+        actual.hidden = false;
+        detalle.hidden = false;
+        aviso.hidden = true;
+      } catch {
+        // Sin datos nuevos: si ya había una lectura se conserva; si no, aviso.
+        if (actual.hidden) aviso.textContent = textos.noDisponible;
+      }
+    }
+
+    actualizar();
+    setInterval(actualizar, 15 * 60 * 1000);
+  });
+</script>
+
+<style lang="scss">
+  .clima {
+    display: grid;
+    gap: espacio(1);
+    font-size: texto("pequeno");
+  }
+
+  .clima__actual {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: espacio(1) espacio(3);
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  .clima__icono {
+    display: inline-flex;
+    color: color("menta");
+
+    [hidden] {
+      display: none;
+    }
+  }
+
+  .clima__grados {
+    font-family: $fuente-titulos;
+    font-size: texto("titulo-3");
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .clima__detalle,
+  .clima__aviso {
+    opacity: 0.8;
+  }
+</style>

@@ -1,97 +1,23 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Filtro from '../components/Filtro.astro';
-import Ofertas from '../components/Ofertas.astro';
-import Card from '../components/Card.astro';
+/**
+ * Portada en español. El contenido vive en VistaInicio para compartirlo entre idiomas.
+ * Título y descripción optimizados para buscadores e IA, con el número real
+ * de hoteles leído de Keystatic.
+ */
+import LayoutBase from "../layouts/LayoutBase.astro";
+import VistaInicio from "../components/vistas/VistaInicio.astro";
+import { leerHoteles } from "../datos/hoteles";
+import { idiomaDePagina } from "../i18n/idiomas";
+import { traductor } from "../i18n/traducir";
 
-
-const hoteles = await Astro.glob('./hoteles/*.mdx')
-
+const idioma = idiomaDePagina(Astro.currentLocale);
+const t = traductor(idioma);
+const cantidadHoteles = (await leerHoteles(idioma)).length;
 ---
 
-<Layout titulo="Hoteles de Zihuatanejo" descripcion="Reserva hoteles baratos, comodos y bien ubicados directamente con ellos sin intermediarios">
-	<section id="hero">
-		<div class="hero limite">
-
-			<div class="izq">
-				<div class="bandeja">
-					<h1>Hoteles de Zihuatanejo</h1>
-					<p>
-						<b>Reserva tu hotel.</b> accesible, comodo y bien ubicado directamente y sin intermediarios.
-					</p>
-					<a href="#hoteles" class="btn">Ver los hoteles</a>
-				</div>
-			</div>
-			<div class="der">
-				<img src="/hoteles-de-zihuatanejo-economicos-hero-image.webp" alt="Hoteles de Ixtapa Zihuatanejo">
-			</div>
-		</div>
-	</section>
-	<Filtro></Filtro>
-
-	<div id="hoteles" class="limite">
-
-	{hoteles.map(hotel => (
-			<div class="hotel" data-playa={hotel.frontmatter.enlaplaya} data-aire={hotel.frontmatter.aire} data-estacionamiento={hotel.frontmatter.estacionamiento} data-cerca={hotel.frontmatter.cerca}>
-						<img src={hotel.frontmatter.imagenprincipal} alt={hotel.frontmatter.titulo}>
-						<div class="bandeja"> 
-								<div class="conte">
-								<h2>{hotel.frontmatter.titulo}</h2>
-							<p>{hotel.frontmatter.extracto} </p>
-							<a href={`/hoteles/${hotel.frontmatter.slug}`} class="btnVerde">ver hotel</a>
-							</div>
-						</div>
-					</div>
-	))}
-		
-		
-	</div>
-
-	<div id="zihua" class="limite">
-<div class="bandeja">
-	<img src="/pez-payaso-hoteles-con-encanto.webp" alt="pez payaso" class="pez-zihua">
-	<div class="info">
-		<h3>Zihuatanejo</h3>
-		<p>Pequeña ciudad ubicada frente al océano pacifico <b> a solo 4 horas de Morelia o a 1 hora de la Ciudad de México en avión.</b></p>
-	</div>
-	<img src="/iglesia-zihuatanejo-hoteles-con-encanto.webp" alt="Iglesia de Zihuatanejo en el centro">
-</div>
-
-<div class="bandeja">
-	<img src="/mariscos-zihuatanejo-hoteles-con-encainto.webp" alt="Gastronomia de zihuatanejo, mariscos">
-	<div class="info">
-		<h3>Playas y una gran gastronomía </h3>
-		<p><b>Ixtapa Zihuatanejo cuenta con hermosas playas</b> ideales para nadar o descansar, algunas playas menos o mas turisticas pero con varias opciones para degustar de mariscos frescos y la gastronomía local.</p>
-	</div>
-</div>
-
-<div class="bandeja">
-	<img src="/pez-angel-hoteles-con-encanto.png" alt="pez angel" class="pez-zihua2">
-	<div class="info">
-		<h3>La belleza de un pueblo pesquero.</h3>
-		<p>Zihuatanejo conserva en sus calles la tranquilidad y la arquitectura de un pequeño pueblo pesquero a pesar de contar con <b>todos los servicios que un turista necesita</b>.</p>
-	</div>
-	<img src="/zihuatanejo-calles-hoteles-con-encanto.webp" alt="Pueblo pesquero, zihuatanejo">
-</div>
-
-	</div>
-	<Ofertas />
-</Layout>
-
-
-<script>
-	import gsap from "gsap"
-    let tl = gsap.timeline({repeat:0})
-  tl.from(" .izq ,bandeja ",
-  {
-    y:200,
-    opacity: 0,
-    duration: 1.5 //1 segundo
-  })
-  tl.from (".der img",{
-    y:100,
-    opacity: 0,
-    duration: 1.5
-  }, "-=.5")
-  
-  </script>
+<LayoutBase
+  titulo={t("inicio.tituloSeo")}
+  descripcion={t("inicio.descripcionSeo").replace("{cantidad}", String(cantidadHoteles))}
+>
+  <VistaInicio />
+</LayoutBase>

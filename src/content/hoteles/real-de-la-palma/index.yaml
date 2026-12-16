@@ -1,0 +1,55 @@
+nombre: Real de La Palma
+categoria: '4'
+zona: playa-la-ropa
+cercaniaPlaya: cerca
+distanciaPlaya: null
+direccion: Calle 6 Manzana 4 Lote 2 Colonia La Ropa
+codigoPostal: '40895'
+ubicacion:
+  latitud: 17.624972
+  longitud: -101.542638
+contacto:
+  whatsapp: ''
+  telefonos:
+  - 755 554 9096
+  correo: hotelrealdelapalma@prodigy.net.mx
+  sitioWeb: https://www.hotelrealdelapalma.com.mx
+  redes: ''
+unidades:
+  habitaciones: 25
+  suites: null
+  bungalows: null
+  villas: null
+servicios:
+- aire-acondicionado
+- tv-habitacion
+- tv-cable
+- wifi-habitaciones
+- wifi-areas-comunes
+- restaurante
+- servicio-cuartos
+- alberca
+- estacionamiento
+fotos:
+  - imagen: ../../../assets/hoteles/real-de-la-palma/real-de-palma1.webp
+    textoAlternativo: "Real de La Palma, hotel en Zihuatanejo (foto 1 de 8)"
+  - imagen: ../../../assets/hoteles/real-de-la-palma/real-de-palma2.webp
+    textoAlternativo: "Real de La Palma, hotel en Zihuatanejo (foto 2 de 8)"
+  - imagen: ../../../assets/hoteles/real-de-la-palma/real-de-palma3.webp
+    textoAlternativo: "Real de La Palma, hotel en Zihuatanejo (foto 3 de 8)"
+  - imagen: ../../../assets/hoteles/real-de-la-palma/real-de-palma4.jpg
+    textoAlternativo: "Real de La Palma, hotel en Zihuatanejo (foto 4 de 8)"
+  - imagen: ../../../assets/hoteles/real-de-la-palma/real-de-palma5.jpg
+    textoAlternativo: "Real de La Palma, hotel en Zihuatanejo (foto 5 de 8)"
+  - imagen: ../../../assets/hoteles/real-de-la-palma/real-de-palma6.jpg
+    textoAlternativo: "Real de La Palma, hotel en Zihuatanejo (foto 6 de 8)"
+  - imagen: ../../../assets/hoteles/real-de-la-palma/real-de-palma7.jpg
+    textoAlternativo: "Real de La Palma, hotel en Zihuatanejo (foto 7 de 8)"
+  - imagen: ../../../assets/hoteles/real-de-la-palma/real-de-palma8.jpg
+    textoAlternativo: "Real de La Palma, hotel en Zihuatanejo (foto 8 de 8)"
+es:
+  resumen: Hotel con restaurante y alberca, cerca de Playa La Ropa.
+en:
+  resumen: Hotel with a restaurant and pool, near Playa La Ropa.
+fr:
+  resumen: Hôtel avec restaurant et piscine, près de Playa La Ropa.

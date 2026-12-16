@@ -1,0 +1,171 @@
+---
+/**
+ * Botón
+ * -----------------------------------------------------------------------------
+ * Botón con forma de pastilla. Si recibe `enlace` se dibuja como <a>; si no,
+ * como <button>. Variantes del diseño:
+ *   - principal:  azul HCE, acción más importante de la vista.
+ *   - contorno:   blanco con borde azul, acción secundaria.
+ *   - whatsapp:   menta, solo para iniciar la consulta por WhatsApp.
+ *   - destacado:  menta con esquinas medianas, para acciones dentro de
+ *                 paneles (p. ej. "Ver hoteles" del buscador).
+ *   - fantasma:   sin fondo, acción terciaria o enlace con forma de botón.
+ *
+ * @example <Boton enlace="/hoteles/" variante="principal">Ver hoteles</Boton>
+ * @example <Boton variante="contorno" icono="flecha-derecha">Siguiente</Boton>
+ */
+import Icono, { type NombreIcono } from "./Icono.astro";
+
+interface Props {
+  /** Estilo visual del botón. */
+  variante?: "principal" | "contorno" | "whatsapp" | "destacado" | "fantasma";
+  /** URL de destino; convierte el botón en enlace. */
+  enlace?: string;
+  /** Tipo de <button> cuando no hay enlace. */
+  tipo?: "button" | "submit" | "reset";
+  /** Icono opcional que acompaña al texto. */
+  icono?: NombreIcono;
+  /** Posición del icono respecto al texto. */
+  posicionIcono?: "inicio" | "final";
+  /** Ocupa todo el ancho disponible. */
+  anchoCompleto?: boolean;
+  /** Clase extra para ajustes desde el componente padre. */
+  class?: string;
+  /** Atributos adicionales (aria-*, data-*, target, etc.). */
+  [atributo: string]: unknown;
+}
+
+const {
+  variante = "principal",
+  enlace,
+  tipo = "button",
+  icono,
+  posicionIcono = "final",
+  anchoCompleto = false,
+  class: claseExtra,
+  ...atributos
+} = Astro.props;
+
+const Etiqueta = enlace ? "a" : "button";
+const clases = [
+  "boton",
+  `boton--${variante}`,
+  { "boton--ancho-completo": anchoCompleto },
+  claseExtra,
+];
+---
+
+<Etiqueta
+  class:list={clases}
+  href={enlace}
+  type={enlace ? undefined : tipo}
+  {...atributos}
+>
+  {icono && posicionIcono === "inicio" && <Icono nombre={icono} tamano={18} />}
+  <slot />
+  {icono && posicionIcono === "final" && <Icono nombre={icono} tamano={18} />}
+</Etiqueta>
+
+<style lang="scss">
+  .boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: espacio(2);
+    min-height: $area-tactil-minima;
+    padding: 0 espacio(5);
+    border: 0; // El sitio no usa bordes: las variantes se distinguen por relleno.
+    border-radius: radio("boton");
+    font-size: texto("normal");
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    @include transicion(background-color, border-color, color);
+    @include foco-visible;
+
+    // Movimiento (como en el prototipo); se omite si se pidió menos movimiento.
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        background-color $duracion-transicion $curva-salida,
+        border-color $duracion-transicion $curva-salida,
+        color $duracion-transicion $curva-salida,
+        transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1); // regreso con rebote
+
+      :global(.icono:last-child) {
+        transition: transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
+      @include con-puntero {
+        &:hover {
+          transform: translateY(-2px);
+        }
+
+        &:hover :global(.icono:last-child) {
+          transform: translateX(4px);
+        }
+      }
+
+      // Al pulsar (también en pantallas táctiles) se encoge un poco.
+      &:active {
+        transform: scale(0.96);
+        transition-duration: 0.12s;
+      }
+    }
+  }
+
+  .boton--principal {
+    background: color("primario");
+    color: color("superficie");
+
+    @include con-puntero {
+      &:hover {
+        background: color("primario-hover");
+      }
+    }
+  }
+
+  // Secundario: fondo blanco y texto azul (sin contorno, regla del sitio).
+  .boton--contorno {
+    background: color("superficie");
+    color: color("primario");
+
+    @include con-puntero {
+      &:hover {
+        background: color("arena");
+      }
+    }
+  }
+
+  .boton--whatsapp,
+  .boton--destacado {
+    background: color("menta");
+    color: color("marino");
+
+    @include con-puntero {
+      &:hover {
+        background: color("menta-hover");
+      }
+    }
+  }
+
+  .boton--destacado {
+    min-height: 52px;
+  }
+
+  .boton--fantasma {
+    background: transparent;
+    color: color("primario");
+    padding: 0 espacio(3);
+
+    @include con-puntero {
+      &:hover {
+        background: color("arena");
+      }
+    }
+  }
+
+  .boton--ancho-completo {
+    width: 100%;
+  }
+</style>

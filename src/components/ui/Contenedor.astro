@@ -1,0 +1,35 @@
+---
+/**
+ * Contenedor
+ * -----------------------------------------------------------------------------
+ * Centra el contenido y limita su ancho al ancho máximo del diseño, dejando
+ * márgenes laterales en pantallas pequeñas.
+ *
+ * @example <Contenedor etiqueta="section">...</Contenedor>
+ */
+interface Props {
+  /** Elemento HTML que envuelve el contenido. */
+  etiqueta?: "div" | "section" | "header" | "footer" | "nav" | "article";
+  /** Clase extra para el componente padre. */
+  class?: string;
+  [atributo: string]: unknown;
+}
+
+const { etiqueta: Etiqueta = "div", class: claseExtra, ...atributos } = Astro.props;
+---
+
+<Etiqueta class:list={["contenedor", claseExtra]} {...atributos}>
+  <slot />
+</Etiqueta>
+
+<style lang="scss">
+  .contenedor {
+    width: calc(100% - 2 * #{espacio(4)});
+    max-width: var(--ancho-contenido);
+    margin-inline: auto;
+
+    @include desde("tableta") {
+      width: calc(100% - 2 * #{espacio(5)});
+    }
+  }
+</style>

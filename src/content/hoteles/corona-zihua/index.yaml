@@ -1,0 +1,76 @@
+nombre: Corona Zihua
+categoria: '3'
+zona: centro
+cercaniaPlaya: cerca
+distanciaPlaya: null
+direccion: 'Andador Carlos Pellicer # 8, Col. Centro'
+codigoPostal: '40890'
+ubicacion:
+  latitud: 17.639742
+  longitud: -101.555794
+contacto:
+  whatsapp: '527551308264'
+  telefonos:
+  - 755 554 5196
+  - 755 130 8264
+  correo: hotel-corona@live.com.mx
+  sitioWeb: https://www.hotelcoronazihua.com
+  redes: 'Facebook, Instagram y TikTok: Hotel Corona Zihua'
+unidades:
+  habitaciones: 23
+  suites: null
+  bungalows: null
+  villas: null
+servicios:
+- aire-acondicionado
+- ventilador
+- tv-habitacion
+- tv-cable
+- tv-lobby
+- caja-seguridad-recepcion
+- frigobar
+- amenidades
+- agua-caliente
+- wifi-habitaciones
+- wifi-areas-comunes
+- restaurante
+- bar
+- alberca
+- servicio-medico
+- refrigeracion-medicinas
+- tours
+fotos:
+  - imagen: ../../../assets/hoteles/corona-zihua/hotel-corona1.webp
+    textoAlternativo: "Corona Zihua, hotel en Zihuatanejo (foto 1 de 14)"
+  - imagen: ../../../assets/hoteles/corona-zihua/hotel-corona2.webp
+    textoAlternativo: "Corona Zihua, hotel en Zihuatanejo (foto 2 de 14)"
+  - imagen: ../../../assets/hoteles/corona-zihua/hotel-corona3.webp
+    textoAlternativo: "Corona Zihua, hotel en Zihuatanejo (foto 3 de 14)"
+  - imagen: ../../../assets/hoteles/corona-zihua/hotel-corona4.webp
+    textoAlternativo: "Corona Zihua, hotel en Zihuatanejo (foto 4 de 14)"
+  - imagen: ../../../assets/hoteles/corona-zihua/hotel-corona5.webp
+    textoAlternativo: "Corona Zihua, hotel en Zihuatanejo (foto 5 de 14)"
+  - imagen: ../../../assets/hoteles/corona-zihua/hotel-corona6.webp
+    textoAlternativo: "Corona Zihua, hotel en Zihuatanejo (foto 6 de 14)"
+  - imagen: ../../../assets/hoteles/corona-zihua/hotel-corona7.webp
+    textoAlternativo: "Corona Zihua, hotel en Zihuatanejo (foto 7 de 14)"
+  - imagen: ../../../assets/hoteles/corona-zihua/hotel-corona8.webp
+    textoAlternativo: "Corona Zihua, hotel en Zihuatanejo (foto 8 de 14)"
+  - imagen: ../../../assets/hoteles/corona-zihua/hotel-corona9.webp
+    textoAlternativo: "Corona Zihua, hotel en Zihuatanejo (foto 9 de 14)"
+  - imagen: ../../../assets/hoteles/corona-zihua/hotel-corona10.webp
+    textoAlternativo: "Corona Zihua, hotel en Zihuatanejo (foto 10 de 14)"
+  - imagen: ../../../assets/hoteles/corona-zihua/hotel-corona11.webp
+    textoAlternativo: "Corona Zihua, hotel en Zihuatanejo (foto 11 de 14)"
+  - imagen: ../../../assets/hoteles/corona-zihua/hotel-corona12.webp
+    textoAlternativo: "Corona Zihua, hotel en Zihuatanejo (foto 12 de 14)"
+  - imagen: ../../../assets/hoteles/corona-zihua/hotel-corona13.webp
+    textoAlternativo: "Corona Zihua, hotel en Zihuatanejo (foto 13 de 14)"
+  - imagen: ../../../assets/hoteles/corona-zihua/hotel-corona14.webp
+    textoAlternativo: "Corona Zihua, hotel en Zihuatanejo (foto 14 de 14)"
+es:
+  resumen: Hotel familiar cerca de todo, a unos pasos de Playa Principal.
+en:
+  resumen: Family hotel close to everything, steps from Playa Principal.
+fr:
+  resumen: Hôtel familial près de tout, à quelques pas de Playa Principal.

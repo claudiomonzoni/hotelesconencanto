@@ -1,0 +1,47 @@
+nombre: Marcecy
+destacado: false
+categoria: '1'
+zona: centro
+cercaniaPlaya: no-indicado
+distanciaPlaya: 15
+direccion: 'Paseo El Riscal #8 Col. Vicente Guerrero'
+codigoPostal: '40897'
+ubicacion:
+  latitud: 17.646365
+  longitud: -101.556975
+contacto:
+  whatsapp: '527551048778'
+  telefonos:
+    - 755 104 8778
+  correo: jaimeanzo99@gmail.com
+  sitioWeb: https://hotelmarcecy.my.canva.site/zihuatanejo
+  redes: 'Facebook y TikTok: Hotel Marcecy Zihuatanejo'
+unidades:
+  habitaciones: 19
+servicios:
+  - aire-acondicionado
+  - ventilador
+  - tv-habitacion
+  - tv-cable
+  - tv-lobby
+  - wifi-habitaciones
+  - wifi-areas-comunes
+  - cocineta-comunitaria
+  - refrigeracion-medicinas
+  - alberca
+fotos:
+  - imagen: ../../../assets/hoteles/marcecy/fotos/0/imagen.jpg
+  - imagen: ../../../assets/hoteles/marcecy/fotos/1/imagen.png
+  - imagen: ../../../assets/hoteles/marcecy/fotos/2/imagen.png
+  - imagen: ../../../assets/hoteles/marcecy/fotos/3/imagen.png
+  - imagen: ../../../assets/hoteles/marcecy/fotos/4/imagen.png
+  - imagen: ../../../assets/hoteles/marcecy/fotos/5/imagen.png
+  - imagen: ../../../assets/hoteles/marcecy/fotos/6/imagen.png
+es:
+  resumen: >-
+    Habitaciones con aire acondicionado y alberca para adultos y niños, cerca
+    del mercado.
+en:
+  resumen: Air-conditioned rooms and a pool for adults and kids, near the market.
+fr:
+  resumen: Chambres climatisées et piscine pour adultes et enfants, près du marché.

@@ -1,0 +1,63 @@
+nombre: El Tradicional VV Centro
+categoria: '2'
+zona: centro
+cercaniaPlaya: no-indicado
+distanciaPlaya: null
+direccion: 'Av. Morelos # 165, Col. Centro'
+codigoPostal: '40890'
+ubicacion:
+  latitud: 17.644325
+  longitud: -101.555763
+contacto:
+  whatsapp: ''
+  telefonos:
+  - 755 554 2920
+  - 755 554 8515
+  - 755 124 0224
+  correo: eltradicionalzih@hotmail.com
+  sitioWeb: https://www.ixtapa-zihuatanejo.net/eltradicional
+  redes: ''
+unidades:
+  habitaciones: 44
+  suites: 5
+  bungalows: null
+  villas: null
+servicios:
+- aire-acondicionado
+- ventilador
+- tv-habitacion
+- tv-cable
+- tv-lobby
+- telefono-lobby
+- caja-seguridad-recepcion
+- agua-caliente
+- wifi-habitaciones
+- alberca
+- estacionamiento
+- lavanderia
+- servicio-medico
+fotos:
+  - imagen: ../../../assets/hoteles/el-tradicional-vv-centro/el_tradicional.jpg
+    textoAlternativo: "El Tradicional VV Centro, hotel en Zihuatanejo (foto 1 de 9)"
+  - imagen: ../../../assets/hoteles/el-tradicional-vv-centro/thumbnail_IMG_0834-768x1024.jpg
+    textoAlternativo: "El Tradicional VV Centro, hotel en Zihuatanejo (foto 2 de 9)"
+  - imagen: ../../../assets/hoteles/el-tradicional-vv-centro/thumbnail_IMG_0919-1024x768.jpg
+    textoAlternativo: "El Tradicional VV Centro, hotel en Zihuatanejo (foto 3 de 9)"
+  - imagen: ../../../assets/hoteles/el-tradicional-vv-centro/thumbnail_IMG_0993-1024x768.jpg
+    textoAlternativo: "El Tradicional VV Centro, hotel en Zihuatanejo (foto 4 de 9)"
+  - imagen: ../../../assets/hoteles/el-tradicional-vv-centro/thumbnail_IMG_0994-1024x768.jpg
+    textoAlternativo: "El Tradicional VV Centro, hotel en Zihuatanejo (foto 5 de 9)"
+  - imagen: ../../../assets/hoteles/el-tradicional-vv-centro/thumbnail_IMG_0996-1024x768.jpg
+    textoAlternativo: "El Tradicional VV Centro, hotel en Zihuatanejo (foto 6 de 9)"
+  - imagen: ../../../assets/hoteles/el-tradicional-vv-centro/thumbnail_IMG_4825-768x1024.jpg
+    textoAlternativo: "El Tradicional VV Centro, hotel en Zihuatanejo (foto 7 de 9)"
+  - imagen: ../../../assets/hoteles/el-tradicional-vv-centro/thumbnail_IMG_4866-1024x768.jpg
+    textoAlternativo: "El Tradicional VV Centro, hotel en Zihuatanejo (foto 8 de 9)"
+  - imagen: ../../../assets/hoteles/el-tradicional-vv-centro/thumbnail_IMG_4867-768x1024.jpg
+    textoAlternativo: "El Tradicional VV Centro, hotel en Zihuatanejo (foto 9 de 9)"
+es:
+  resumen: Hotel de 44 habitaciones y 5 suites en el centro, con alberca y estacionamiento.
+en:
+  resumen: 44 rooms and 5 suites downtown, with a pool and parking.
+fr:
+  resumen: 44 chambres et 5 suites au centre-ville, avec piscine et stationnement.

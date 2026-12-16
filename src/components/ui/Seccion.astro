@@ -1,0 +1,46 @@
+---
+/**
+ * Sección de página
+ * -----------------------------------------------------------------------------
+ * Bloque con el espaciado vertical del diseño (96 px; 64 px en tableta y
+ * celular) y el contenido centrado en el Contenedor. Con `tono="arena"` lleva
+ * el fondo cálido que alterna secciones en la portada (sin bordes: solo
+ * cambio de relleno).
+ *
+ * @example
+ *   <Seccion id="como-funciona" tono="arena" titulo="titulo-como">…</Seccion>
+ */
+import Contenedor from "./Contenedor.astro";
+
+interface Props {
+  /** id de la sección, para enlazarla con un ancla (#como-funciona). */
+  id?: string;
+  /** Fondo: transparente (lino del sitio) o arena. */
+  tono?: "normal" | "arena";
+  /** id del encabezado que da nombre a la sección (aria-labelledby). */
+  titulo?: string;
+  class?: string;
+}
+
+const { id, tono = "normal", titulo, class: claseExtra } = Astro.props;
+---
+
+<section id={id} class:list={["seccion", `seccion--${tono}`, claseExtra]} aria-labelledby={titulo}>
+  <Contenedor>
+    <slot />
+  </Contenedor>
+</section>
+
+<style lang="scss">
+  .seccion {
+    padding-block: espacio(9);
+
+    @include hasta("escritorio") {
+      padding-block: espacio(8);
+    }
+  }
+
+  .seccion--arena {
+    background: rgba(120, 96, 56, 0.045);
+  }
+</style>

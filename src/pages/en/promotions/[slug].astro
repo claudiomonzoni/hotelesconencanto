@@ -1,0 +1,59 @@
+---
+/**
+ * Página de una promoción en inglés (detalle de la sección "promociones" en
+ * src/i18n/rutas.ts). Se genera una página por promoción vigente o próxima de
+ * Keystatic; las vencidas dejan de generarse al publicar de nuevo.
+ * El contenido vive en VistaFichaPromocion; aquí se arman el SEO y el JSON-LD.
+ */
+import type { GetStaticPaths } from "astro";
+import { getImage } from "astro:assets";
+import LayoutBase from "../../../layouts/LayoutBase.astro";
+import VistaFichaPromocion from "../../../components/vistas/VistaFichaPromocion.astro";
+import { datosEstructuradosPromocion, leerPromociones, type Promocion } from "../../../datos/promociones";
+import { idiomaDePagina } from "../../../i18n/idiomas";
+import { rutaDe } from "../../../i18n/rutas";
+import { traductor } from "../../../i18n/traducir";
+
+export const getStaticPaths = (async () => {
+  const promociones = await leerPromociones("en");
+  return promociones.map((promocion) => ({
+    params: { slug: promocion.slug },
+    props: { promocion, otras: promociones.filter((otra) => otra.slug !== promocion.slug).slice(0, 3) },
+  }));
+}) satisfies GetStaticPaths;
+
+const { promocion, otras } = Astro.props as { promocion: Promocion; otras: Promocion[] };
+// Una promoción puede publicarse solo en algunos idiomas (selector y hreflang).
+Astro.locals.idiomasPagina = promocion.idiomas;
+const idioma = idiomaDePagina(Astro.currentLocale);
+const t = traductor(idioma);
+const urlPromocion = new URL(rutaDe("promociones", idioma, { detalle: promocion.slug }), Astro.site).href;
+
+// Imágenes en URL absoluta (1200 px, JPG) para el JSON-LD.
+const imagenesAbsolutas = await Promise.all(
+  promocion.imagenes.slice(0, 4).map(async (foto) => {
+    const imagen = await getImage({ src: foto.imagen, width: 1200, format: "jpg" });
+    return new URL(imagen.src, Astro.site).href;
+  }),
+);
+---
+
+<LayoutBase
+  titulo={t("promociones.tituloSeoDetalle").replace("{promocion}", promocion.titulo)}
+  descripcion={promocion.resumen || promocion.parrafos[0]}
+  imagen={promocion.imagenes[0]?.imagen}
+  altImagen={promocion.imagenes[0]?.alt}
+  tipoPagina="WebPage"
+  migas={[
+    { nombre: t("navegacion.promociones"), ruta: rutaDe("promociones", idioma) },
+    { nombre: promocion.titulo, ruta: rutaDe("promociones", idioma, { detalle: promocion.slug }) },
+  ]}
+  datosEstructurados={datosEstructuradosPromocion(
+    promocion,
+    urlPromocion,
+    (slug) => new URL(rutaDe("hoteles", idioma, { detalle: slug }), Astro.site).href,
+    imagenesAbsolutas,
+  )}
+>
+  <VistaFichaPromocion promocion={promocion} otras={otras} />
+</LayoutBase>

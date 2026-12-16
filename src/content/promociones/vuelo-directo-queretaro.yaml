@@ -1,0 +1,27 @@
+tipo: vuelos
+idiomas:
+  - es
+nombre: "Vuelo directo Querétaro – Ixtapa Zihuatanejo (Volaris)"
+desde: 2027-09-01
+hasta: 2027-10-31
+todosLosHoteles: false
+hoteles: []
+titulo:
+  es: "Vuela directo de Querétaro a Ixtapa Zihuatanejo"
+resumen:
+  es: "Volaris vuela directo en septiembre y octubre, con tarifas desde $1,800 en vuelo redondo."
+descripcion:
+  es: "Aprovecha lo fácil que es ir a Ixtapa Zihuatanejo: durante septiembre y octubre, Volaris vuela directo desde Querétaro los domingos, martes y jueves, con tarifas alucinantes desde $1,800 en vuelo redondo. No vas porque no quieres.\n\nCompleta tu viaje con el hotel: hospédate de domingo a jueves con las tarifas más bajas en los hoteles de la asociación y pide tu tarifa directo al hotel por WhatsApp, sin intermediarios."
+accion:
+  texto:
+    es: "Buscar vuelos en Volaris"
+  enlace: "https://www.volaris.com/"
+condiciones:
+  - es: "Vuelos directos los domingos, martes y jueves, de septiembre a octubre"
+  - es: "Tarifa desde $1,800 MXN en vuelo redondo, sujeta a disponibilidad de la aerolínea"
+  - es: "La compra y las condiciones del vuelo son directamente con Volaris"
+  - es: "El hospedaje se cotiza aparte, directo con cada hotel"
+imagenes:
+  - imagen: ../../assets/promociones/vuelo-directo-queretaro/aviso-volaris-queretaro.webp
+    textoAlternativo: "Aviso de Volaris: vuela directo Querétaro – Ixtapa Zihuatanejo, tarifas desde $1,800 vuelo redondo, domingos, martes y jueves en septiembre y octubre"
+    completa: true

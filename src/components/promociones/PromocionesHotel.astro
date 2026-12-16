@@ -1,0 +1,125 @@
+---
+/**
+ * Promociones de este hotel (sección de la ficha de hotel)
+ * -----------------------------------------------------------------------------
+ * Diseño del prototipo: una fila por promoción con icono de etiqueta, título,
+ * resumen + "Menciónala al escribir al hotel" y enlace "Ver promoción".
+ */
+import Icono from "../ui/Icono.astro";
+import { textoVigencia, type Promocion } from "../../datos/promociones";
+import { idiomaDePagina } from "../../i18n/idiomas";
+import { rutaDe } from "../../i18n/rutas";
+import { traductor } from "../../i18n/traducir";
+
+interface Props {
+  promociones: Promocion[];
+}
+
+const { promociones } = Astro.props;
+const idioma = idiomaDePagina(Astro.currentLocale);
+const t = traductor(idioma);
+---
+
+<section aria-labelledby="ficha-promociones">
+  <h2 class="promociones-hotel__titulo" id="ficha-promociones">{t("promociones.delHotel")}</h2>
+  <ul class="promociones-hotel">
+    {
+      promociones.map((promocion) => (
+        <li class="promocion-hotel">
+          <span class="promocion-hotel__icono">
+            <Icono nombre="etiqueta" tamano={20} />
+          </span>
+          <div class="promocion-hotel__texto">
+            <small>{textoVigencia(promocion, idioma, t("promociones.rango"))}</small>
+            <h3>{promocion.titulo}</h3>
+            <p>{`${promocion.resumen} ${t("promociones.delHotelNota")}`}</p>
+            <a href={rutaDe("promociones", idioma, { detalle: promocion.slug })}>
+              {t("promociones.verPromocion")}
+              <Icono nombre="flecha-derecha" tamano={16} />
+            </a>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style lang="scss">
+  .promociones-hotel__titulo {
+    margin-bottom: espacio(4);
+    font-size: texto("titulo-3");
+  }
+
+  .promociones-hotel {
+    display: grid;
+    gap: espacio(3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  // Sin borde (regla del sitio): fila de vidrio blanco.
+  .promocion-hotel {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    gap: espacio(4);
+    padding: espacio(4) espacio(5);
+    border-radius: radio("grande");
+    background: rgba(255, 255, 255, 0.6);
+  }
+
+  .promocion-hotel__icono {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: radio("pastilla");
+    background: color("acento-suave");
+    color: color("acento-texto");
+  }
+
+  .promocion-hotel__texto {
+    display: grid;
+    gap: 4px;
+
+    small {
+      color: color("acento-texto");
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    h3 {
+      font-size: texto("grande");
+    }
+
+    p {
+      color: color("texto-secundario");
+    }
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      justify-self: start;
+      margin-top: 4px;
+      color: color("primario");
+      font-weight: 600;
+      text-decoration: none;
+      @include foco-visible;
+
+      @include con-puntero {
+        &:hover {
+          text-decoration: underline;
+          text-underline-offset: 3px;
+        }
+      }
+    }
+  }
+
+  // Celular: texto separado del borde (ver mixin aire-texto).
+  .promociones-hotel__titulo {
+    @include aire-texto;
+  }
+</style>
