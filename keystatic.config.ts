@@ -435,6 +435,36 @@ export default config({
 
   singletons: {
     /**
+     * Imágenes del hero de la portada, editables desde Keystatic.
+     * Se guardan en src/content/inicio/index.yaml.
+     */
+    inicio: singleton({
+      label: "Inicio",
+      path: "src/content/inicio/",
+      format: { data: "yaml" },
+      schema: {
+        portada: fields.object(
+          {
+            escritorio: fields.image({
+              label: "Imagen de escritorio",
+              description: "Imagen panorámica para tableta y escritorio.",
+              directory: "src/assets/home",
+              publicPath: "../../assets/home/",
+              validation: { isRequired: true },
+            }),
+            celular: fields.image({
+              label: "Imagen de celular",
+              description: "Opcional. Una composición vertical para pantallas pequeñas.",
+              directory: "src/assets/home",
+              publicPath: "../../assets/home/",
+            }),
+          },
+          { label: "Hero" },
+        ),
+      },
+    }),
+
+    /**
      * Guía del destino (/conoce-zihuatanejo, /en/discover-zihuatanejo,
      * /fr/decouvrir-zihuatanejo). Reúne los datos que cambian con el tiempo
      * (aerolíneas, rutas, temporadas, clima, preguntas frecuentes) para

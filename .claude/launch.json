@@ -1,0 +1,50 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "astro-dev",
+      "runtimeExecutable": "C:\\Users\\claud\\AppData\\Roaming\\nvm\\v26.14.0\\node.exe",
+      "runtimeArgs": [
+        "node_modules/astro/bin/astro.mjs",
+        "dev",
+        "--port",
+        "4321"
+      ],
+      "port": 4321
+    },
+    {
+      "name": "sitio-compilado",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "http.server", "4324", "--bind", "127.0.0.1", "--directory", "dist"],
+      "port": 4324
+    },
+    {
+      "name": "revision-mapa",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4322",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        ".claude/revision"
+      ],
+      "port": 4322
+    },
+    {
+      "name": "prototipo-open-design",
+      "runtimeExecutable": "python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4323",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "C:\\Users\\claud\\AppData\\Roaming\\Open Design\\namespaces\\release-stable-win\\data\\projects\\c160e56b-d3cd-41cf-b734-e180f22cd642"
+      ],
+      "port": 4323
+    }
+  ]
+}

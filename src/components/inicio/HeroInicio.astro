@@ -13,12 +13,12 @@ import BuscadorHoteles from "../hoteles/BuscadorHoteles.astro";
 import Contenedor from "../ui/Contenedor.astro";
 import ImagenAdaptable from "../ui/ImagenAdaptable.astro";
 import FranjaConfianza from "./FranjaConfianza.astro";
-import portadaEscritorio from "../../assets/home/cover-hoteles-con-encanto-home.webp";
-import portadaCelular from "../../assets/home/cover-hoteles-con-encanto-home-cel.webp";
+import { leerImagenHero } from "../../datos/inicio";
 import { idiomaDePagina } from "../../i18n/idiomas";
 import { traductor } from "../../i18n/traducir";
 
 const t = traductor(idiomaDePagina(Astro.currentLocale));
+const portada = await leerImagenHero();
 ---
 
 <section class="hero" aria-labelledby="hero-titulo">
@@ -33,8 +33,8 @@ const t = traductor(idiomaDePagina(Astro.currentLocale));
 
     <figure class="hero__foto" data-revelar data-zoom-entrada>
       <ImagenAdaptable
-        imagen={portadaEscritorio}
-        imagenCelular={portadaCelular}
+        imagen={portada.escritorio}
+        imagenCelular={portada.celular}
         alt={t("inicio.altPortada")}
         tamanos="(min-width: 1248px) 1200px, calc(100vw - 48px)"
         prioridad
